@@ -2,7 +2,7 @@
 <html lang="kn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ಸ್ಮಾರ್ಟ್ ಶಾಲಾ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ | Smart School Management</title>
   <style>
     :root {
@@ -12,7 +12,7 @@
       --accent: #d97706;
       --danger: #dc2626;
       --success: #16a34a;
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
@@ -23,63 +23,83 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Noto Sans Kannada', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Noto Sans Kannada', 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     body {
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 50px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: white;
-      padding: 16px 20px;
-      text-align: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    header h1 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    header p {
-      font-size: 0.82rem;
-      opacity: 0.92;
+      padding-bottom: 65px;
+      overflow-x: hidden;
     }
 
     .status-strip {
       background: #0f172a;
       color: #e2e8f0;
-      font-size: 0.78rem;
-      padding: 6px 14px;
+      font-size: 0.74rem;
+      padding: 6px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: white;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+
+    .header-back-btn:active {
+      transform: scale(0.95);
+    }
+
+    .header-title-wrap {
+      flex: 1;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    header p {
+      font-size: 0.72rem;
+      opacity: 0.9;
+      margin-top: 2px;
     }
 
     .container {
-      max-width: 940px;
-      margin: 18px auto;
-      padding: 0 14px;
-    }
-
-    .nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      gap: 10px;
-      flex-wrap: wrap;
+      max-width: 820px;
+      margin: 14px auto;
+      padding: 0 12px;
     }
 
     .btn {
@@ -87,19 +107,19 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border: none;
       border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
+      transition: transform 0.12s, opacity 0.15s;
       color: white;
       text-decoration: none;
     }
 
-    .btn:active { transform: scale(0.98); }
-    .btn:hover { opacity: 0.93; }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { opacity: 0.94; }
 
     .btn-primary { background: var(--primary-light); }
     .btn-secondary { background: var(--secondary); }
@@ -109,94 +129,169 @@
     .btn-dark { background: #334155; }
     .btn-voice { background: #7c3aed; }
 
-    /* Home Grid */
     .home-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .role-card {
       background: var(--card);
-      border-radius: 16px;
-      padding: 22px 18px;
+      border-radius: 14px;
+      padding: 18px 14px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-      border: 2px solid transparent;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+      border: 1.5px solid #e2e8f0;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .role-card:hover {
       border-color: var(--primary-light);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
     .role-icon {
-      font-size: 2.7rem;
-      margin-bottom: 10px;
-      display: block;
+      font-size: 2.3rem;
+      margin-bottom: 8px;
     }
 
     .role-title {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.02rem;
+      font-weight: 800;
       color: var(--primary);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .role-desc {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.38;
     }
 
     .card {
       background: var(--card);
       border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
-      margin-bottom: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 14px;
       border: 1px solid #e2e8f0;
     }
 
     .card h2 {
-      font-size: 1.12rem;
+      font-size: 1.02rem;
       color: var(--primary);
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1.5px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .digital-id-strip {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+      border: 1px solid #334155;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15);
+    }
+
+    .digital-id-chip {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 1.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stats-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .stats-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+    }
+
+    .stat-box-mini {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-box-mini .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-box-mini .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 11px;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     label {
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: #334155;
     }
 
     input, select, textarea {
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       background: #f8fafc;
       color: var(--text);
       width: 100%;
@@ -215,23 +310,29 @@
     }
 
     .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
 
     .tab-btn {
-      padding: 9px 14px;
-      border-radius: 8px;
+      padding: 9px 8px;
+      border-radius: 9px;
       border: 1.5px solid var(--border);
       background: white;
       color: var(--text);
-      font-weight: 600;
-      font-size: 0.86rem;
+      font-weight: 700;
+      font-size: 0.8rem;
       cursor: pointer;
-      white-space: nowrap;
+      text-align: center;
+      position: relative;
     }
 
     .tab-btn.active {
@@ -242,9 +343,9 @@
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 20px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
@@ -253,34 +354,16 @@
     .badge-red { background: #fee2e2; color: #991b1b; }
     .badge-amber { background: #fef3c7; color: #92400e; }
 
-    .id-highlight {
-      background: #eff6ff;
-      border: 2px dashed var(--primary-light);
-      padding: 14px;
-      border-radius: 12px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .id-highlight span {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 3px;
-      display: block;
-      margin-top: 4px;
-    }
-
     .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
     }
 
     th, td {
-      padding: 10px 12px;
+      padding: 8px 10px;
       text-align: left;
       border-bottom: 1px solid #e2e8f0;
     }
@@ -294,15 +377,16 @@
     .camera-box {
       background: #0f172a;
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
       color: white;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      border: 1.5px solid #334155;
     }
 
     video, canvas {
       width: 100%;
-      max-width: 350px;
+      max-width: 300px;
       border-radius: 10px;
       background: #1e293b;
       border: 2px solid #38bdf8;
@@ -312,100 +396,136 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px;
+      padding: 10px;
       border: 1.5px solid #e2e8f0;
       border-radius: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       gap: 10px;
       flex-wrap: wrap;
       background: #f8fafc;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 4px;
+    .stu-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-light);
+      background: #cbd5e1;
+      flex-shrink: 0;
     }
 
     .memory-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
     }
 
     .memory-card {
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       background: white;
     }
 
     .memory-card img {
       width: 100%;
-      height: 160px;
+      height: 150px;
       object-fit: cover;
     }
 
-    .memory-body { padding: 10px; }
+    .memory-body { padding: 9px; }
+
+    .gps-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 220px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
 
     .sos-banner {
       background: #fef2f2;
-      border: 2px solid #ef4444;
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      border: 1.5px solid #ef4444;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       color: #991b1b;
+      font-size: 0.84rem;
     }
 
     .info-note {
       background: #fefce8;
       border-left: 4px solid #eab308;
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: #713f12;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1.5px solid #cbd5e1;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 300;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .bottom-nav button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 3px 6px;
+    }
+
+    .bottom-nav button.active {
+      color: var(--primary-light);
+    }
+
+    .bottom-nav button span.icon {
+      font-size: 1.15rem;
+      margin-bottom: 2px;
     }
 
     .hidden { display: none !important; }
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 68px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
       color: white;
-      padding: 12px 22px;
-      border-radius: 30px;
-      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       z-index: 9999;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s;
+      transition: opacity 0.25s;
       text-align: center;
       max-width: 92%;
     }
@@ -416,62 +536,59 @@
 <body>
 
 <div class="status-strip">
-  <span id="netStatusBadge">🟢 ಆನ್‌ಲೈನ್ ಸಕ್ರಿಯ (Online)</span>
-  <span id="offlineQueueBadge" class="hidden" style="color:#fde047;">⏳ ಬಾಕಿ ಆಫ್‌ಲೈನ್ ಮೆಸೇಜ್‌ಗಳು: 0</span>
-  <button class="btn btn-voice" style="padding:4px 10px; font-size:0.76rem;" onclick="speakKannada('ಸ್ಮಾರ್ಟ್ ಶಾಲಾ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆಗೆ ಸುಸ್ವಾಗತ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.')">🔊 ಧ್ವನಿ ಸಹಾಯ</button>
+  <span id="netStatusBadge">🟢 ಆನ್‌ಲೈನ್ ಸಕ್ರಿಯ</span>
+  <span id="offlineQueueBadge" class="hidden" style="color:#fde047;">⏳ ಬಾಕಿ: 0</span>
+  <button class="btn btn-voice" style="padding:3px 9px; font-size:0.72rem;" onclick="speakKannada('ಸ್ಮಾರ್ಟ್ ಶಾಲಾ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆಗೆ ಸುಸ್ವಾಗತ. ನಿಮ್ಮ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.')">🔊 ಧ್ವನಿ ಸಹಾಯ</button>
 </div>
 
 <header>
-  <h1>🏫 ಸ್ಮಾರ್ಟ್ ಶಾಲಾ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ</h1>
-  <p>ಹಾಜರಾತಿ • ಫೇಸ್ ಕ್ಯಾಮೆರಾ • ವಾಟ್ಸಾಪ್ ಸಂದೇಶ • ಬಸ್ ಟ್ರ್ಯಾಕಿಂಗ್ • ಶಾಲಾ ನೆನಪುಗಳು</p>
+  <button id="headerBackBtn" class="header-back-btn hidden" onclick="handleBackAction()">⬅️ ಹಿಂದೆ</button>
+  <div class="header-title-wrap">
+    <h1>🏫 ಸ್ಮಾರ್ಟ್ ಶಾಲಾ ವ್ಯವಸ್ಥೆ</h1>
+    <p id="headerSubTitle">ಹಾಜರಾತಿ • ಫೇಸ್ ಮ್ಯಾಚ್ • GPS • ವಾಟ್ಸಾಪ್</p>
+  </div>
+  <button id="headerHomeBtn" class="header-back-btn hidden" onclick="goHome()">🏠</button>
 </header>
 
 <div class="container">
-  <!-- Global SOS Alert Display -->
   <div id="globalSosBox" class="sos-banner hidden"></div>
-
-  <!-- Top Navigation -->
-  <div id="topNav" class="nav-bar hidden">
-    <button class="btn btn-dark" onclick="goHome()">🏠 ಮುಖಪುಟ (Home)</button>
-    <span id="currentRoleBadge" class="badge badge-blue"></span>
-  </div>
 
   <!-- ==================== 0. HOME PAGE ==================== -->
   <section id="view-home">
-    <div class="card" style="text-align:center; background: linear-gradient(to right, #eff6ff, #f0fdf4);">
-      <h2 style="justify-content:center; border:none; margin-bottom:4px;">ನಿಮ್ಮ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
-      <p style="font-size:0.86rem; color:var(--muted);">ಸಂಪೂರ್ಣ ರಿಯಲ್ ಡೇಟಾ ಸೇವ್ ಆಗುವ ಶಾಲಾ ನಿರ್ವಹಣಾ ಅಪ್ಲಿಕೇಶನ್</p>
+    <div class="card" style="text-align:center; background: linear-gradient(to right, #eff6ff, #f0fdf4); padding:14px;">
+      <h2 style="justify-content:center; border:none; margin-bottom:2px; font-size:1rem;">ನಿಮ್ಮ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+      <p style="font-size:0.78rem; color:var(--muted);">ರಿಯಲ್ ಫೇಸ್ ಮ್ಯಾಚ್ & ಲೈವ್ ಗೂಗಲ್ GPS ಶಾಲಾ ಅಪ್ಲಿಕೇಶನ್</p>
     </div>
 
     <div class="home-grid">
       <div class="role-card" onclick="openSection('principal')">
         <span class="role-icon">👨‍💼</span>
         <div class="role-title">1. ಪ್ರಾಂಶುಪಾಲರು (Principal)</div>
-        <div class="role-desc">ಹೊಸ ಶಾಲೆ ನೋಂದಣಿ, 4-ಡಿಜಿಟ್ ಶಾಲಾ ಐಡಿ, ಶಿಕ್ಷಕರ ಸೇರ್ಪಡೆ, ತುರ್ತು SOS ಎಚ್ಚರಿಕೆ ಮತ್ತು ಶಾಲಾ ವರದಿ</div>
+        <div class="role-desc">ಶಾಲೆ ನೋಂದಣಿ, 4-ಡಿಜಿಟ್ ಐಡಿ, ಶಿಕ್ಷಕರ ಸೇರ್ಪಡೆ, ಲೈವ್ ಬಸ್ GPS & ವರದಿ</div>
       </div>
 
       <div class="role-card" onclick="openSection('teacher')">
         <span class="role-icon">👩‍🏫</span>
         <div class="role-title">2. ಶಿಕ್ಷಕರು (Teachers)</div>
-        <div class="role-desc">4-ಡಿಜಿಟ್ ಟೀಚರ್ ಲಾಗಿನ್, ಮಕ್ಕಳ ಸೇರ್ಪಡೆ, ಫೇಸ್ ಕ್ಯಾಮೆರಾ ಹಾಜರಾತಿ, ಆಟೋ ವಾಟ್ಸಾಪ್ ಮತ್ತು ವರದಿ ಡೌನ್‌ಲೋಡ್</div>
+        <div class="role-desc">ಮಕ್ಕಳ ಫೋಟೋ ಸೇರ್ಪಡೆ, ಫೇಸ್ ಮ್ಯಾಚ್ ಹಾಜರಾತಿ, ಪೋಷಕರ ದೂರು & ವರದಿ</div>
       </div>
 
       <div class="role-card" onclick="openSection('driver')">
         <span class="role-icon">🚌</span>
         <div class="role-title">3. ಬಸ್ ಡ್ರೈವರ್ (Bus Driver)</div>
-        <div class="role-desc">ಬೆಳಿಗ್ಗೆ ಶಾಲೆಗೆ ಕರೆತರುವಾಗ ಮತ್ತು ಸಾಯಂಕಾಲ ಮನೆಗೆ ಬಿಡುವಾಗ ಮಕ್ಕಳ ಐಡಿ ಹಾಕಿ OK ಒತ್ತಿ ಪೋಷಕರಿಗೆ ಸಂದೇಶ</div>
+        <div class="role-desc">ಲೈವ್ ಗೂಗಲ್ GPS ಆನ್ ಮಾಡಿ ಮಕ್ಕಳ ID ಹಾಕಿ OK ಒತ್ತಿ ರೋಡ್ ಮ್ಯಾಪ್ ಲಿಂಕ್ ಕಳುಹಿಸಿ</div>
       </div>
 
       <div class="role-card" onclick="openSection('parent')">
         <span class="role-icon">👨‍👩‍👧</span>
         <div class="role-title">4. ಪೋಷಕರು / ಮಕ್ಕಳು (Parents)</div>
-        <div class="role-desc">ಮಗುವಿನ ಹಾಜರಾತಿ, ಕನ್ನಡ ಧ್ವನಿ (Voice) ಓದು, ರಜೆ/ದೂರು (Complaint) ಮತ್ತು ಶಾಲಾ ನೆನಪುಗಳ ಗ್ಯಾಲರಿ</div>
+        <div class="role-desc">ಹಾಜರಾತಿ, ಲೈವ್ ಬಸ್ GPS ಮ್ಯಾಪ್, ಟೀಚರ್‌ಗೆ ರಜೆ/ದೂರು ಸಲ್ಲಿಕೆ & ನೆನಪುಗಳು</div>
       </div>
 
       <div class="role-card" onclick="openSection('master')">
         <span class="role-icon">👑</span>
-        <div class="role-title">5. ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ (Master Panel)</div>
-        <div class="role-desc">ಎಲ್ಲಾ ಶಾಲೆಗಳು, ಶಿಕ್ಷಕರು, ವಿದ್ಯಾರ್ಥಿಗಳ ನಿಯಂತ್ರಣ, ಶಾಲೆ ಲಾಕ್/ಅನ್‌ಲಾಕ್ ಮತ್ತು ಡೇಟಾ ಬ್ಯಾಕಪ್</div>
+        <div class="role-title">5. ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ (Master)</div>
+        <div class="role-desc">ಎಲ್ಲಾ ಶಾಲೆಗಳ ನಿಯಂತ್ರಣ, ಲಾಕ್/ಅನ್‌ಲಾಕ್ ಮತ್ತು ಡೇಟಾ ಬ್ಯಾಕಪ್</div>
       </div>
     </div>
   </section>
@@ -479,56 +596,56 @@
   <!-- ==================== 1. PRINCIPAL PANEL ==================== -->
   <section id="view-principal" class="hidden">
     <div id="principal-auth" class="card">
-      <h2>👨‍💼 ಪ್ರಾಂಶುಪಾಲರ ಲಾಗಿನ್ / ಹೊಸ ಶಾಲೆ ನೋಂದಣಿ</h2>
-      <div class="tabs">
-        <button class="tab-btn active" id="tabPReg" onclick="switchPrincipalAuth('reg')">ಹೊಸ ಶಾಲೆ ನೋಂದಣಿ (Register)</button>
-        <button class="tab-btn" id="tabPLogin" onclick="switchPrincipalAuth('login')">ಈಗಾಗಲೇ ಐಡಿ ಇದೆ (Login)</button>
+      <h2>👨‍💼 ಪ್ರಾಂಶುಪಾಲರ ಲಾಗಿನ್ / ನೋಂದಣಿ</h2>
+      <div class="tabs" style="grid-template-columns: repeat(2, 1fr);">
+        <button class="tab-btn active" id="tabPReg" onclick="switchPrincipalAuth('reg')">ಹೊಸ ಶಾಲೆ ನೋಂದಣಿ</button>
+        <button class="tab-btn" id="tabPLogin" onclick="switchPrincipalAuth('login')">ಈಗಾಗಲೇ ಐಡಿ ಇದೆ</button>
       </div>
 
       <form id="formPrincipalReg" onsubmit="registerPrincipal(event)">
         <div class="form-grid">
           <div class="form-group">
-            <label>ಜಿಲ್ಲೆಯ ಹೆಸರು (District) *</label>
+            <label>ಜಿಲ್ಲೆಯ ಹೆಸರು *</label>
             <input type="text" id="pDistrict" placeholder="ಉದಾ: ಯಾದಗಿರಿ" required />
           </div>
           <div class="form-group">
-            <label>ತಾಲ್ಲೂಕು ಹೆಸರು (Taluk) *</label>
+            <label>ತಾಲ್ಲೂಕು ಹೆಸರು *</label>
             <input type="text" id="pTaluk" placeholder="ಉದಾ: ಶಹಾಪುರ್" required />
           </div>
           <div class="form-group">
-            <label>ಊರಿನ ಹೆಸರು (Village / Town) *</label>
+            <label>ಊರಿನ ಹೆಸರು *</label>
             <input type="text" id="pVillage" placeholder="ಉದಾ: ಭೀಮರಾಯನಗುಡಿ" required />
           </div>
           <div class="form-group">
-            <label>ಮೊಬೈಲ್ ನಂಬರ್ (Mobile Number) *</label>
+            <label>ಮೊಬೈಲ್ ನಂಬರ್ *</label>
             <input type="tel" id="pMobile" pattern="[0-9]{10}" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" required />
           </div>
           <div class="form-group">
-            <label>ಪ್ರಾಂಶುಪಾಲರ ಹೆಸರು (Principal Name) *</label>
+            <label>ಪ್ರಾಂಶುಪಾಲರ ಹೆಸರು *</label>
             <input type="text" id="pName" placeholder="ಪ್ರಿನ್ಸಿಪಾಲ್ ಪೂರ್ಣ ಹೆಸರು" required />
           </div>
           <div class="form-group">
-            <label>ಶಾಲೆಯ ಹೆಸರು (School Name) *</label>
+            <label>ಶಾಲೆಯ ಹೆಸರು *</label>
             <input type="text" id="pSchoolName" placeholder="ಶಾಲೆಯ ಪೂರ್ಣ ಹೆಸರು" required />
           </div>
           <div class="form-group">
-            <label>ಶಾಲೆಯ ವಿಧ (School Type) *</label>
+            <label>ಶಾಲೆಯ ವಿಧ *</label>
             <select id="pSchoolType" required>
-              <option value="ಸರ್ಕಾರಿ ಶಾಲೆ (Government)">ಸರ್ಕಾರಿ ಶಾಲೆ (Government)</option>
-              <option value="ಖಾಸಗಿ ಶಾಲೆ (Private)">ಖಾಸಗಿ ಶಾಲೆ (Private)</option>
-              <option value="ಅನುದಾನಿತ ಶಾಲೆ (Aided)">ಅನುದಾನಿತ ಶಾಲೆ (Aided)</option>
+              <option value="ಸರ್ಕಾರಿ ಶಾಲೆ">ಸರ್ಕಾರಿ ಶಾಲೆ (Government)</option>
+              <option value="ಖಾಸಗಿ ಶಾಲೆ">ಖಾಸಗಿ ಶಾಲೆ (Private)</option>
+              <option value="ಅನುದಾನಿತ ಶಾಲೆ">ಅನುದಾನಿತ ಶಾಲೆ (Aided)</option>
             </select>
           </div>
         </div>
         <br />
-        <button type="submit" class="btn btn-primary" style="width:100%;">✅ ಶಾಲೆ ನೋಂದಾಯಿಸಿ & 4-ಡಿಜಿಟ್ ಐಡಿ ಪಡೆಯಿರಿ</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">✅ ಶಾಲೆ ನೋಂದಾಯಿಸಿ & ಐಡಿ ಪಡೆಯಿರಿ</button>
       </form>
 
       <form id="formPrincipalLogin" class="hidden" onsubmit="loginPrincipal(event)">
         <div class="form-grid">
           <div class="form-group">
-            <label>ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಶಾಲಾ ಐಡಿ (School ID) *</label>
-            <input type="text" id="pLoginId" maxlength="4" placeholder="ಉದಾ: 4821" required />
+            <label>4-ಡಿಜಿಟ್ ಶಾಲಾ ಐಡಿ *</label>
+            <input type="text" id="pLoginId" maxlength="4" placeholder="ಉದಾ: 1343" required />
           </div>
           <div class="form-group">
             <label>ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ನಂಬರ್ *</label>
@@ -536,59 +653,66 @@
           </div>
         </div>
         <br />
-        <button type="submit" class="btn btn-success" style="width:100%;">🔓 ಪ್ರಾಂಶುಪಾಲರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ</button>
+        <button type="submit" class="btn btn-success" style="width:100%;">🔓 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ</button>
       </form>
     </div>
 
     <div id="principal-dash" class="hidden">
-      <div class="id-highlight">
-        <div>ನಿಮ್ಮ ಶಾಲೆಯ ಅಧಿಕೃತ 4-ಡಿಜಿಟ್ ಐಡಿ (School ID)</div>
-        <span id="dispSchoolId">----</span>
-        <div id="dispSchoolInfo" style="font-size:0.86rem; color:var(--muted); margin-top:4px;"></div>
-        <button class="btn btn-danger" style="margin-top:10px; padding:6px 14px; font-size:0.8rem;" onclick="logoutPrincipal()">ಲಾಗ್ ಔಟ್ (Logout)</button>
+      <div class="digital-id-strip">
+        <div>
+          <div style="font-size:0.74rem; color:#94a3b8;">ಶಾಲಾ ಡಿಜಿಟಲ್ ID</div>
+          <div class="digital-id-chip">🆔 <span id="dispSchoolId">----</span></div>
+        </div>
+        <div style="flex:1; min-width:160px; font-size:0.8rem;">
+          <strong id="dispSchoolTitle" style="color:#f8fafc;"></strong>
+          <div id="dispSchoolSub" style="color:#cbd5e1; font-size:0.74rem;"></div>
+        </div>
+        <button class="btn btn-danger" style="padding:6px 10px; font-size:0.75rem;" onclick="logoutPrincipal()">ಲಾಗ್ ಔಟ್</button>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-box">
+      <div class="stats-grid-4">
+        <div class="stat-box-mini">
           <div class="stat-num" id="pStatTeachers">0</div>
-          <div class="stat-label">ಒಟ್ಟು ಶಿಕ್ಷಕರು</div>
+          <div class="stat-label">ಶಿಕ್ಷಕರು</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box-mini">
           <div class="stat-num" id="pStatStudents">0</div>
-          <div class="stat-label">ಒಟ್ಟು ವಿದ್ಯಾರ್ಥಿಗಳು</div>
+          <div class="stat-label">ಮಕ್ಕಳು</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box-mini">
           <div class="stat-num" style="color:var(--success);" id="pStatPresent">0</div>
-          <div class="stat-label">ಇಂದು ಹಾಜರಾದವರು</div>
+          <div class="stat-label">ಹಾಜರಿ</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box-mini">
           <div class="stat-num" style="color:var(--danger);" id="pStatAbsent">0</div>
-          <div class="stat-label">ಇಂದು ಗೈರಾದವರು</div>
+          <div class="stat-label">ಗೈರು</div>
         </div>
       </div>
 
-      <!-- Emergency SOS Alert -->
-      <div class="card" style="border-left: 5px solid var(--danger);">
-        <h2>🚨 ತುರ್ತು ಎಚ್ಚರಿಕೆ / ರಜೆ ಘೋಷಣೆ (Emergency SOS Alert)</h2>
+      <div class="card">
+        <h2>🚌 ಶಾಲಾ ಬಸ್ ಲೈವ್ GPS ಲೊಕೇಶನ್</h2>
+        <div id="pBusLiveStatus"></div>
+      </div>
+
+      <div class="card" style="border-left: 4px solid var(--danger);">
+        <h2>🚨 ತುರ್ತು ಎಚ್ಚರಿಕೆ / ರಜೆ ಘೋಷಣೆ</h2>
         <form onsubmit="publishEmergencyAlert(event)">
-          <div class="form-group" style="margin-bottom:10px;">
-            <label>ತುರ್ತು ಸಂದೇಶ ಬರೆಯಿರಿ (ಉದಾ: ಭಾರಿ ಮಳೆಯ ಕಾರಣ ಇಂದು ಶಾಲೆಗೆ ರಜೆ ಇರುತ್ತದೆ):</label>
-            <input type="text" id="sosMessageInput" placeholder="ಎಲ್ಲಾ ಪೋಷಕರಿಗೆ ಕಾಣಿಸುವ ತುರ್ತು ಸೂಚನೆ..." required />
+          <div class="form-group" style="margin-bottom:8px;">
+            <input type="text" id="sosMessageInput" placeholder="ತುರ್ತು ಸೂಚನೆ ಬರೆಯಿರಿ..." required />
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-danger">📢 ತುರ್ತು ಎಚ್ಚರಿಕೆ ಪ್ರಕಟಿಸಿ</button>
-            <button type="button" class="btn btn-dark" onclick="clearEmergencyAlert()">ಎಚ್ಚರಿಕೆ ತೆರವುಗೊಳಿಸಿ</button>
+            <button type="submit" class="btn btn-danger" style="font-size:0.82rem;">📢 ಪ್ರಕಟಿಸಿ</button>
+            <button type="button" class="btn btn-dark" style="font-size:0.82rem;" onclick="clearEmergencyAlert()">ತೆರವುಗೊಳಿಸಿ</button>
           </div>
         </form>
       </div>
 
-      <!-- Add Teacher -->
       <div class="card">
-        <h2>➕ ಹೊಸ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ (Add Teacher)</h2>
+        <h2>➕ ಹೊಸ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ</h2>
         <form onsubmit="addTeacher(event)">
           <div class="form-grid">
             <div class="form-group">
-              <label>ಶಿಕ್ಷಕರ ಹೆಸರು (Teacher Name) *</label>
+              <label>ಶಿಕ್ಷಕರ ಹೆಸರು *</label>
               <input type="text" id="tNewName" placeholder="ಶಿಕ್ಷಕರ ಹೆಸರು" required />
             </div>
             <div class="form-group">
@@ -596,40 +720,33 @@
               <input type="tel" id="tNewMobile" pattern="[0-9]{10}" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್" required />
             </div>
             <div class="form-group">
-              <label>ತರಗತಿ / ವಿಭಾಗ (Assigned Class) *</label>
-              <input type="text" id="tNewClass" placeholder="ಉದಾ: 5ನೇ ತರಗತಿ A" required />
+              <label>ತರಗತಿ (Class) *</label>
+              <input type="text" id="tNewClass" placeholder="ಉದಾ: 6ನೇ ತರಗತಿ" required />
             </div>
           </div>
           <br />
-          <button type="submit" class="btn btn-primary">ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ಐಡಿ ಸೃಷ್ಟಿಸಿ</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;">ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ & ID ಪಡೆಯಿರಿ</button>
         </form>
       </div>
 
-      <!-- Teachers & Class Strength -->
       <div class="card">
-        <h2>👩‍🏫 ಶಿಕ್ಷಕರ ಪಟ್ಟಿ ಮತ್ತು ಪ್ರತಿ ತರಗತಿಯ ಮಕ್ಕಳ ಸಂಖ್ಯೆ</h2>
+        <h2>👩‍🏫 ಶಿಕ್ಷಕರ ಪಟ್ಟಿ & ಮಕ್ಕಳ ಸಂಖ್ಯೆ</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>ಟೀಚರ್ ಐಡಿ (4-Digit)</th>
-                <th>ಶಿಕ್ಷಕರ ಹೆಸರು</th>
+                <th>ID</th>
+                <th>ಶಿಕ್ಷಕರು</th>
                 <th>ತರಗತಿ</th>
                 <th>ಮೊಬೈಲ್</th>
-                <th>ಒಟ್ಟು ಮಕ್ಕಳು</th>
-                <th>ಇಂದು ಹಾಜರಿ</th>
+                <th>ಮಕ್ಕಳು</th>
+                <th>ಹಾಜರಿ</th>
                 <th>ಕ್ರಿಯೆ</th>
               </tr>
             </thead>
             <tbody id="pTeachersTable"></tbody>
           </table>
         </div>
-      </div>
-
-      <!-- Complaints -->
-      <div class="card">
-        <h2>📩 ಪೋಷಕರಿಂದ ಬಂದ ದೂರುಗಳು / ರಜೆ ಸಂದೇಶಗಳು</h2>
-        <div id="pComplaintsList"></div>
       </div>
     </div>
   </section>
@@ -638,13 +755,11 @@
   <section id="view-teacher" class="hidden">
     <div id="teacher-auth" class="card">
       <h2>👩‍🏫 ಶಿಕ್ಷಕರ ಲಾಗಿನ್ (Teacher Login)</h2>
-      <p class="info-note">ಪ್ರಾಂಶುಪಾಲರು ನೀಡಿದ ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಟೀಚರ್ ಐಡಿ (Teacher ID) ಹಾಕಿ ಲಾಗಿನ್ ಆಗಿ.</p>
+      <p class="info-note">ಪ್ರಾಂಶುಪಾಲರು ನೀಡಿದ ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಟೀಚರ್ ಐಡಿ ಹಾಕಿ ಲಾಗಿನ್ ಆಗಿ.</p>
       <form onsubmit="loginTeacher(event)">
-        <div class="form-grid">
-          <div class="form-group">
-            <label>4-ಡಿಜಿಟ್ ಟೀಚರ್ ಐಡಿ (Teacher ID) *</label>
-            <input type="text" id="tLoginId" maxlength="4" placeholder="ಉದಾ: 7392" required />
-          </div>
+        <div class="form-group">
+          <label>4-ಡಿಜಿಟ್ ಟೀಚರ್ ಐಡಿ *</label>
+          <input type="text" id="tLoginId" maxlength="4" placeholder="ಉದಾ: 7392" required />
         </div>
         <br />
         <button type="submit" class="btn btn-primary" style="width:100%;">🔓 ಶಿಕ್ಷಕರ ಪ್ಯಾನೆಲ್ ತೆರೆಯಿರಿ</button>
@@ -652,43 +767,45 @@
     </div>
 
     <div id="teacher-dash" class="hidden">
-      <div class="card" style="background:#eff6ff;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <strong id="tDispName" style="font-size:1.08rem; color:var(--primary);"></strong>
-            <div id="tDispMeta" style="font-size:0.84rem; color:var(--muted);"></div>
-          </div>
-          <div>
-            <span class="badge badge-green" id="tStudentCountBadge">ಒಟ್ಟು ಮಕ್ಕಳು: 0</span>
-            <button class="btn btn-danger" style="padding:6px 12px; font-size:0.8rem; margin-left:6px;" onclick="logoutTeacher()">ಲಾಗ್ ಔಟ್</button>
-          </div>
+      <div class="digital-id-strip">
+        <div>
+          <div style="font-size:0.72rem; color:#94a3b8;">ಟೀಚರ್ ID</div>
+          <div class="digital-id-chip">🆔 <span id="tDispId">----</span></div>
+        </div>
+        <div style="flex:1; min-width:150px; font-size:0.8rem;">
+          <strong id="tDispName" style="color:#f8fafc;"></strong>
+          <div id="tDispMeta" style="color:#cbd5e1; font-size:0.72rem;"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="badge badge-green" id="tStudentCountBadge">ಮಕ್ಕಳು: 0</span>
+          <button class="btn btn-danger" style="padding:5px 9px; font-size:0.74rem;" onclick="logoutTeacher()">ಲಾಗ್ ಔಟ್</button>
         </div>
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" id="tTabAtt" onclick="switchTeacherTab('att')">📸 ಕ್ಯಾಮೆರಾ ಹಾಜರಾತಿ</button>
-        <button class="tab-btn" id="tTabAdd" onclick="switchTeacherTab('add')">➕ ಮಕ್ಕಳನ್ನು ಸೇರಿಸಿ</button>
-        <button class="tab-btn" id="tTabReport" onclick="switchTeacherTab('report')">📊 ವಾರ್ಷಿಕ ವರದಿ & ಡೌನ್‌ಲೋಡ್</button>
-        <button class="tab-btn" id="tTabMem" onclick="switchTeacherTab('mem')">🖼️ ಶಾಲಾ ನೆನಪುಗಳು (Memories)</button>
+        <button class="tab-btn active" id="tTabAtt" onclick="switchTeacherTab('att')">📸 ಹಾಜರಾತಿ</button>
+        <button class="tab-btn" id="tTabAdd" onclick="switchTeacherTab('add')">➕ ಮಕ್ಕಳ ಸೇರ್ಪಡೆ</button>
+        <button class="tab-btn" id="tTabComp" onclick="switchTeacherTab('comp')">📩 ಪೋಷಕರ ದೂರು <span id="tCompBadge" class="badge badge-red hidden">0</span></button>
+        <button class="tab-btn" id="tTabReport" onclick="switchTeacherTab('report')">📊 ವರದಿ & ನೆನಪು</button>
       </div>
 
-      <!-- TAB 1: Camera Attendance -->
       <div id="t-sec-att" class="card">
-        <h2>📸 ಕ್ಯಾಮೆರಾ ಫೇಸ್ ಹಾಜರಾತಿ & ಆಟೋ ವಾಟ್ಸಾಪ್</h2>
-        <div class="form-group" style="max-width:250px; margin-bottom:12px;">
-          <label>ಹಾಜರಾತಿ ದಿನಾಂಕ (Date):</label>
+        <h2>📸 ಫೇಸ್ ಮ್ಯಾಚ್ ಕ್ಯಾಮೆರಾ ಹಾಜರಾತಿ</h2>
+        <div class="info-note">
+          ಮಗುವನ್ನು ಸೇರಿಸುವಾಗ ತೆಗೆದ ಫೋಟೋಗೆ ಈಗ ಕ್ಯಾಮೆರಾದಲ್ಲಿ ತೋರಿಸುವ ಮುಖ ಸರಿಯಾಗಿ ಮ್ಯಾಚ್ (Face Match) ಆದರೆ ಮಾತ್ರ ಹಾಜರಾತಿ ಯಶಸ್ವಿಯಾಗುತ್ತದೆ! ಬೇರೆ ಯಾರದ್ದೋ ಮುಖ ತೋರಿಸಿದರೆ ಹಾಜರಾತಿ ತಿರಸ್ಕೃತಗೊಳ್ಳುತ್ತದೆ.
+        </div>
+
+        <div class="form-group" style="max-width:220px; margin-bottom:10px;">
+          <label>ದಿನಾಂಕ (Date):</label>
           <input type="date" id="attDate" onchange="renderTeacherStudents()" />
         </div>
 
         <div class="camera-box">
-          <p style="font-size:0.84rem; margin-bottom:8px; color:#bae6fd;">
-            ಮಗುವಿನ ಮುಖವನ್ನು ಕ್ಯಾಮೆರಾ ಮುಂದೆ ಹಿಡಿದು ಮಗುವಿನ ಹೆಸರಿನ ಮುಂದೆ <b>"📸 ಫೇಸ್ ಕ್ಯಾಪ್ಚರ್ & ಹಾಜರಿ"</b> ಒತ್ತಿರಿ.
-          </p>
-          <video id="videoStream" autoplay playsinline></video>
-          <canvas id="photoCanvas" class="hidden"></canvas>
+          <video id="attVideoStream" autoplay playsinline></video>
+          <canvas id="attCanvas" class="hidden"></canvas>
           <div style="margin-top:8px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary" onclick="startCamera()">📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ</button>
-            <button type="button" class="btn btn-dark" onclick="switchCameraFacing()">🔄 ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ (Front/Back)</button>
+            <button type="button" class="btn btn-secondary" style="font-size:0.82rem;" onclick="startCamera('attVideoStream')">📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ</button>
+            <button type="button" class="btn btn-dark" style="font-size:0.82rem;" onclick="switchCameraFacing('attVideoStream')">🔄 ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ</button>
           </div>
         </div>
 
@@ -696,22 +813,37 @@
         <div id="tStudentsAttList"></div>
       </div>
 
-      <!-- TAB 2: Add Student -->
       <div id="t-sec-add" class="card hidden">
-        <h2>➕ ಹೊಸ ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಸೇರಿಸಿ (Add Student)</h2>
-        <p class="info-note">ಜಿಲ್ಲೆ, ತಾಲ್ಲೂಕು, ಊರು ಮತ್ತು ಶಾಲೆಯ ಹೆಸರು ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ತುಂಬಲ್ಪಟ್ಟಿದೆ.</p>
+        <h2>➕ ಹೊಸ ಮಗುವನ್ನು ಸೇರಿಸಿ (ಫೋಟೋ ಕಡ್ಡಾಯ)</h2>
+        <p class="info-note">ಮೊದಲು ಮಗುವಿನ ಸ್ಪಷ್ಟ ಮುಖದ ಫೋಟೋ ತೆಗೆಯಿರಿ. ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಈ ಫೋಟೋಗೆ ಮುಖ ಮ್ಯಾಚ್ ಆದಾಗ ಮಾತ್ರ ಹಾಜರಾತಿ ಬೀಳುತ್ತದೆ.</p>
+
+        <div class="camera-box">
+          <p style="font-size:0.8rem; color:#7dd3fc; margin-bottom:6px;">ಹಂತ 1: ಮಗುವಿನ ಮುಖದ ಫೋಟೋ ಕ್ಯಾಪ್ಚರ್ ಮಾಡಿ *</p>
+          <video id="regVideoStream" autoplay playsinline></video>
+          <canvas id="regCanvas" class="hidden"></canvas>
+          <div id="regPhotoPreviewWrap" class="hidden" style="margin-top:8px;">
+            <img id="regPhotoPreview" style="width:120px; height:120px; border-radius:12px; object-fit:cover; border:3px solid #22c55e;" />
+            <div style="font-size:0.78rem; color:#86efac; margin-top:4px;">✅ ಮಗುವಿನ ಫೋಟೋ ಸೆರೆಹಿಡಿಯಲಾಗಿದೆ</div>
+          </div>
+          <div style="margin-top:8px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" style="font-size:0.8rem;" onclick="startCamera('regVideoStream')">📷 ಕ್ಯಾಮೆರಾ ಆನ್</button>
+            <button type="button" class="btn btn-accent" style="font-size:0.8rem;" onclick="captureStudentRegPhoto()">📸 ಫೋಟೋ ತೆಗೆಯಿರಿ</button>
+            <button type="button" class="btn btn-dark" style="font-size:0.8rem;" onclick="switchCameraFacing('regVideoStream')">🔄 ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ</button>
+          </div>
+        </div>
+
         <form onsubmit="addStudent(event)">
           <div class="form-grid">
             <div class="form-group">
-              <label>ಮಗುವಿನ ಹೆಸರು (Student Name) *</label>
+              <label>ಮಗುವಿನ ಹೆಸರು *</label>
               <input type="text" id="sName" placeholder="ವಿದ್ಯಾರ್ಥಿಯ ಪೂರ್ಣ ಹೆಸರು" required />
             </div>
             <div class="form-group">
-              <label>ತಂದೆಯ ಹೆಸರು (Father Name) *</label>
+              <label>ತಂದೆಯ ಹೆಸರು *</label>
               <input type="text" id="sFather" placeholder="ತಂದೆಯ ಹೆಸರು" required />
             </div>
             <div class="form-group">
-              <label>ತಾಯಿಯ ಹೆಸರು (Mother Name) *</label>
+              <label>ತಾಯಿಯ ಹೆಸರು *</label>
               <input type="text" id="sMother" placeholder="ತಾಯಿಯ ಹೆಸರು" required />
             </div>
             <div class="form-group">
@@ -720,15 +852,11 @@
             </div>
             <div class="form-group">
               <label>ತರಗತಿ (Class) *</label>
-              <input type="text" id="sClass" placeholder="ಉದಾ: 5ನೇ ತರಗತಿ" required />
+              <input type="text" id="sClass" readonly />
             </div>
             <div class="form-group">
-              <label>ಜಿಲ್ಲೆ (Auto-Filled)</label>
-              <input type="text" id="sAutoDistrict" readonly />
-            </div>
-            <div class="form-group">
-              <label>ತಾಲ್ಲೂಕು (Auto-Filled)</label>
-              <input type="text" id="sAutoTaluk" readonly />
+              <label>ಜಿಲ್ಲೆ / ತಾಲ್ಲೂಕು (Auto-Filled)</label>
+              <input type="text" id="sAutoDistTaluk" readonly />
             </div>
             <div class="form-group">
               <label>ಊರು & ಶಾಲೆ (Auto-Filled)</label>
@@ -736,54 +864,54 @@
             </div>
           </div>
           <br />
-          <button type="submit" class="btn btn-success">✅ ಮಗುವನ್ನು ಸೇರಿಸಿ & ಸ್ಟೂಡೆಂಟ್ ಐಡಿ ಪಡೆಯಿರಿ</button>
+          <button type="submit" class="btn btn-success" style="width:100%;">✅ ಮಗುವನ್ನು ಸೇರಿಸಿ & ಚಿಕ್ಕ ID ಪಡೆಯಿರಿ</button>
         </form>
       </div>
 
-      <!-- TAB 3: Yearly Report -->
+      <div id="t-sec-comp" class="card hidden">
+        <h2>📩 ನಿಮ್ಮ ತರಗತಿಯ ಪೋಷಕರ ದೂರು / ರಜೆ ಸಂದೇಶಗಳು</h2>
+        <p class="info-note">ನಿಮ್ಮ ತರಗತಿಯ ಮಕ್ಕಳ ಪೋಷಕರು ಕಳುಹಿಸಿದ ಸಂದೇಶಗಳು ಮಾತ್ರ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</p>
+        <div id="tComplaintsList"></div>
+      </div>
+
       <div id="t-sec-report" class="card hidden">
-        <h2>📊 ವಾರ್ಷಿಕ ಹಾಜರಾತಿ ವರದಿ ಮತ್ತು ಫೈಲ್ ಡೌನ್‌ಲೋಡ್</h2>
-        <div style="margin-bottom:14px;">
-          <button class="btn btn-success" onclick="downloadAttendanceCSV()">📥 ವಾರ್ಷಿಕ ಹಾಜರಾತಿ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ (Excel/CSV)</button>
+        <h2>📊 ವಾರ್ಷಿಕ ಹಾಜರಾತಿ ವರದಿ & ಡೌನ್‌ಲೋಡ್</h2>
+        <div style="margin-bottom:12px;">
+          <button class="btn btn-success" style="font-size:0.84rem;" onclick="downloadAttendanceCSV()">📥 ವಾರ್ಷಿಕ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ (Excel/CSV)</button>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" style="margin-bottom:20px;">
           <table>
             <thead>
               <tr>
-                <th>ಸ್ಟೂಡೆಂಟ್ ಐಡಿ</th>
+                <th>ID</th>
                 <th>ಮಗುವಿನ ಹೆಸರು</th>
                 <th>ತಂದೆ / ತಾಯಿ</th>
-                <th>ವಾಟ್ಸಾಪ್</th>
-                <th>ಹಾಜರಾದ ದಿನಗಳು</th>
-                <th>ಗೈರಾದ ದಿನಗಳು</th>
-                <th>ಶೇಕಡಾವಾರು (%)</th>
+                <th>ಹಾಜರಿ</th>
+                <th>ಗೈರು</th>
+                <th>%</th>
               </tr>
             </thead>
             <tbody id="tYearlyReportTable"></tbody>
           </table>
         </div>
-      </div>
 
-      <!-- TAB 4: School Memories -->
-      <div id="t-sec-mem" class="card hidden">
-        <h2>🖼️ ಶಾಲಾ ನೆನಪುಗಳು (School Memories & Events)</h2>
-        <form onsubmit="addMemory(event)" style="margin-bottom:18px;">
+        <h2>🖼️ ಶಾಲಾ ನೆನಪುಗಳು (School Memories)</h2>
+        <form onsubmit="addMemory(event)" style="margin-bottom:14px;">
           <div class="form-grid">
             <div class="form-group">
-              <label>ಕಾರ್ಯಕ್ರಮದ ಶೀರ್ಷಿಕೆ (Event Title) *</label>
-              <input type="text" id="memTitle" placeholder="ಉದಾ: ಶಾಲಾ ವಾರ್ಷಿಕೋತ್ಸವ / ಕ್ರೀಡಾಕೂಟ" required />
+              <label>ಕಾರ್ಯಕ್ರಮದ ಹೆಸರು *</label>
+              <input type="text" id="memTitle" placeholder="ಉದಾ: ಕ್ರೀಡಾಕೂಟ / ವಾರ್ಷಿಕೋತ್ಸವ" required />
             </div>
             <div class="form-group">
-              <label>ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ (Upload Photo) *</label>
+              <label>ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ *</label>
               <input type="file" id="memPhoto" accept="image/*" required />
             </div>
           </div>
-          <div class="form-group" style="margin-top:10px;">
-            <label>ನೆನಪಿನ ವಿವರಣೆ (Description)</label>
-            <input type="text" id="memDesc" placeholder="ಈ ದಿನದ ವಿಶೇಷತೆ ಬರೆಯಿರಿ..." />
+          <div class="form-group" style="margin-top:8px;">
+            <input type="text" id="memDesc" placeholder="ವಿವರಣೆ ಬರೆಯಿರಿ..." />
           </div>
           <br />
-          <button type="submit" class="btn btn-primary">📤 ನೆನಪಿನ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</button>
+          <button type="submit" class="btn btn-primary" style="font-size:0.84rem;">📤 ನೆನಪಿನ ಫೋಟೋ ಅಪ್‌ಲೋಡ್</button>
         </form>
         <div id="tMemoriesGrid" class="memory-grid"></div>
       </div>
@@ -793,37 +921,52 @@
   <!-- ==================== 3. BUS DRIVER PANEL ==================== -->
   <section id="view-driver" class="hidden">
     <div class="card">
-      <h2>🚌 ಶಾಲಾ ಬಸ್ ಡ್ರೈವರ್ ಪ್ಯಾನೆಲ್ (Pick-up & Drop)</h2>
-      <p class="info-note">ಬೆಳಿಗ್ಗೆ ಮಗುವನ್ನು ಬಸ್ಸಿಗೆ ಹತ್ತಿಸಿಕೊಳ್ಳುವಾಗ ಮತ್ತು ಸಾಯಂಕಾಲ ಮನೆಗೆ ಬಿಡುವಾಗ ಮಗುವಿನ <b>ಸ್ಟೂಡೆಂಟ್ ಐಡಿ</b> ಹಾಕಿ <b>OK</b> ಒತ್ತಿರಿ. ತಕ್ಷಣ ಪೋಷಕರಿಗೆ ವಾಟ್ಸಾಪ್ ಸಂದೇಶ ಹೋಗುತ್ತದೆ.</p>
+      <h2>🛰️ ಲೈವ್ ಗೂಗಲ್ GPS ಟ್ರ್ಯಾಕಿಂಗ್ (Bus Live Location)</h2>
+      <div class="gps-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong id="gpsStatusText" style="color:#166534; font-size:0.9rem;">🔴 GPS ಆಫ್ ಆಗಿದೆ</strong>
+            <div id="gpsCoordsText" style="font-size:0.76rem; color:var(--muted);">ಡ್ಯೂಟಿ ಶುರು ಮಾಡುವ ಮೊದಲು GPS ಆನ್ ಮಾಡಿ</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-success" style="padding:8px 12px; font-size:0.82rem;" onclick="startBusGPS()">🛰️ ಲೈವ್ GPS ಆನ್ ಮಾಡಿ</button>
+            <button type="button" class="btn btn-danger" style="padding:8px 12px; font-size:0.82rem;" onclick="stopBusGPS()">⏹️ ನಿಲ್ಲಿಸಿ</button>
+          </div>
+        </div>
+        <iframe id="driverMapFrame" class="map-frame hidden" loading="lazy"></iframe>
+      </div>
+
+      <h2>🚌 ಮಕ್ಕಳ ಬಸ್ ಹಾಜರಾತಿ & ವಾಟ್ಸಾಪ್ GPS ಲಿಂಕ್</h2>
+      <p class="info-note">ಮಗುವಿನ ID ಹಾಕಿ <b>OK</b> ಒತ್ತಿದ ತಕ್ಷಣ ಪೋಷಕರಿಗೆ ಬಸ್ ಎಲ್ಲಿದೆ ಎಂಬ <b>ಲೈವ್ ಗೂಗಲ್ ರೋಡ್ ಮ್ಯಾಪ್ ಲಿಂಕ್</b> ವಾಟ್ಸಾಪ್‌ಗೆ ಹೋಗುತ್ತದೆ.</p>
 
       <div class="form-grid">
         <div class="form-group">
-          <label>ಮಗುವಿನ ಸ್ಟೂಡೆಂಟ್ ಐಡಿ (Student ID) *</label>
-          <input type="text" id="busStudentId" placeholder="ಉದಾ: STU101" />
+          <label>ಮಗುವಿನ ID (Student ID) *</label>
+          <input type="text" id="busStudentId" placeholder="ಉದಾ: S101" />
         </div>
         <div class="form-group">
-          <label>ಸಮಯ / ಸ್ಥಿತಿ ಆಯ್ಕೆಮಾಡಿ (Trip Type) *</label>
+          <label>ಸಮಯ / ಸ್ಥಿತಿ *</label>
           <select id="busTripType">
-            <option value="PICKUP">🌅 ಬೆಳಿಗ್ಗೆ ಬಸ್ ಹತ್ತಿದ್ದಾರೆ (Morning Pick-up)</option>
-            <option value="DROP">🌇 ಸಾಯಂಕಾಲ ಮನೆಗೆ ಇಳಿದಿದ್ದಾರೆ (Evening Drop)</option>
+            <option value="PICKUP">🌅 ಬೆಳಿಗ್ಗೆ ಬಸ್ ಹತ್ತಿದ್ದಾರೆ (Pick-up)</option>
+            <option value="DROP">🌇 ಸಾಯಂಕಾಲ ಮನೆಗೆ ಇಳಿದಿದ್ದಾರೆ (Drop)</option>
           </select>
         </div>
       </div>
       <br />
-      <button class="btn btn-success" style="width:100%; font-size:1.05rem;" onclick="submitBusEntry()">✅ OK ಒತ್ತಿ & ಪೋಷಕರಿಗೆ ವಾಟ್ಸಾಪ್ ಕಳುಹಿಸಿ</button>
+      <button class="btn btn-success" style="width:100%; font-size:1rem;" onclick="submitBusEntry()">✅ OK ಒತ್ತಿ & ಗೂಗಲ್ GPS ಲಿಂಕ್ ಕಳುಹಿಸಿ</button>
     </div>
 
     <div class="card">
-      <h2>📋 ಇಂದಿನ ಬಸ್ ಪ್ರಯಾಣದ ದಾಖಲೆಗಳು (Bus Logs)</h2>
+      <h2>📋 ಇಂದಿನ ಬಸ್ ಪ್ರಯಾಣದ ದಾಖಲೆಗಳು</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>ಸಮಯ</th>
-              <th>ಸ್ಟೂಡೆಂಟ್ ಐಡಿ</th>
-              <th>ಮಗುವಿನ ಹೆಸರು</th>
+              <th>ID</th>
+              <th>ಮಗು</th>
               <th>ಸ್ಥಿತಿ</th>
-              <th>ವಾಟ್ಸಾಪ್</th>
+              <th>GPS ಮ್ಯಾಪ್</th>
             </tr>
           </thead>
           <tbody id="busLogsTable"></tbody>
@@ -835,12 +978,12 @@
   <!-- ==================== 4. PARENTS PANEL ==================== -->
   <section id="view-parent" class="hidden">
     <div id="parent-auth" class="card">
-      <h2>👨‍👩‍👧 ಪೋಷಕರ ಲಾಗಿನ್ (Parents & Student Portal)</h2>
+      <h2>👨‍👩‍👧 ಪೋಷಕರ ಲಾಗಿನ್ (Parents Portal)</h2>
       <form onsubmit="loginParent(event)">
         <div class="form-grid">
           <div class="form-group">
-            <label>ಮಗುವಿನ ಸ್ಟೂಡೆಂಟ್ ಐಡಿ (Student ID) *</label>
-            <input type="text" id="parStudentId" placeholder="ಉದಾ: STU101" required />
+            <label>ಮಗುವಿನ ID (Student ID) *</label>
+            <input type="text" id="parStudentId" placeholder="ಉದಾ: S101" required />
           </div>
           <div class="form-group">
             <label>ನೋಂದಾಯಿತ ವಾಟ್ಸಾಪ್ ನಂಬರ್ *</label>
@@ -853,32 +996,56 @@
     </div>
 
     <div id="parent-dash" class="hidden">
-      <div class="card" style="background:#f0fdf4;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h3 id="parChildName" style="color:var(--primary);"></h3>
-            <p id="parChildMeta" style="font-size:0.85rem; color:var(--muted);"></p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-voice" style="padding:7px 12px; font-size:0.82rem;" onclick="readParentSummaryVoice()">🔊 ಕನ್ನಡ ಧ್ವನಿಯಲ್ಲಿ ಕೇಳಿ</button>
-            <button class="btn btn-danger" style="padding:7px 12px; font-size:0.82rem;" onclick="logoutParent()">ಹೊರಬನ್ನಿ</button>
-          </div>
+      <div class="digital-id-strip">
+        <img id="parChildAvatar" class="stu-avatar" src="" alt="Student" />
+        <div style="flex:1; min-width:140px;">
+          <div class="digital-id-chip" style="font-size:0.8rem; padding:2px 8px;">🆔 <span id="parChildIdBadge"></span></div>
+          <div id="parChildName" style="font-weight:800; font-size:0.98rem; margin-top:3px;"></div>
+          <div id="parChildMeta" style="font-size:0.74rem; color:#cbd5e1;"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <button class="btn btn-voice" style="padding:5px 10px; font-size:0.74rem;" onclick="readParentSummaryVoice()">🔊 ಕೇಳಿ</button>
+          <button class="btn btn-danger" style="padding:5px 10px; font-size:0.74rem;" onclick="logoutParent()">ಲಾಗ್ ಔಟ್</button>
         </div>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-box">
+      <div class="stats-grid-4" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="stat-box-mini">
           <div class="stat-num" style="color:var(--success);" id="parPresentDays">0</div>
-          <div class="stat-label">ಶಾಲೆಗೆ ಹೋದ ದಿನಗಳು</div>
+          <div class="stat-label">ಹಾಜರಾದ ದಿನಗಳು</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box-mini">
           <div class="stat-num" style="color:var(--danger);" id="parAbsentDays">0</div>
-          <div class="stat-label">ರಜೆ ಮಾಡಿದ ದಿನಗಳು</div>
+          <div class="stat-label">ರಜೆ ದಿನಗಳು</div>
         </div>
       </div>
 
       <div class="card">
-        <h2>📅 ಇತ್ತೀಚಿನ ಹಾಜರಾತಿ ಮತ್ತು ಕ್ಯಾಮೆರಾ ಫೋಟೋಗಳು</h2>
+        <h2>🚌 ಶಾಲಾ ಬಸ್ ಲೈವ್ ಗೂಗಲ್ ರೋಡ್ ಮ್ಯಾಪ್</h2>
+        <div id="parBusLiveBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>✍️ ಮಗುವಿನ ಟೀಚರ್‌ಗೆ ರಜೆ / ದೂರು ಸಂದೇಶ ಕಳುಹಿಸಿ</h2>
+        <p class="info-note">ಈ ಸಂದೇಶ ನೇರವಾಗಿ ನಿಮ್ಮ ಮಗುವಿನ ತರಗತಿ ಶಿಕ್ಷಕರ (Class Teacher) ಹಾಜರಾತಿ ಪ್ಯಾನೆಲ್‌ಗೆ ಹೋಗುತ್ತದೆ.</p>
+        <form onsubmit="submitComplaint(event)">
+          <div class="form-group" style="margin-bottom:8px;">
+            <label>ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ:</label>
+            <select id="compType">
+              <option value="ರಜೆ ಮಾಹಿತಿ (Leave)">ಮಗು ಇಂದು ಶಾಲೆಗೆ ಬರುತ್ತಿಲ್ಲ (Leave Info)</option>
+              <option value="ಶಿಕ್ಷಕರಿಗೆ ದೂರು (Complaint)">ತರಗತಿ / ಮಗುವಿನ ಬಗ್ಗೆ ದೂರು (Complaint)</option>
+              <option value="ಬಸ್ ಸಮಸ್ಯೆ (Bus Issue)">ಶಾಲಾ ಬಸ್ ಬಗ್ಗೆ ದೂರು (Bus Issue)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <textarea id="compText" rows="2" placeholder="ಸಂದೇಶ ಅಥವಾ ಕಾರಣ ಬರೆಯಿರಿ..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;">📨 ಶಿಕ್ಷಕರಿಗೆ ಕಳುಹಿಸಿ</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>📅 ಹಾಜರಾತಿ & ಫೇಸ್ ಕ್ಯಾಪ್ಚರ್ ದಾಖಲೆ</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -895,26 +1062,7 @@
       </div>
 
       <div class="card">
-        <h2>✍️ ರಜೆ ಕಾರಣ ತಿಳಿಸಿ / ಪ್ರಾಂಶುಪಾಲರಿಗೆ ದೂರು (Complaint) ನೀಡಿ</h2>
-        <form onsubmit="submitComplaint(event)">
-          <div class="form-group" style="margin-bottom:10px;">
-            <label>ವಿಷಯ ಆಯ್ಕೆಮಾಡಿ:</label>
-            <select id="compType">
-              <option value="ರಜೆ ಅರ್ಜಿ (Leave Reason)">ಮಗು ಶಾಲೆಗೆ ಬರದಿರಲು ಕಾರಣ (Leave Info)</option>
-              <option value="ಶಾಲಾ ದೂರು (School Complaint)">ಶಾಲೆ / ಶಿಕ್ಷಕರ ಬಗ್ಗೆ ದೂರು (Complaint)</option>
-              <option value="ಬಸ್ ಸಮಸ್ಯೆ (Bus Issue)">ಶಾಲಾ ಬಸ್ ಬಗ್ಗೆ ದೂರು (Bus Issue)</option>
-            </select>
-          </div>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label>ಸಂಪೂರ್ಣ ವಿವರ ಬರೆಯಿರಿ *</label>
-            <textarea id="compText" rows="3" placeholder="ನಿಮ್ಮ ಸಂದೇಶ ಅಥವಾ ದೂರನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-accent">📨 ಪ್ರಾಂಶುಪಾಲರಿಗೆ ಕಳುಹಿಸಿ</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2>🖼️ ಶಾಲಾ ನೆನಪುಗಳು (School Memories)</h2>
+        <h2>🖼️ ಶಾಲಾ ನೆನಪುಗಳು</h2>
         <div id="parMemoriesGrid" class="memory-grid"></div>
       </div>
     </div>
@@ -923,47 +1071,45 @@
   <!-- ==================== 5. MASTER PANEL ==================== -->
   <section id="view-master" class="hidden">
     <div id="master-auth" class="card">
-      <h2>👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಲಾಗಿನ್ (Admin Control)</h2>
-      <p class="info-note">ಡೀಫಾಲ್ಟ್ ಮಾಸ್ಟರ್ ಪಾಸ್‌ವರ್ಡ್: <b>1234</b> (ಲಾಗಿನ್ ಆದ ನಂತರ ಬದಲಾಯಿಸಬಹುದು)</p>
+      <h2>👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ಲಾಗಿನ್</h2>
+      <p class="info-note">ಡೀಫಾಲ್ಟ್ ಮಾಸ್ಟರ್ PIN: <b>1234</b></p>
       <form onsubmit="loginMaster(event)">
-        <div class="form-group" style="max-width:300px;">
-          <label>ಮಾಸ್ಟರ್ ಪಾಸ್‌ವರ್ಡ್ (Master PIN) *</label>
+        <div class="form-group" style="max-width:280px;">
+          <label>ಮಾಸ್ಟರ್ PIN *</label>
           <input type="password" id="masterPinInput" placeholder="PIN ಹಾಕಿ (1234)" required />
         </div>
         <br />
-        <button type="submit" class="btn btn-primary">🔐 ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್ ತೆರೆಯಿರಿ</button>
+        <button type="submit" class="btn btn-primary">🔐 ತೆರೆಯಿರಿ</button>
       </form>
     </div>
 
     <div id="master-dash" class="hidden">
-      <div class="stats-grid">
-        <div class="stat-box">
+      <div class="stats-grid-4" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="stat-box-mini">
           <div class="stat-num" id="mStatSchools">0</div>
-          <div class="stat-label">ಒಟ್ಟು ಶಾಲೆಗಳು</div>
+          <div class="stat-label">ಶಾಲೆಗಳು</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box-mini">
           <div class="stat-num" id="mStatTeachers">0</div>
-          <div class="stat-label">ಒಟ್ಟು ಶಿಕ್ಷಕರು</div>
+          <div class="stat-label">ಶಿಕ್ಷಕರು</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box-mini">
           <div class="stat-num" id="mStatStudents">0</div>
-          <div class="stat-label">ಒಟ್ಟು ವಿದ್ಯಾರ್ಥಿಗಳು</div>
+          <div class="stat-label">ಮಕ್ಕಳು</div>
         </div>
       </div>
 
       <div class="card">
-        <h2>🏫 ನೋಂದಾಯಿತ ಎಲ್ಲಾ ಶಾಲೆಗಳ ಪಟ್ಟಿ & ನಿಯಂತ್ರಣ</h2>
+        <h2>🏫 ನೋಂದಾಯಿತ ಶಾಲೆಗಳ ಪಟ್ಟಿ & ನಿಯಂತ್ರಣ</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>ಶಾಲಾ ಐಡಿ</th>
-                <th>ಶಾಲೆಯ ಹೆಸರು</th>
-                <th>ವಿಧ</th>
-                <th>ಜಿಲ್ಲೆ / ತಾಲ್ಲೂಕು</th>
-                <th>ಪ್ರಾಂಶುಪಾಲರು</th>
+                <th>ID</th>
+                <th>ಶಾಲೆ</th>
+                <th>ಜಿಲ್ಲೆ/ತಾಲ್ಲೂಕು</th>
                 <th>ಸ್ಥಿತಿ</th>
-                <th>ನಿಯಂತ್ರಣ</th>
+                <th>ಕ್ರಿಯೆ</th>
               </tr>
             </thead>
             <tbody id="mSchoolsTable"></tbody>
@@ -972,24 +1118,32 @@
       </div>
 
       <div class="card">
-        <h2>🔑 ಮಾಸ್ಟರ್ PIN ಬದಲಿಸಿ & ಡೇಟಾ ಬ್ಯಾಕಪ್</h2>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
-          <input type="password" id="newMasterPin" placeholder="ಹೊಸ PIN ಹಾಕಿ" style="max-width:200px;" />
-          <button class="btn btn-primary" onclick="changeMasterPin()">PIN ಬದಲಿಸಿ</button>
+        <h2>⚙️ ಸಿಸ್ಟಮ್ ನಿರ್ವಹಣೆ & ಬ್ಯಾಕಪ್</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input type="password" id="newMasterPin" placeholder="ಹೊಸ PIN" style="max-width:160px;" />
+          <button class="btn btn-primary" style="font-size:0.82rem;" onclick="changeMasterPin()">PIN ಬದಲಿಸಿ</button>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-success" onclick="exportFullBackup()">💾 ಪೂರ್ಣ ಡೇಟಾ ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ (JSON)</button>
-          <button class="btn btn-danger" onclick="resetAllData()">🗑️ ಎಲ್ಲಾ ಡೇಟಾ ಕ್ಲಿಯರ್ ಮಾಡಿ (Reset)</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-success" style="font-size:0.82rem;" onclick="exportFullBackup()">💾 ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್</button>
+          <button class="btn btn-danger" style="font-size:0.82rem;" onclick="resetAllData()">🗑️ ಡೇಟಾ ಕ್ಲಿಯರ್</button>
         </div>
       </div>
     </div>
   </section>
 </div>
 
+<nav class="bottom-nav">
+  <button id="bNav-home" class="active" onclick="goHome()"><span class="icon">🏠</span>ಮುಖಪುಟ</button>
+  <button id="bNav-principal" onclick="openSection('principal')"><span class="icon">👨‍💼</span>ಪ್ರಿನ್ಸಿಪಾಲ್</button>
+  <button id="bNav-teacher" onclick="openSection('teacher')"><span class="icon">👩‍🏫</span>ಶಿಕ್ಷಕರು</button>
+  <button id="bNav-driver" onclick="openSection('driver')"><span class="icon">🚌</span>ಬಸ್ GPS</button>
+  <button id="bNav-parent" onclick="openSection('parent')"><span class="icon">👨‍👩‍👧</span>ಪೋಷಕರು</button>
+</nav>
+
 <div id="toast" class="toast"></div>
 
 <script>
-  const DB_KEY = 'SMART_SCHOOL_REAL_DB_V2';
+  const DB_KEY = 'SMART_SCHOOL_REAL_DB_V3';
 
   function getDB() {
     const raw = localStorage.getItem(DB_KEY);
@@ -1001,6 +1155,7 @@
         students: [],
         attendance: [],
         busLogs: [],
+        busLiveGps: null,
         complaints: [],
         memories: [],
         offlineQueue: [],
@@ -1017,24 +1172,26 @@
     updateNetworkAndQueueUI();
   }
 
+  let currentView = 'home';
   let currentSchoolId = null;
   let currentTeacherId = null;
   let currentStudentId = null;
   let mediaStream = null;
+  let activeVideoId = null;
   let useFrontCamera = true;
+  let capturedRegPhotoData = '';
+  let capturedRegFaceSig = null;
+  let gpsWatchId = null;
 
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3500);
+    setTimeout(() => t.classList.remove('show'), 3600);
   }
 
   function speakKannada(text) {
-    if (!('speechSynthesis' in window)) {
-      showToast('⚠️ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಸೌಲಭ್ಯ ಲಭ್ಯವಿಲ್ಲ.');
-      return;
-    }
+    if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'kn-IN';
@@ -1058,43 +1215,164 @@
     return new Date().toLocaleTimeString('kn-IN', { hour: '2-digit', minute: '2-digit' });
   }
 
-  // Online / Offline Handling
+  function computeFaceSignatureFromCanvas(canvas) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    const sx = Math.floor(w * 0.2);
+    const sy = Math.floor(h * 0.15);
+    const sw = Math.floor(w * 0.6);
+    const sh = Math.floor(h * 0.7);
+
+    const imgData = ctx.getImageData(sx, sy, sw, sh).data;
+    const grid = 8;
+    const cellW = Math.floor(sw / grid);
+    const cellH = Math.floor(sh / grid);
+    const vector = [];
+    let skinPixels = 0;
+    let totalPixels = 0;
+
+    for (let gy = 0; gy < grid; gy++) {
+      for (let gx = 0; gx < grid; gx++) {
+        let sumLuma = 0;
+        let sumRG = 0;
+        let count = 0;
+        for (let y = gy * cellH; y < (gy + 1) * cellH; y += 2) {
+          for (let x = gx * cellW; x < (gx + 1) * cellW; x += 2) {
+            const idx = (y * sw + x) * 4;
+            const r = imgData[idx];
+            const g = imgData[idx + 1];
+            const b = imgData[idx + 2];
+            const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+            sumLuma += luma;
+            sumRG += (r - g);
+            count++;
+            totalPixels++;
+            if (r > 60 && g > 35 && b > 20 && r > g && r > b && Math.abs(r - g) > 10) {
+              skinPixels++;
+            }
+          }
+        }
+        vector.push(sumLuma / Math.max(1, count));
+        vector.push((sumRG / Math.max(1, count)) + 128);
+      }
+    }
+
+    const mean = vector.reduce((a, b) => a + b, 0) / vector.length;
+    const std = Math.sqrt(vector.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / vector.length) || 1;
+    const normVector = vector.map(v => (v - mean) / std);
+    const skinRatio = skinPixels / Math.max(1, totalPixels);
+
+    return { normVector, skinRatio };
+  }
+
+  function compareFaceSignatures(sig1, sig2) {
+    if (!sig1 || !sig2 || !sig1.normVector || !sig2.normVector) return 0;
+    if (sig2.skinRatio < 0.12) return 0;
+
+    let dot = 0;
+    let mag1 = 0;
+    let mag2 = 0;
+    for (let i = 0; i < sig1.normVector.length; i++) {
+      dot += sig1.normVector[i] * sig2.normVector[i];
+      mag1 += sig1.normVector[i] * sig1.normVector[i];
+      mag2 += sig2.normVector[i] * sig2.normVector[i];
+    }
+    const cosineSim = dot / (Math.sqrt(mag1) * Math.sqrt(mag2) || 1);
+    return Math.max(0, Math.min(100, Math.round(((cosineSim + 1) / 2) * 100)));
+  }
+
+  window.addEventListener('popstate', function () {
+    if (currentView !== 'home') {
+      goHome(true);
+    }
+  });
+
+  function handleBackAction() {
+    goHome(false);
+  }
+
+  function goHome(fromPopState = false) {
+    stopCamera();
+    currentView = 'home';
+    ['home', 'principal', 'teacher', 'driver', 'parent', 'master'].forEach(v => {
+      document.getElementById('view-' + v).classList.add('hidden');
+      const navBtn = document.getElementById('bNav-' + v);
+      if (navBtn) navBtn.classList.remove('active');
+    });
+    document.getElementById('view-home').classList.remove('hidden');
+    document.getElementById('bNav-home').classList.add('active');
+    document.getElementById('headerBackBtn').classList.add('hidden');
+    document.getElementById('headerHomeBtn').classList.add('hidden');
+    document.getElementById('headerSubTitle').textContent = 'ಹಾಜರಾತಿ • ಫೇಸ್ ಮ್ಯಾಚ್ • GPS • ವಾಟ್ಸಾಪ್';
+    renderGlobalSos();
+
+    if (!fromPopState && window.history && window.history.state) {
+      window.history.back();
+    }
+  }
+
+  function openSection(role) {
+    stopCamera();
+    currentView = role;
+    ['home', 'principal', 'teacher', 'driver', 'parent', 'master'].forEach(v => {
+      document.getElementById('view-' + v).classList.add('hidden');
+      const navBtn = document.getElementById('bNav-' + v);
+      if (navBtn) navBtn.classList.remove('active');
+    });
+    document.getElementById('view-' + role).classList.remove('hidden');
+    const activeNav = document.getElementById('bNav-' + role);
+    if (activeNav) activeNav.classList.add('active');
+
+    document.getElementById('headerBackBtn').classList.remove('hidden');
+    document.getElementById('headerHomeBtn').classList.remove('hidden');
+
+    const titles = {
+      principal: '👨‍💼 ಪ್ರಾಂಶುಪಾಲರ ವಿಭಾಗ',
+      teacher: '👩‍🏫 ಶಿಕ್ಷಕರ ವಿಭಾಗ',
+      driver: '🚌 ಬಸ್ ಡ್ರೈವರ್ & ಲೈವ್ GPS',
+      parent: '👨‍👩‍👧 ಪೋಷಕರ ವಿಭಾಗ',
+      master: '👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್'
+    };
+    document.getElementById('headerSubTitle').textContent = titles[role];
+
+    if (window.history) {
+      window.history.pushState({ view: role }, '', '#' + role);
+    }
+
+    if (role === 'driver') {
+      renderBusLogs();
+      updateDriverGpsUI();
+    }
+  }
+
   function updateNetworkAndQueueUI() {
     const online = navigator.onLine;
-    const badge = document.getElementById('netStatusBadge');
-    badge.textContent = online ? '🟢 ಆನ್‌ಲೈನ್ ಸಕ್ರಿಯ (Online)' : '🔴 ಆಫ್‌ಲೈನ್ ಮೋಡ್ (Offline - ಡೇಟಾ ಸೇವ್ ಆಗುತ್ತಿದೆ)';
-
+    document.getElementById('netStatusBadge').textContent = online ? '🟢 ಆನ್‌ಲೈನ್ ಸಕ್ರಿಯ' : '🔴 ಆಫ್‌ಲೈನ್ ಮೋಡ್';
     const db = getDB();
     const qBadge = document.getElementById('offlineQueueBadge');
     if (db.offlineQueue && db.offlineQueue.length > 0) {
       qBadge.classList.remove('hidden');
-      qBadge.textContent = `⏳ ಬಾಕಿ ಆಫ್‌ಲೈನ್ ಮೆಸೇಜ್‌ಗಳು: ${db.offlineQueue.length}`;
+      qBadge.textContent = `⏳ ಬಾಕಿ: ${db.offlineQueue.length}`;
     } else {
       qBadge.classList.add('hidden');
     }
   }
 
-  window.addEventListener('online', () => {
-    updateNetworkAndQueueUI();
-    showToast('🟢 ಇಂಟರ್ನೆಟ್ ಮರಳಿದೆ! ಬಾಕಿ ಇರುವ ವಾಟ್ಸಾಪ್ ಮೆಸೇಜ್ ಕಳುಹಿಸಬಹುದು.');
-  });
-  window.addEventListener('offline', () => {
-    updateNetworkAndQueueUI();
-    showToast('🔴 ಆಫ್‌ಲೈನ್ ಮೋಡ್: ಹಾಜರಾತಿ ಸೇವ್ ಆಗುತ್ತದೆ, ನೆಟ್‌ವರ್ಕ್ ಬಂದಾಗ ಮೆಸೇಜ್ ಹೋಗುತ್ತದೆ.');
-  });
+  window.addEventListener('online', updateNetworkAndQueueUI);
+  window.addEventListener('offline', updateNetworkAndQueueUI);
 
   function sendWhatsAppMessage(phone, message, studentName = '') {
     if (!navigator.onLine) {
       const db = getDB();
       db.offlineQueue.push({ id: 'Q' + Date.now(), phone, message, studentName, time: nowTimeStr() });
       saveDB(db);
-      showToast('⏳ ಆಫ್‌ಲೈನ್ ಇರುವುದರಿಂದ ಮೆಸೇಜ್ ಕ್ಯೂನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ.');
+      showToast('⏳ ಆಫ್‌ಲೈನ್: ಮೆಸೇಜ್ ಕ್ಯೂನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ.');
       return;
     }
     const cleanPhone = phone.replace(/\D/g, '');
     const fullPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
-    const url = `https://wa.me/${fullPhone}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank');
+    window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(message)}`, '_blank');
   }
 
   function flushOfflineQueue() {
@@ -1112,8 +1390,8 @@
     if (!box) return;
     if (db.offlineQueue && db.offlineQueue.length > 0) {
       box.classList.remove('hidden');
-      box.innerHTML = `⏳ <b>${db.offlineQueue.length} ಆಫ್‌ಲೈನ್ ವಾಟ್ಸಾಪ್ ಮೆಸೇಜ್‌ಗಳು ಬಾಕಿ ಇವೆ.</b>
-        <button class="btn btn-success" style="padding:5px 12px; font-size:0.8rem; margin-left:8px;" onclick="flushOfflineQueue()">📤 ಈಗ ಕಳುಹಿಸಿ</button>`;
+      box.innerHTML = `⏳ <b>${db.offlineQueue.length} ಆಫ್‌ಲೈನ್ ವಾಟ್ಸಾಪ್ ಮೆಸೇಜ್ ಬಾಕಿ ಇದೆ.</b>
+        <button class="btn btn-success" style="padding:4px 10px; font-size:0.76rem; margin-left:6px;" onclick="flushOfflineQueue()">📤 ಈಗ ಕಳುಹಿಸಿ</button>`;
     } else {
       box.classList.add('hidden');
     }
@@ -1122,50 +1400,17 @@
   function renderGlobalSos(schoolId = null) {
     const db = getDB();
     const box = document.getElementById('globalSosBox');
-    const alerts = schoolId
-      ? db.sosAlerts.filter(a => a.schoolId === schoolId)
-      : db.sosAlerts;
+    const alerts = schoolId ? db.sosAlerts.filter(a => a.schoolId === schoolId) : db.sosAlerts;
     if (!alerts || alerts.length === 0) {
       box.classList.add('hidden');
       return;
     }
     const latest = alerts[alerts.length - 1];
     box.classList.remove('hidden');
-    box.innerHTML = `<strong>🚨 ತುರ್ತು ಶಾಲಾ ಸೂಚನೆ (${latest.schoolName} - ${latest.date}):</strong> ${latest.text}
-      <button class="btn btn-voice" style="padding:3px 10px; font-size:0.75rem; margin-left:8px;" onclick="speakKannada('${latest.text}')">🔊 ಕೇಳಿ</button>`;
+    box.innerHTML = `<strong>🚨 ತುರ್ತು ಸೂಚನೆ (${latest.schoolName}):</strong> ${latest.text}
+      <button class="btn btn-voice" style="padding:2px 8px; font-size:0.72rem; margin-left:6px;" onclick="speakKannada('${latest.text}')">🔊 ಕೇಳಿ</button>`;
   }
 
-  // ==================== NAVIGATION ====================
-  function goHome() {
-    stopCamera();
-    ['home', 'principal', 'teacher', 'driver', 'parent', 'master'].forEach(v => {
-      document.getElementById('view-' + v).classList.add('hidden');
-    });
-    document.getElementById('view-home').classList.remove('hidden');
-    document.getElementById('topNav').classList.add('hidden');
-    renderGlobalSos();
-  }
-
-  function openSection(role) {
-    ['home', 'principal', 'teacher', 'driver', 'parent', 'master'].forEach(v => {
-      document.getElementById('view-' + v).classList.add('hidden');
-    });
-    document.getElementById('view-' + role).classList.remove('hidden');
-    document.getElementById('topNav').classList.remove('hidden');
-
-    const titles = {
-      principal: '👨‍💼 ಪ್ರಾಂಶುಪಾಲರ ವಿಭಾಗ',
-      teacher: '👩‍🏫 ಶಿಕ್ಷಕರ ವಿಭಾಗ',
-      driver: '🚌 ಬಸ್ ಡ್ರೈವರ್ ವಿಭಾಗ',
-      parent: '👨‍👩‍👧 ಪೋಷಕರ ವಿಭಾಗ',
-      master: '👑 ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್'
-    };
-    document.getElementById('currentRoleBadge').textContent = titles[role];
-
-    if (role === 'driver') renderBusLogs();
-  }
-
-  // ==================== 1. PRINCIPAL LOGIC ====================
   function switchPrincipalAuth(mode) {
     document.getElementById('tabPReg').classList.toggle('active', mode === 'reg');
     document.getElementById('tabPLogin').classList.toggle('active', mode === 'login');
@@ -1190,7 +1435,7 @@
     });
     saveDB(db);
     currentSchoolId = newId;
-    showToast(`✅ ಶಾಲೆ ನೋಂದಾಯಿಸಲಾಗಿದೆ! ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಐಡಿ: ${newId}`);
+    showToast(`✅ ಶಾಲೆ ನೋಂದಾಯಿಸಲಾಗಿದೆ! ID: ${newId}`);
     loadPrincipalDashboard();
   }
 
@@ -1201,11 +1446,11 @@
     const db = getDB();
     const school = db.schools.find(s => s.id === id && s.mobile === mobile);
     if (!school) {
-      showToast('❌ ತಪ್ಪಾದ ಶಾಲಾ ಐಡಿ ಅಥವಾ ಮೊಬೈಲ್ ನಂಬರ್!');
+      showToast('❌ ತಪ್ಪಾದ ಶಾಲಾ ID ಅಥವಾ ಮೊಬೈಲ್ ನಂಬರ್!');
       return;
     }
     if (!school.active) {
-      showToast('⛔ ಈ ಶಾಲೆಯನ್ನು ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ನಿಂದ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಾಕ್ ಮಾಡಲಾಗಿದೆ.');
+      showToast('⛔ ಈ ಶಾಲೆಯನ್ನು ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ನಿಂದ ಲಾಕ್ ಮಾಡಲಾಗಿದೆ.');
       return;
     }
     currentSchoolId = school.id;
@@ -1223,13 +1468,7 @@
     const db = getDB();
     const school = db.schools.find(s => s.id === currentSchoolId);
     const text = document.getElementById('sosMessageInput').value.trim();
-    db.sosAlerts.push({
-      id: 'SOS' + Date.now(),
-      schoolId: school.id,
-      schoolName: school.schoolName,
-      text,
-      date: todayStr()
-    });
+    db.sosAlerts.push({ id: 'SOS' + Date.now(), schoolId: school.id, schoolName: school.schoolName, text, date: todayStr() });
     saveDB(db);
     document.getElementById('sosMessageInput').value = '';
     renderGlobalSos(school.id);
@@ -1241,7 +1480,7 @@
     db.sosAlerts = db.sosAlerts.filter(a => a.schoolId !== currentSchoolId);
     saveDB(db);
     renderGlobalSos(currentSchoolId);
-    showToast('✅ ತುರ್ತು ಎಚ್ಚರಿಕೆ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.');
+    showToast('✅ ಎಚ್ಚರಿಕೆ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.');
   }
 
   function loadPrincipalDashboard() {
@@ -1253,8 +1492,8 @@
     document.getElementById('principal-dash').classList.remove('hidden');
 
     document.getElementById('dispSchoolId').textContent = school.id;
-    document.getElementById('dispSchoolInfo').textContent =
-      `${school.schoolName} (${school.schoolType}) | ${school.village}, ${school.taluk}, ${school.district} | ಪ್ರಾಂಶುಪಾಲರು: ${school.principalName}`;
+    document.getElementById('dispSchoolTitle').textContent = `${school.schoolName} (${school.schoolType})`;
+    document.getElementById('dispSchoolSub').textContent = `${school.village}, ${school.taluk}, ${school.district} | ಪ್ರಿನ್ಸಿಪಾಲ್: ${school.principalName}`;
 
     const myTeachers = db.teachers.filter(t => t.schoolId === school.id);
     const myStudents = db.students.filter(s => s.schoolId === school.id);
@@ -1268,9 +1507,24 @@
     document.getElementById('pStatPresent').textContent = todayPresentIds.size;
     document.getElementById('pStatAbsent').textContent = Math.max(0, myStudents.length - todayPresentIds.size);
 
+    const busBox = document.getElementById('pBusLiveStatus');
+    if (db.busLiveGps && db.busLiveGps.active) {
+      busBox.innerHTML = `
+        <div class="gps-box" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span style="color:#166534; font-weight:700; font-size:0.84rem;">🟢 ಬಸ್ ಸಂಚಾರದಲ್ಲಿದೆ (ಕೊನೆಯ ಅಪ್‌ಡೇಟ್: ${db.busLiveGps.updatedAt})</span>
+            <a href="${db.busLiveGps.mapUrl}" target="_blank" class="btn btn-primary" style="padding:5px 10px; font-size:0.76rem;">🗺️ ಗೂಗಲ್ ಮ್ಯಾಪ್ ತೆರೆಯಿರಿ</a>
+          </div>
+          <iframe class="map-frame" src="https://maps.google.com/maps?q=${db.busLiveGps.lat},${db.busLiveGps.lng}&z=15&output=embed"></iframe>
+        </div>
+      `;
+    } else {
+      busBox.innerHTML = '<p style="color:var(--muted); font-size:0.82rem;">ಪ್ರಸ್ತುತ ಬಸ್ ಡ್ರೈವರ್ ಲೈವ್ GPS ಆನ್ ಮಾಡಿಲ್ಲ.</p>';
+    }
+
     const tbody = document.getElementById('pTeachersTable');
     tbody.innerHTML = myTeachers.length === 0
-      ? '<tr><td colspan="7" style="text-align:center;">ಇನ್ನೂ ಯಾವುದೇ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿಲ್ಲ.</td></tr>'
+      ? '<tr><td colspan="7" style="text-align:center;">ಇನ್ನೂ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿಲ್ಲ.</td></tr>'
       : myTeachers.map(t => {
         const tStudents = myStudents.filter(st => st.teacherId === t.id);
         const tPresent = tStudents.filter(st => todayPresentIds.has(st.id)).length;
@@ -1280,27 +1534,12 @@
             <td><strong>${t.name}</strong></td>
             <td>${t.className}</td>
             <td>${t.mobile}</td>
-            <td><strong>${tStudents.length} ಮಕ್ಕಳು</strong></td>
-            <td><span class="badge badge-green">${tPresent} ಹಾಜರಿ</span></td>
-            <td><button class="btn btn-danger" style="padding:4px 10px; font-size:0.78rem;" onclick="deleteTeacher('${t.id}')">ಅಳಿಸಿ</button></td>
+            <td><strong>${tStudents.length}</strong></td>
+            <td><span class="badge badge-green">${tPresent}</span></td>
+            <td><button class="btn btn-danger" style="padding:3px 8px; font-size:0.72rem;" onclick="deleteTeacher('${t.id}')">ಅಳಿಸಿ</button></td>
           </tr>
         `;
       }).join('');
-
-    const compDiv = document.getElementById('pComplaintsList');
-    const myComps = db.complaints.filter(c => c.schoolId === school.id).reverse();
-    compDiv.innerHTML = myComps.length === 0
-      ? '<p style="color:var(--muted); font-size:0.86rem;">ಯಾವುದೇ ದೂರುಗಳು ಅಥವಾ ರಜೆ ಸಂದೇಶಗಳು ಬಂದಿಲ್ಲ.</p>'
-      : myComps.map(c => `
-        <div style="border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin-bottom:8px; background:#fffbeb;">
-          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;">
-            <span class="badge badge-amber">${c.type}</span>
-            <span>${c.date}</span>
-          </div>
-          <strong>ಮಗು: ${c.studentName} (${c.studentId})</strong>
-          <p style="font-size:0.86rem; margin-top:4px;">${c.text}</p>
-        </div>
-      `).join('');
 
     renderGlobalSos(school.id);
   }
@@ -1318,7 +1557,7 @@
     });
     saveDB(db);
     e.target.reset();
-    showToast(`✅ ಶಿಕ್ಷಕರು ಸೇರ್ಪಡೆಯಾಗಿದ್ದಾರೆ! ಟೀಚರ್ ಐಡಿ: ${newTid}`);
+    showToast(`✅ ಶಿಕ್ಷಕರು ಸೇರ್ಪಡೆಯಾಗಿದ್ದಾರೆ! ID: ${newTid}`);
     loadPrincipalDashboard();
   }
 
@@ -1330,19 +1569,18 @@
     loadPrincipalDashboard();
   }
 
-  // ==================== 2. TEACHER LOGIC ====================
   function loginTeacher(e) {
     e.preventDefault();
     const tid = document.getElementById('tLoginId').value.trim();
     const db = getDB();
     const teacher = db.teachers.find(t => t.id === tid);
     if (!teacher) {
-      showToast('❌ ತಪ್ಪಾದ 4-ಡಿಜಿಟ್ ಟೀಚರ್ ಐಡಿ!');
+      showToast('❌ ತಪ್ಪಾದ 4-ಡಿಜಿಟ್ ಟೀಚರ್ ID!');
       return;
     }
     const school = db.schools.find(s => s.id === teacher.schoolId);
     if (school && !school.active) {
-      showToast('⛔ ನಿಮ್ಮ ಶಾಲೆಯ ಖಾತೆ ತಾತ್ಕಾಲಿಕವಾಗಿ ಸ್ಥಗಿತಗೊಂಡಿದೆ.');
+      showToast('⛔ ನಿಮ್ಮ ಶಾಲೆಯ ಖಾತೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ.');
       return;
     }
     currentTeacherId = teacher.id;
@@ -1365,17 +1603,17 @@
     document.getElementById('teacher-auth').classList.add('hidden');
     document.getElementById('teacher-dash').classList.remove('hidden');
 
-    document.getElementById('tDispName').textContent = `👩‍🏫 ${teacher.name} (${teacher.className})`;
-    document.getElementById('tDispMeta').textContent =
-      `ಶಾಲೆ: ${school.schoolName} | ಊರು: ${school.village}, ತಾ: ${school.taluk}, ಜಿ: ${school.district}`;
+    document.getElementById('tDispId').textContent = teacher.id;
+    document.getElementById('tDispName').textContent = `${teacher.name} (${teacher.className})`;
+    document.getElementById('tDispMeta').textContent = `${school.schoolName} | ${school.village}, ${school.taluk}`;
 
-    document.getElementById('sAutoDistrict').value = school.district;
-    document.getElementById('sAutoTaluk').value = school.taluk;
-    document.getElementById('sAutoSchool').value = `${school.village} - ${school.schoolName}`;
     document.getElementById('sClass').value = teacher.className;
+    document.getElementById('sAutoDistTaluk').value = `${school.district} / ${school.taluk}`;
+    document.getElementById('sAutoSchool').value = `${school.village} - ${school.schoolName}`;
 
     document.getElementById('attDate').value = todayStr();
     renderTeacherStudents();
+    renderTeacherComplaints();
     renderYearlyReport();
     renderMemories('tMemoriesGrid', school.id);
     renderOfflineQueueBox();
@@ -1383,20 +1621,83 @@
   }
 
   function switchTeacherTab(tab) {
-    ['att', 'add', 'report', 'mem'].forEach(t => {
+    stopCamera();
+    ['att', 'add', 'comp', 'report'].forEach(t => {
       document.getElementById('t-sec-' + t).classList.toggle('hidden', t !== tab);
       document.getElementById('tTab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
     });
-    if (tab !== 'att') stopCamera();
     if (tab === 'report') renderYearlyReport();
+    if (tab === 'comp') renderTeacherComplaints();
+  }
+
+  async function startCamera(videoElementId) {
+    try {
+      stopCamera();
+      activeVideoId = videoElementId;
+      mediaStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: useFrontCamera ? 'user' : 'environment', width: { ideal: 320 }, height: { ideal: 240 } },
+        audio: false
+      });
+      document.getElementById(videoElementId).srcObject = mediaStream;
+      showToast('📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ!');
+    } catch (err) {
+      showToast('⚠️ ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ಸಿಕ್ಕಿಲ್ಲ. ದಯವಿಟ್ಟು ಬ್ರೌಸರ್ ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನೀಡಿ.');
+    }
+  }
+
+  function switchCameraFacing(videoElementId) {
+    useFrontCamera = !useFrontCamera;
+    startCamera(videoElementId);
+  }
+
+  function stopCamera() {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(track => track.stop());
+      mediaStream = null;
+      activeVideoId = null;
+    }
+  }
+
+  function captureStudentRegPhoto() {
+    const video = document.getElementById('regVideoStream');
+    if (!mediaStream || activeVideoId !== 'regVideoStream' || video.videoWidth === 0) {
+      showToast('❌ ಮೊದಲು "ಕ್ಯಾಮೆರಾ ಆನ್" ಬಟನ್ ಒತ್ತಿ ಮಗುವಿನ ಮುಖ ತೋರಿಸಿ!');
+      return;
+    }
+    const canvas = document.getElementById('regCanvas');
+    canvas.width = 240;
+    canvas.height = 180;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const sig = computeFaceSignatureFromCanvas(canvas);
+    if (sig.skinRatio < 0.12) {
+      showToast('⚠️ ಮಗುವಿನ ಮುಖ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಿಸುತ್ತಿಲ್ಲ! ಬೆಳಕಿನಲ್ಲಿ ಮುಖವನ್ನು ಹತ್ತಿರ ಹಿಡಿದು ಮತ್ತೆ ತೆಗೆಯಿರಿ.');
+      return;
+    }
+
+    capturedRegPhotoData = canvas.toDataURL('image/jpeg', 0.75);
+    capturedRegFaceSig = sig;
+    document.getElementById('regPhotoPreview').src = capturedRegPhotoData;
+    document.getElementById('regPhotoPreviewWrap').classList.remove('hidden');
+    showToast('✅ ಮಗುವಿನ ಫೋಟೋ ಮತ್ತು ಫೇಸ್ ಡೇಟಾ ಸೆರೆಹಿಡಿಯಲಾಗಿದೆ!');
   }
 
   function addStudent(e) {
     e.preventDefault();
+    if (!capturedRegPhotoData || !capturedRegFaceSig) {
+      showToast('❌ ದಯವಿಟ್ಟು ಮೊದಲು ಮಗುವಿನ ಫೋಟೋ ತೆಗೆಯಿರಿ! ಫೋಟೋ ಇಲ್ಲದೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.');
+      return;
+    }
+
     const db = getDB();
     const teacher = db.teachers.find(t => t.id === currentTeacherId);
-    const stuNum = 101 + db.students.length;
-    const newSid = 'STU' + stuNum;
+
+    let num = 101;
+    while (db.students.some(st => st.id === 'S' + num)) {
+      num++;
+    }
+    const newSid = 'S' + num;
 
     db.students.push({
       id: newSid,
@@ -1406,64 +1707,36 @@
       father: document.getElementById('sFather').value.trim(),
       mother: document.getElementById('sMother').value.trim(),
       whatsapp: document.getElementById('sWhatsapp').value.trim(),
-      className: document.getElementById('sClass').value.trim()
+      className: teacher.className,
+      regPhotoData: capturedRegPhotoData,
+      faceSig: capturedRegFaceSig
     });
     saveDB(db);
+
     document.getElementById('sName').value = '';
     document.getElementById('sFather').value = '';
     document.getElementById('sMother').value = '';
     document.getElementById('sWhatsapp').value = '';
-    showToast(`✅ ಮಗು ಸೇರ್ಪಡೆಯಾಗಿದೆ! ಸ್ಟೂಡೆಂಟ್ ಐಡಿ: ${newSid}`);
+    capturedRegPhotoData = '';
+    capturedRegFaceSig = null;
+    document.getElementById('regPhotoPreviewWrap').classList.add('hidden');
+    stopCamera();
+
+    showToast(`✅ ಮಗು ಸೇರ್ಪಡೆಯಾಗಿದೆ! ಚಿಕ್ಕ ಸ್ಟೂಡೆಂಟ್ ID: ${newSid}`);
+    switchTeacherTab('att');
     renderTeacherStudents();
-  }
-
-  async function startCamera() {
-    try {
-      stopCamera();
-      mediaStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: useFrontCamera ? 'user' : 'environment' },
-        audio: false
-      });
-      document.getElementById('videoStream').srcObject = mediaStream;
-      showToast('📷 ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಿದೆ!');
-    } catch (err) {
-      showToast('⚠️ ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ಸಿಕ್ಕಿಲ್ಲ (ಫೋಟೋ ಇಲ್ಲದೆಯೂ ಹಾಜರಿ ಹಾಕಬಹುದು).');
-    }
-  }
-
-  function switchCameraFacing() {
-    useFrontCamera = !useFrontCamera;
-    startCamera();
-  }
-
-  function stopCamera() {
-    if (mediaStream) {
-      mediaStream.getTracks().forEach(track => track.stop());
-      mediaStream = null;
-    }
-  }
-
-  function captureSnapshotDataUrl() {
-    const video = document.getElementById('videoStream');
-    if (!mediaStream || video.videoWidth === 0) return '';
-    const canvas = document.getElementById('photoCanvas');
-    canvas.width = 240;
-    canvas.height = 180;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL('image/jpeg', 0.7);
   }
 
   function renderTeacherStudents() {
     const db = getDB();
     const myStudents = db.students.filter(s => s.teacherId === currentTeacherId);
-    document.getElementById('tStudentCountBadge').textContent = `ಒಟ್ಟು ಮಕ್ಕಳು: ${myStudents.length}`;
+    document.getElementById('tStudentCountBadge').textContent = `ಮಕ್ಕಳು: ${myStudents.length}`;
 
     const date = document.getElementById('attDate').value || todayStr();
     const listDiv = document.getElementById('tStudentsAttList');
 
     if (myStudents.length === 0) {
-      listDiv.innerHTML = '<p style="text-align:center; color:var(--muted);">ಈ ತರಗತಿಯಲ್ಲಿ ಇನ್ನೂ ಮಕ್ಕಳನ್ನು ಸೇರಿಸಿಲ್ಲ. ಮೇಲಿನ "ಮಕ್ಕಳನ್ನು ಸೇರಿಸಿ" ಬಟನ್ ಒತ್ತಿರಿ.</p>';
+      listDiv.innerHTML = '<p style="text-align:center; color:var(--muted); font-size:0.85rem;">ನಿಮ್ಮ ತರಗತಿಯಲ್ಲಿ ಇನ್ನೂ ಮಕ್ಕಳನ್ನು ಸೇರಿಸಿಲ್ಲ. "ಮಕ್ಕಳ ಸೇರ್ಪಡೆ" ಬಟನ್ ಒತ್ತಿರಿ.</p>';
       return;
     }
 
@@ -1473,31 +1746,62 @@
         ? (rec.status === 'Present'
           ? `<span class="badge badge-green">✅ ಹಾಜರಿ (${rec.time})</span>`
           : `<span class="badge badge-red">❌ ಗೈರು</span>`)
-        : `<span class="badge badge-amber">⏳ ಬಾಕಿ ಇದೆ</span>`;
+        : `<span class="badge badge-amber">⏳ ಬಾಕಿ</span>`;
 
       return `
         <div class="student-att-card">
-          <div>
-            <strong>${s.name}</strong> <span class="badge badge-blue">${s.id}</span>
-            <div style="font-size:0.8rem; color:var(--muted);">ತಂದೆ: ${s.father} | ವಾಟ್ಸಾಪ್: ${s.whatsapp}</div>
-            <div style="margin-top:4px;">${statusBadge}</div>
+          <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:190px;">
+            <img class="stu-avatar" src="${s.regPhotoData || ''}" alt="${s.name}" />
+            <div>
+              <span class="digital-id-chip" style="font-size:0.75rem; padding:2px 7px; background:#eff6ff; color:#1e3a8a; border-color:#93c5fd;">🆔 ${s.id}</span>
+              <strong style="font-size:0.95rem; margin-left:4px;">${s.name}</strong>
+              <div style="font-size:0.76rem; color:var(--muted);">ತಂದೆ: ${s.father}</div>
+              <div style="margin-top:3px;">${statusBadge}</div>
+            </div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-success" style="padding:8px 12px; font-size:0.82rem;" onclick="markAttendance('${s.id}', 'Present')">📸 ಫೇಸ್ ಕ್ಯಾಪ್ಚರ್ & ಹಾಜರಿ</button>
-            <button class="btn btn-danger" style="padding:8px 12px; font-size:0.82rem;" onclick="markAttendance('${s.id}', 'Absent')">❌ ಗೈರು & ಮೆಸೇಜ್</button>
+            <button class="btn btn-success" style="padding:7px 11px; font-size:0.8rem;" onclick="verifyFaceAndMarkPresent('${s.id}')">📸 ಫೇಸ್ ಮ್ಯಾಚ್ & ಹಾಜರಿ</button>
+            <button class="btn btn-danger" style="padding:7px 10px; font-size:0.8rem;" onclick="markAbsent('${s.id}')">❌ ಗೈರು</button>
           </div>
         </div>
       `;
     }).join('');
   }
 
-  function markAttendance(studentId, status) {
+  function verifyFaceAndMarkPresent(studentId) {
+    const video = document.getElementById('attVideoStream');
+    if (!mediaStream || activeVideoId !== 'attVideoStream' || video.videoWidth === 0) {
+      showToast('❌ ಮೊದಲು ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ ಮಗುವಿನ ಮುಖವನ್ನು ಕ್ಯಾಮೆರಾ ಮುಂದೆ ಹಿಡಿಯಿರಿ!');
+      return;
+    }
+
     const db = getDB();
-    const student = db.students.find(s => s.id === studentId);
+    const student = db.students.find(s => s.id === studentId && s.teacherId === currentTeacherId);
+    if (!student) return;
+
+    const canvas = document.getElementById('attCanvas');
+    canvas.width = 240;
+    canvas.height = 180;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const liveSig = computeFaceSignatureFromCanvas(canvas);
+    if (liveSig.skinRatio < 0.12) {
+      showToast('⛔ ಮುಖ ಕಾಣಿಸುತ್ತಿಲ್ಲ! ಕ್ಯಾಮೆರಾ ಮುಂದೆ ಮಗುವಿನ ಮುಖ ಸರಿಯಾಗಿ ಹಿಡಿಯಿರಿ.');
+      return;
+    }
+
+    const matchScore = compareFaceSignatures(student.faceSig, liveSig);
+    if (matchScore < 74) {
+      speakKannada('ಮುಖ ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಸರಿಯಾದ ಮಗುವಿನ ಮುಖ ತೋರಿಸಿ.');
+      showToast(`⛔ ಮುಖ ಮ್ಯಾಚ್ ಆಗಲಿಲ್ಲ (${matchScore}%)! ನೋಂದಾಯಿತ ಮಗುವಿನ ಮುಖವನ್ನೇ ತೋರಿಸಿ.`);
+      return;
+    }
+
     const school = db.schools.find(sc => sc.id === student.schoolId);
     const date = document.getElementById('attDate').value || todayStr();
     const time = nowTimeStr();
-    const photoData = status === 'Present' ? captureSnapshotDataUrl() : '';
+    const livePhotoData = canvas.toDataURL('image/jpeg', 0.72);
 
     db.attendance = db.attendance.filter(a => !(a.studentId === studentId && a.date === date));
     db.attendance.push({
@@ -1507,19 +1811,70 @@
       teacherId: student.teacherId,
       date,
       time,
-      status,
-      photoData
+      status: 'Present',
+      photoData: livePhotoData
     });
     saveDB(db);
     renderTeacherStudents();
     renderOfflineQueueBox();
 
-    const msg = status === 'Present'
-      ? `ನಮಸ್ಕಾರ ${student.father}/${student.mother},\nನಿಮ್ಮ ಮಗು *${student.name}* (ID: ${student.id}) ಇಂದು (${date}) ಬೆಳಿಗ್ಗೆ *${time}* ಕ್ಕೆ *${school.schoolName}* ಶಾಲೆಗೆ ಸುರಕ್ಷಿತವಾಗಿ ತಲುಪಿದೆ. ✅`
-      : `ನಮಸ್ಕಾರ ${student.father}/${student.mother},\nನಿಮ್ಮ ಮಗು *${student.name}* (ID: ${student.id}) ಇಂದು (${date}) *${school.schoolName}* ಶಾಲೆಗೆ ಹಾಜರಾಗಿಲ್ಲ (Absent). ❌ ದಯವಿಟ್ಟು ಕಾರಣ ತಿಳಿಸಿ.`;
-
-    showToast(`✅ ${student.name} - ${status === 'Present' ? 'ಹಾಜರಿ ದಾಖಲಾಗಿದೆ' : 'ಗೈರು ದಾಖಲಾಗಿದೆ'}`);
+    const msg = `ನಮಸ್ಕಾರ ${student.father}/${student.mother},\nನಿಮ್ಮ ಮಗು *${student.name}* (ID: ${student.id}) ಇಂದು (${date}) ಬೆಳಿಗ್ಗೆ *${time}* ಕ್ಕೆ *${school.schoolName}* ಶಾಲೆಗೆ ಸುರಕ್ಷಿತವಾಗಿ ತಲುಪಿದೆ (Face Verified ✅).`;
+    showToast(`✅ ಫೇಸ್ ಮ್ಯಾಚ್ (${matchScore}%)! ${student.name} ಹಾಜರಿ ಯಶಸ್ವಿ!`);
     sendWhatsAppMessage(student.whatsapp, msg, student.name);
+  }
+
+  function markAbsent(studentId) {
+    const db = getDB();
+    const student = db.students.find(s => s.id === studentId && s.teacherId === currentTeacherId);
+    if (!student) return;
+    const school = db.schools.find(sc => sc.id === student.schoolId);
+    const date = document.getElementById('attDate').value || todayStr();
+    const time = nowTimeStr();
+
+    db.attendance = db.attendance.filter(a => !(a.studentId === studentId && a.date === date));
+    db.attendance.push({
+      id: 'ATT' + Date.now(),
+      studentId: student.id,
+      schoolId: student.schoolId,
+      teacherId: student.teacherId,
+      date,
+      time,
+      status: 'Absent',
+      photoData: ''
+    });
+    saveDB(db);
+    renderTeacherStudents();
+
+    const msg = `ನಮಸ್ಕಾರ ${student.father}/${student.mother},\nನಿಮ್ಮ ಮಗು *${student.name}* (ID: ${student.id}) ಇಂದು (${date}) *${school.schoolName}* ಶಾಲೆಗೆ ಹಾಜರಾಗಿಲ್ಲ (Absent). ❌ ದಯವಿಟ್ಟು ಕಾರಣ ತಿಳಿಸಿ.`;
+    showToast(`❌ ${student.name} ಗೈರು ದಾಖಲಾಗಿದೆ.`);
+    sendWhatsAppMessage(student.whatsapp, msg, student.name);
+  }
+
+  function renderTeacherComplaints() {
+    const db = getDB();
+    const myComps = db.complaints.filter(c => c.teacherId === currentTeacherId).reverse();
+    const badge = document.getElementById('tCompBadge');
+    if (myComps.length > 0) {
+      badge.classList.remove('hidden');
+      badge.textContent = myComps.length;
+    } else {
+      badge.classList.add('hidden');
+    }
+
+    const listDiv = document.getElementById('tComplaintsList');
+    if (!listDiv) return;
+    listDiv.innerHTML = myComps.length === 0
+      ? '<p style="color:var(--muted); font-size:0.85rem;">ನಿಮ್ಮ ತರಗತಿಯ ಪೋಷಕರಿಂದ ಯಾವುದೇ ದೂರು ಅಥವಾ ರಜೆ ಸಂದೇಶ ಬಂದಿಲ್ಲ.</p>'
+      : myComps.map(c => `
+        <div style="border:1.5px solid #fde68a; background:#fffbeb; padding:10px 12px; border-radius:10px; margin-bottom:9px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="badge badge-amber">${c.type}</span>
+            <span style="font-size:0.75rem; color:var(--muted);">${c.date}</span>
+          </div>
+          <div style="font-size:0.86rem;"><strong>🆔 ${c.studentId} - ${c.studentName}</strong></div>
+          <p style="font-size:0.84rem; color:#1e293b; margin-top:4px;">${c.text}</p>
+        </div>
+      `).join('');
   }
 
   function renderYearlyReport() {
@@ -1537,10 +1892,9 @@
         <tr>
           <td><strong>${s.id}</strong></td>
           <td>${s.name}</td>
-          <td>${s.father} / ${s.mother}</td>
-          <td>${s.whatsapp}</td>
-          <td><span class="badge badge-green">${present} ದಿನ</span></td>
-          <td><span class="badge badge-red">${absent} ದಿನ</span></td>
+          <td>${s.father}</td>
+          <td><span class="badge badge-green">${present}</span></td>
+          <td><span class="badge badge-red">${absent}</span></td>
           <td><strong>${pct}%</strong></td>
         </tr>
       `;
@@ -1551,10 +1905,9 @@
     const db = getDB();
     const myStudents = db.students.filter(s => s.teacherId === currentTeacherId);
     if (myStudents.length === 0) {
-      showToast('❌ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ವಿದ್ಯಾರ್ಥಿಗಳ ಡೇಟಾ ಇಲ್ಲ.');
+      showToast('❌ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಡೇಟಾ ಇಲ್ಲ.');
       return;
     }
-
     let csv = '\uFEFFStudent ID,Student Name,Father Name,Mother Name,Class,WhatsApp,Present Days,Absent Days,Attendance %\n';
     myStudents.forEach(s => {
       const recs = db.attendance.filter(a => a.studentId === s.id);
@@ -1568,16 +1921,15 @@
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `School_Yearly_Attendance_${todayStr()}.csv`;
+    link.download = `Attendance_Report_${todayStr()}.csv`;
     link.click();
-    showToast('📥 ವಾರ್ಷಿಕ ಹಾಜರಾತಿ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!');
+    showToast('📥 ವರದಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!');
   }
 
   function addMemory(e) {
     e.preventDefault();
     const file = document.getElementById('memPhoto').files[0];
     if (!file) return;
-
     const reader = new FileReader();
     reader.onload = function (ev) {
       const db = getDB();
@@ -1603,37 +1955,103 @@
     const list = db.memories.filter(m => m.schoolId === schoolId).reverse();
     const grid = document.getElementById(containerId);
     grid.innerHTML = list.length === 0
-      ? '<p style="color:var(--muted); font-size:0.86rem;">ಇನ್ನೂ ಯಾವುದೇ ಶಾಲಾ ನೆನಪುಗಳ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ.</p>'
+      ? '<p style="color:var(--muted); font-size:0.84rem;">ಇನ್ನೂ ಯಾವುದೇ ಶಾಲಾ ನೆನಪುಗಳ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಆಗಿಲ್ಲ.</p>'
       : list.map(m => `
         <div class="memory-card">
           <img src="${m.photoData}" alt="${m.title}" />
           <div class="memory-body">
-            <div style="font-size:0.75rem; color:var(--muted);">${m.date}</div>
-            <strong style="color:var(--primary); font-size:0.95rem;">${m.title}</strong>
-            <p style="font-size:0.82rem; color:#334155; margin-top:4px;">${m.desc}</p>
+            <div style="font-size:0.72rem; color:var(--muted);">${m.date}</div>
+            <strong style="color:var(--primary); font-size:0.9rem;">${m.title}</strong>
+            <p style="font-size:0.8rem; color:#334155; margin-top:3px;">${m.desc}</p>
           </div>
         </div>
       `).join('');
   }
 
-  // ==================== 3. BUS DRIVER LOGIC ====================
+  function startBusGPS() {
+    if (!('geolocation' in navigator)) {
+      showToast('❌ ಈ ಮೊಬೈಲ್‌ನಲ್ಲಿ GPS ಸೌಲಭ್ಯವಿಲ್ಲ.');
+      return;
+    }
+    showToast('🛰️ ಲೈವ್ ಗೂಗಲ್ GPS ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...');
+    if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+
+    gpsWatchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+        const db = getDB();
+        db.busLiveGps = {
+          active: true,
+          lat,
+          lng,
+          updatedAt: nowTimeStr(),
+          mapUrl
+        };
+        saveDB(db);
+        updateDriverGpsUI();
+      },
+      () => {
+        showToast('⚠️ GPS ಲೊಕೇಶನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಮೊಬೈಲ್ Location ಆನ್ ಮಾಡಿ.');
+      },
+      { enableHighAccuracy: true, maximumAge: 5000 }
+    );
+  }
+
+  function stopBusGPS() {
+    if (gpsWatchId !== null) {
+      navigator.geolocation.clearWatch(gpsWatchId);
+      gpsWatchId = null;
+    }
+    const db = getDB();
+    if (db.busLiveGps) {
+      db.busLiveGps.active = false;
+      saveDB(db);
+    }
+    updateDriverGpsUI();
+    showToast('⏹️ ಲೈವ್ GPS ನಿಲ್ಲಿಸಲಾಗಿದೆ.');
+  }
+
+  function updateDriverGpsUI() {
+    const db = getDB();
+    const statusEl = document.getElementById('gpsStatusText');
+    const coordsEl = document.getElementById('gpsCoordsText');
+    const iframe = document.getElementById('driverMapFrame');
+
+    if (db.busLiveGps && db.busLiveGps.active) {
+      statusEl.textContent = '🟢 ಲೈವ್ ಗೂಗಲ್ GPS ಆನ್ ಆಗಿದೆ';
+      coordsEl.textContent = `ಲೊಕೇಶನ್: ${db.busLiveGps.lat}, ${db.busLiveGps.lng} (${db.busLiveGps.updatedAt})`;
+      iframe.classList.remove('hidden');
+      const embedUrl = `https://maps.google.com/maps?q=${db.busLiveGps.lat},${db.busLiveGps.lng}&z=15&output=embed`;
+      if (iframe.src !== embedUrl) iframe.src = embedUrl;
+    } else {
+      statusEl.textContent = '🔴 GPS ಆಫ್ ಆಗಿದೆ';
+      coordsEl.textContent = 'ಡ್ಯೂಟಿ ಶುರು ಮಾಡುವ ಮೊದಲು "ಲೈವ್ GPS ಆನ್ ಮಾಡಿ" ಒತ್ತಿರಿ';
+      iframe.classList.add('hidden');
+    }
+  }
+
   function submitBusEntry() {
     const sid = document.getElementById('busStudentId').value.trim().toUpperCase();
     const tripType = document.getElementById('busTripType').value;
     if (!sid) {
-      showToast('❌ ದಯವಿಟ್ಟು ಮಗುವಿನ ಸ್ಟೂಡೆಂಟ್ ಐಡಿ ಹಾಕಿ!');
+      showToast('❌ ದಯವಿಟ್ಟು ಮಗುವಿನ ID ಹಾಕಿ!');
       return;
     }
 
     const db = getDB();
     const student = db.students.find(s => s.id.toUpperCase() === sid);
     if (!student) {
-      showToast('❌ ಈ ಸ್ಟೂಡೆಂಟ್ ಐಡಿ ಕಂಡುಬಂದಿಲ್ಲ!');
+      showToast('❌ ಈ ಮಗುವಿನ ID ಕಂಡುಬಂದಿಲ್ಲ!');
       return;
     }
 
     const time = nowTimeStr();
     const date = todayStr();
+    const hasGps = db.busLiveGps && db.busLiveGps.active;
+    const mapUrl = hasGps ? db.busLiveGps.mapUrl : 'https://www.google.com/maps';
+
     db.busLogs.push({
       id: 'BUS' + Date.now(),
       studentId: student.id,
@@ -1641,17 +2059,21 @@
       time,
       date,
       type: tripType,
-      whatsapp: student.whatsapp
+      mapUrl
     });
     saveDB(db);
     document.getElementById('busStudentId').value = '';
     renderBusLogs();
 
-    const msg = tripType === 'PICKUP'
-      ? `🚌 *ಶಾಲಾ ಬಸ್ ಮಾಹಿತಿ:*\nನಿಮ್ಮ ಮಗು *${student.name}* (ID: ${student.id}) ಇಂದು ಬೆಳಿಗ್ಗೆ *${time}* ಕ್ಕೆ ಸುರಕ್ಷಿತವಾಗಿ ಶಾಲಾ ಬಸ್ ಹತ್ತಿದೆ.`
-      : `🏡 *ಶಾಲಾ ಬಸ್ ಮಾಹಿತಿ:*\nನಿಮ್ಮ ಮಗು *${student.name}* (ID: ${student.id}) ಇಂದು ಸಾಯಂಕಾಲ *${time}* ಕ್ಕೆ ಸುರಕ್ಷಿತವಾಗಿ ಮನೆ ಹತ್ತಿರ ಬಸ್ಸಿನಿಂದ ಇಳಿದಿದೆ.`;
+    const gpsLine = hasGps
+      ? `\n📍 *ಬಸ್ ಲೈವ್ ಗೂಗಲ್ ರೋಡ್ ಮ್ಯಾಪ್:* ${mapUrl}`
+      : `\n📍 *ಗೂಗಲ್ ಮ್ಯಾಪ್ ಲಿಂಕ್:* ${mapUrl}`;
 
-    showToast(`✅ ${student.name} ಬಸ್ ದಾಖಲೆ ಪೂರ್ಣಗೊಂಡಿದೆ!`);
+    const msg = tripType === 'PICKUP'
+      ? `🚌 *ಶಾಲಾ ಬಸ್ ಮಾಹಿತಿ:*\nನಿಮ್ಮ ಮಗು *${student.name}* (ID: ${student.id}) ಇಂದು ಬೆಳಿಗ್ಗೆ *${time}* ಕ್ಕೆ ಸುರಕ್ಷಿತವಾಗಿ ಶಾಲಾ ಬಸ್ ಹತ್ತಿದೆ.${gpsLine}`
+      : `🏡 *ಶಾಲಾ ಬಸ್ ಮಾಹಿತಿ:*\nನಿಮ್ಮ ಮಗು *${student.name}* (ID: ${student.id}) ಇಂದು ಸಾಯಂಕಾಲ *${time}* ಕ್ಕೆ ಸುರಕ್ಷಿತವಾಗಿ ಮನೆ ಹತ್ತಿರ ಬಸ್ಸಿನಿಂದ ಇಳಿದಿದೆ.${gpsLine}`;
+
+    showToast(`✅ ${student.name} ಬಸ್ ದಾಖಲೆ & GPS ಲಿಂಕ್ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ!`);
     sendWhatsAppMessage(student.whatsapp, msg, student.name);
   }
 
@@ -1663,16 +2085,15 @@
       ? '<tr><td colspan="5" style="text-align:center;">ಇಂದು ಯಾವುದೇ ಬಸ್ ದಾಖಲೆಗಳಿಲ್ಲ.</td></tr>'
       : logs.map(l => `
         <tr>
-          <td>${l.date} ${l.time}</td>
+          <td>${l.time}</td>
           <td><strong>${l.studentId}</strong></td>
           <td>${l.studentName}</td>
-          <td>${l.type === 'PICKUP' ? '<span class="badge badge-blue">ಬೆಳಿಗ್ಗೆ Pick-up</span>' : '<span class="badge badge-green">ಸಾಯಂಕಾಲ Drop</span>'}</td>
-          <td>${l.whatsapp}</td>
+          <td>${l.type === 'PICKUP' ? '<span class="badge badge-blue">Pick-up</span>' : '<span class="badge badge-green">Drop</span>'}</td>
+          <td><a href="${l.mapUrl}" target="_blank" style="color:var(--primary-light); font-weight:700;">🗺️ ಮ್ಯಾಪ್</a></td>
         </tr>
       `).join('');
   }
 
-  // ==================== 4. PARENTS LOGIC ====================
   function loginParent(e) {
     e.preventDefault();
     const sid = document.getElementById('parStudentId').value.trim().toUpperCase();
@@ -1680,7 +2101,7 @@
     const db = getDB();
     const student = db.students.find(s => s.id.toUpperCase() === sid && s.whatsapp === mobile);
     if (!student) {
-      showToast('❌ ತಪ್ಪಾದ ಸ್ಟೂಡೆಂಟ್ ಐಡಿ ಅಥವಾ ವಾಟ್ಸಾಪ್ ನಂಬರ್!');
+      showToast('❌ ತಪ್ಪಾದ ಮಗುವಿನ ID ಅಥವಾ ವಾಟ್ಸಾಪ್ ನಂಬರ್!');
       return;
     }
     currentStudentId = student.id;
@@ -1697,20 +2118,35 @@
     const db = getDB();
     const student = db.students.find(s => s.id === currentStudentId);
     const school = db.schools.find(sc => sc.id === student.schoolId);
+    const teacher = db.teachers.find(t => t.id === student.teacherId);
 
     document.getElementById('parent-auth').classList.add('hidden');
     document.getElementById('parent-dash').classList.remove('hidden');
 
-    document.getElementById('parChildName').textContent = `${student.name} (${student.id})`;
+    document.getElementById('parChildAvatar').src = student.regPhotoData || '';
+    document.getElementById('parChildIdBadge').textContent = student.id;
+    document.getElementById('parChildName').textContent = student.name;
     document.getElementById('parChildMeta').textContent =
-      `ತರಗತಿ: ${student.className} | ತಂದೆ: ${student.father} | ತಾಯಿ: ${student.mother} | ಶಾಲೆ: ${school ? school.schoolName : ''}`;
+      `${student.className} | ಶಿಕ್ಷಕರು: ${teacher ? teacher.name : ''} | ${school ? school.schoolName : ''}`;
 
     const recs = db.attendance.filter(a => a.studentId === student.id).reverse();
-    const presentCount = recs.filter(r => r.status === 'Present').length;
-    const absentCount = recs.filter(r => r.status === 'Absent').length;
+    document.getElementById('parPresentDays').textContent = recs.filter(r => r.status === 'Present').length;
+    document.getElementById('parAbsentDays').textContent = recs.filter(r => r.status === 'Absent').length;
 
-    document.getElementById('parPresentDays').textContent = presentCount;
-    document.getElementById('parAbsentDays').textContent = absentCount;
+    const parBusBox = document.getElementById('parBusLiveBox');
+    if (db.busLiveGps && db.busLiveGps.active) {
+      parBusBox.innerHTML = `
+        <div class="gps-box" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span style="color:#166534; font-weight:700; font-size:0.82rem;">🟢 ಬಸ್ ಲೈವ್ ಲೊಕೇಶನ್ (${db.busLiveGps.updatedAt})</span>
+            <a href="${db.busLiveGps.mapUrl}" target="_blank" class="btn btn-primary" style="padding:5px 10px; font-size:0.75rem;">🗺️ ರೋಡ್ ಮ್ಯಾಪ್ ತೆರೆಯಿರಿ</a>
+          </div>
+          <iframe class="map-frame" src="https://maps.google.com/maps?q=${db.busLiveGps.lat},${db.busLiveGps.lng}&z=15&output=embed"></iframe>
+        </div>
+      `;
+    } else {
+      parBusBox.innerHTML = '<p style="color:var(--muted); font-size:0.82rem;">ಪ್ರಸ್ತುತ ಬಸ್ GPS ಆಫ್ ಆಗಿದೆ. ಬಸ್ ಹೊರಟ ತಕ್ಷಣ ಲೈವ್ ಮ್ಯಾಪ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>';
+    }
 
     const tbody = document.getElementById('parAttTable');
     tbody.innerHTML = recs.length === 0
@@ -1720,7 +2156,7 @@
           <td>${r.date}</td>
           <td>${r.time}</td>
           <td>${r.status === 'Present' ? '<span class="badge badge-green">ಹಾಜರಿ</span>' : '<span class="badge badge-red">ಗೈರು</span>'}</td>
-          <td>${r.photoData ? `<img src="${r.photoData}" style="width:55px; height:42px; border-radius:6px; object-fit:cover;" />` : '-'}</td>
+          <td>${r.photoData ? `<img src="${r.photoData}" style="width:45px; height:36px; border-radius:6px; object-fit:cover;" />` : '-'}</td>
         </tr>
       `).join('');
 
@@ -1737,12 +2173,7 @@
     const recs = db.attendance.filter(a => a.studentId === student.id);
     const presentCount = recs.filter(r => r.status === 'Present').length;
     const absentCount = recs.filter(r => r.status === 'Absent').length;
-    const latest = recs[recs.length - 1];
-    const latestText = latest
-      ? `ಕೊನೆಯ ದಾಖಲೆಯ ಪ್ರಕಾರ ದಿನಾಂಕ ${latest.date} ರಂದು ನಿಮ್ಮ ಮಗು ${latest.status === 'Present' ? 'ಶಾಲೆಗೆ ಹಾಜರಾಗಿದೆ' : 'ಶಾಲೆಗೆ ಗೈರಾಗಿದೆ'}.`
-      : 'ಇನ್ನೂ ಯಾವುದೇ ಹಾಜರಾತಿ ದಾಖಲಾಗಿಲ್ಲ.';
-
-    speakKannada(`ನಮಸ್ಕಾರ. ನಿಮ್ಮ ಮಗು ${student.name} ಒಟ್ಟು ${presentCount} ದಿನ ಶಾಲೆಗೆ ಹಾಜರಾಗಿದೆ ಮತ್ತು ${absentCount} ದಿನ ರಜೆ ಮಾಡಿದೆ. ${latestText}`);
+    speakKannada(`ನಮಸ್ಕಾರ. ನಿಮ್ಮ ಮಗು ${student.name} ಒಟ್ಟು ${presentCount} ದಿನ ಶಾಲೆಗೆ ಹಾಜರಾಗಿದೆ ಮತ್ತು ${absentCount} ದಿನ ರಜೆ ಮಾಡಿದೆ.`);
   }
 
   function submitComplaint(e) {
@@ -1752,6 +2183,7 @@
     db.complaints.push({
       id: 'CMP' + Date.now(),
       schoolId: student.schoolId,
+      teacherId: student.teacherId,
       studentId: student.id,
       studentName: student.name,
       type: document.getElementById('compType').value,
@@ -1760,16 +2192,15 @@
     });
     saveDB(db);
     e.target.reset();
-    showToast('📨 ನಿಮ್ಮ ಸಂದೇಶ/ದೂರು ಪ್ರಾಂಶುಪಾಲರಿಗೆ ತಲುಪಿದೆ!');
+    showToast('📨 ನಿಮ್ಮ ಸಂದೇಶ/ದೂರು ನಿಮ್ಮ ಮಗುವಿನ ಶಿಕ್ಷಕರಿಗೆ ತಲುಪಿದೆ!');
   }
 
-  // ==================== 5. MASTER PANEL LOGIC ====================
   function loginMaster(e) {
     e.preventDefault();
     const pin = document.getElementById('masterPinInput').value.trim();
     const db = getDB();
     if (pin !== db.masterPin) {
-      showToast('❌ ತಪ್ಪಾದ ಮಾಸ್ಟರ್ ಪಾಸ್‌ವರ್ಡ್!');
+      showToast('❌ ತಪ್ಪಾದ ಮಾಸ್ಟರ್ PIN!');
       return;
     }
     document.getElementById('master-auth').classList.add('hidden');
@@ -1785,18 +2216,16 @@
 
     const tbody = document.getElementById('mSchoolsTable');
     tbody.innerHTML = db.schools.length === 0
-      ? '<tr><td colspan="7" style="text-align:center;">ಇನ್ನೂ ಯಾವುದೇ ಶಾಲೆ ನೋಂದಣಿಯಾಗಿಲ್ಲ.</td></tr>'
+      ? '<tr><td colspan="5" style="text-align:center;">ಇನ್ನೂ ಯಾವುದೇ ಶಾಲೆ ನೋಂದಣಿಯಾಗಿಲ್ಲ.</td></tr>'
       : db.schools.map(s => `
         <tr>
           <td><strong>${s.id}</strong></td>
           <td>${s.schoolName}</td>
-          <td>${s.schoolType}</td>
-          <td>${s.district} / ${s.taluk}</td>
-          <td>${s.principalName} (${s.mobile})</td>
-          <td>${s.active ? '<span class="badge badge-green">ಸಕ್ರಿಯ (Active)</span>' : '<span class="badge badge-red">ಲಾಕ್ ಆಗಿದೆ</span>'}</td>
+          <td>${s.district}/${s.taluk}</td>
+          <td>${s.active ? '<span class="badge badge-green">ಸಕ್ರಿಯ</span>' : '<span class="badge badge-red">ಲಾಕ್</span>'}</td>
           <td>
-            <button class="btn ${s.active ? 'btn-danger' : 'btn-success'}" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleSchoolLock('${s.id}')">
-              ${s.active ? '🔒 ಲಾಕ್ ಮಾಡಿ' : '🔓 ಅನ್‌ಲಾಕ್'}
+            <button class="btn ${s.active ? 'btn-danger' : 'btn-success'}" style="padding:4px 8px; font-size:0.72rem;" onclick="toggleSchoolLock('${s.id}')">
+              ${s.active ? '🔒 ಲಾಕ್' : '🔓 ಅನ್‌ಲಾಕ್'}
             </button>
           </td>
         </tr>
@@ -1810,7 +2239,7 @@
       school.active = !school.active;
       saveDB(db);
       loadMasterDashboard();
-      showToast(school.active ? '🔓 ಶಾಲೆ ಅನ್‌ಲಾಕ್ ಮಾಡಲಾಗಿದೆ' : '🔒 ಶಾಲೆ ಲಾಕ್ ಮಾಡಲಾಗಿದೆ');
+      showToast(school.active ? '🔓 ಅನ್‌ಲಾಕ್ ಮಾಡಲಾಗಿದೆ' : '🔒 ಲಾಕ್ ಮಾಡಲಾಗಿದೆ');
     }
   }
 
@@ -1824,7 +2253,7 @@
     db.masterPin = newPin;
     saveDB(db);
     document.getElementById('newMasterPin').value = '';
-    showToast('✅ ಮಾಸ್ಟರ್ PIN ಯಶಸ್ವಿಯಾಗಿ ಬದಲಾಯಿಸಲಾಗಿದೆ!');
+    showToast('✅ PIN ಬದಲಾಯಿಸಲಾಗಿದೆ!');
   }
 
   function exportFullBackup() {
@@ -1832,19 +2261,18 @@
     const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `SmartSchool_Full_Backup_${todayStr()}.json`;
+    link.download = `SmartSchool_Backup_${todayStr()}.json`;
     link.click();
-    showToast('💾 ಸಂಪೂರ್ಣ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!');
+    showToast('💾 ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!');
   }
 
   function resetAllData() {
-    if (!confirm('ಎಚ್ಚರಿಕೆ! ಇದರಿಂದ ಎಲ್ಲಾ ಶಾಲೆಗಳು, ಶಿಕ್ಷಕರು ಮತ್ತು ಮಕ್ಕಳ ಡೇಟಾ ಅಳಿಸಿಹೋಗುತ್ತದೆ. ಮುಂದುವರೆಯಬೇಕೇ?')) return;
+    if (!confirm('ಎಲ್ಲಾ ಡೇಟಾ ಅಳಿಸಲು ಖಚಿತವೇ?')) return;
     localStorage.removeItem(DB_KEY);
     showToast('🗑️ ಎಲ್ಲಾ ಡೇಟಾ ಕ್ಲಿಯರ್ ಆಗಿದೆ.');
     goHome();
   }
 
-  // Initialize on load
   updateNetworkAndQueueUI();
   renderGlobalSos();
 </script>
