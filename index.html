@@ -30,7 +30,7 @@
       background: linear-gradient(155deg, #eef2ff 0%, #fdf2f8 50%, #ecfdf5 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 52px;
       overflow-x: hidden;
     }
 
@@ -112,6 +112,37 @@
     .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); }
     .btn-red { background: linear-gradient(135deg, #e11d48, #be123c); }
     .btn-dark { background: linear-gradient(135deg, #334155, #0f172a); }
+
+    @keyframes blinkShare {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.75);
+        filter: brightness(1);
+      }
+      50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 18px 4px rgba(34, 197, 94, 0.7);
+        filter: brightness(1.15);
+      }
+    }
+
+    .blink-share-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #bbf7d0;
+      background: linear-gradient(135deg, #16a34a, #0d9488);
+      color: white;
+      font-size: 0.94rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      animation: blinkShare 1.2s infinite;
+      margin-bottom: 12px;
+    }
 
     .home-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 600px) { .home-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -326,7 +357,7 @@
       <button id="backBtn" class="pill-btn hidden" onclick="goBackScreen()">⬅️ ಹಿಂದೆ</button>
       <div>
         <div class="brand-title">🌸 ಶಿಕ್ಷಕರು ದೇವರು</div>
-        <div style="font-size:0.7rem; opacity:0.92;">ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ</div>
+        <div style="font-size:0.7rem; opacity:0.92;">ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ • <span id="liveClockDay"></span></div>
       </div>
     </div>
 
@@ -344,6 +375,11 @@
       <h2 style="justify-content:center; border:none; margin-bottom:4px; font-size:1.15rem;">🙏 ಶಿಕ್ಷಕರು ದೇವರು</h2>
       <p style="font-size:0.8rem; color:var(--muted);">ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ — ನಿಮ್ಮ ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ</p>
     </div>
+
+    <button type="button" class="blink-share-btn" onclick="shareAppLink()">
+      <span>🔗 ಲಿಂಕ್ ಶೇರ್ ಮಾಡಿ (ಶಿಕ್ಷಕರು ದೇವರು ಆ್ಯಪ್)</span>
+      <span>📤</span>
+    </button>
 
     <div class="home-grid">
       <button type="button" class="home-action-btn btn-indigo" onclick="openScreen('principal')">
@@ -542,8 +578,38 @@
 
       <!-- DRIVERS TAB -->
       <div id="pTab-drivers" class="card hidden">
-        <h2>🚌 ಚಾಲಕರು — ಸೇರ್ಪಡೆ</h2>
-        <form onsubmit="addDriverForm(event)" style="margin-bottom:14px;">
+        <h2>🚌 ಚಾಲಕರು — ಹಾಜರಾತಿ & ಸೇರ್ಪಡೆ</h2>
+        <div class="two-grid">
+          <button type="button" class="btn btn-green" style="padding:12px;" onclick="openDriverAttendanceMode()">
+            📸 ಹಾಜರಾತಿ ಹಾಕಲು
+          </button>
+          <button type="button" class="btn btn-indigo" style="padding:12px;" onclick="openAddDriverFormMode()">
+            ➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಲು
+          </button>
+        </div>
+
+        <!-- Driver Attendance Camera -->
+        <div id="dAttCamCard" class="camera-box hidden">
+          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📸 ಚಾಲಕರ ಮುಖ ಕ್ಯಾಪ್ಚರ್ ಹಾಜರಾತಿ</p>
+          <video id="dAttVideo" autoplay playsinline></video>
+          <canvas id="dAttCanvas" class="hidden"></canvas>
+          <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startDAttCam('user')">📷 ಫ್ರಂಟ್ ಕ್ಯಾಮೆರಾ</button>
+            <button type="button" class="btn btn-indigo" style="padding:7px 11px; font-size:0.74rem;" onclick="startDAttCam('environment')">🔄 ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ</button>
+            <button type="button" class="btn btn-green" style="padding:7px 11px; font-size:0.74rem;" onclick="processDriverFaceOk()">✅ OK ಹಾಜರಾತಿ</button>
+            <button type="button" class="btn btn-red" style="padding:7px 11px; font-size:0.74rem;" onclick="processDriverFaceAbsent()">❌ ಆಬ್ಸೆಂಟ್</button>
+          </div>
+          <div id="dAttFailBox" class="hidden" style="margin-top:10px; background:#1e293b; padding:10px; border-radius:10px;">
+            <p style="font-size:0.76rem; color:#fca5a5; margin-bottom:6px;">3 ಬಾರಿ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ — ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:</p>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="dManualIdFallback" maxlength="4" placeholder="4-ಡಿಜಿಟ್ ID" />
+              <button type="button" class="btn btn-amber" onclick="submitManualDriverFallback()">✅ OK</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Driver Form -->
+        <form id="dAddFormEl" onsubmit="addDriverForm(event)" style="margin-bottom:14px;">
           <div class="form-grid">
             <div class="form-group">
               <div class="label-row"><label>ಚಾಲಕರ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormName')">🎤</button></div>
@@ -570,11 +636,24 @@
               <input type="text" id="dFormTaluk" required />
             </div>
             <div class="form-group">
-              <label>DL ಫೋಟೋ *</label>
+              <label>DL ಫೋಟೋ ಅಪ್‌ಲೋಡ್ *</label>
               <input type="file" id="dFormDlFile" accept="image/*" required />
             </div>
           </div>
           <br />
+          <div class="camera-box">
+            <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಕ್ಯಾಮೆರಾ ಓಪನ್ ಮಾಡಿ ಚಾಲಕರ ಫೋಟೋ ತೆಗೆಯಿರಿ</p>
+            <video id="dRegVideo" autoplay playsinline></video>
+            <canvas id="dRegCanvas" class="hidden"></canvas>
+            <div id="dRegSnapWrap" class="hidden" style="margin-top:8px;">
+              <img id="dRegSnapImg" style="width:74px; height:74px; border-radius:50%; object-fit:cover; border:2.5px solid #22c55e;" />
+            </div>
+            <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startDRegCam()">📷 ಕ್ಯಾಮೆರಾ ಆನ್</button>
+              <button type="button" class="btn btn-amber" style="padding:7px 11px; font-size:0.74rem;" onclick="snapDriverPhoto()">📸 ಫೋಟೋ ಕ್ಯಾಪ್ಚರ್</button>
+            </div>
+          </div>
+
           <button type="submit" class="btn btn-green" style="width:100%;">➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ</button>
         </form>
         <div id="pDriversList"></div>
@@ -582,8 +661,38 @@
 
       <!-- WORKERS TAB -->
       <div id="pTab-workers" class="card hidden">
-        <h2>👷‍♂️ ವರ್ಕರ್ಸ್ — ಸೇರ್ಪಡೆ</h2>
-        <form onsubmit="addWorkerForm(event)" style="margin-bottom:14px;">
+        <h2>👷‍♂️ ವರ್ಕರ್ಸ್ — ಹಾಜರಾತಿ & ಸೇರ್ಪಡೆ</h2>
+        <div class="two-grid">
+          <button type="button" class="btn btn-green" style="padding:12px;" onclick="openWorkerAttendanceMode()">
+            📸 ಹಾಜರಾತಿ ಹಾಕಲು
+          </button>
+          <button type="button" class="btn btn-indigo" style="padding:12px;" onclick="openAddWorkerFormMode()">
+            ➕ ವರ್ಕರ್ ಸೇರಿಸಲು
+          </button>
+        </div>
+
+        <!-- Worker Attendance Camera -->
+        <div id="wAttCamCard" class="camera-box hidden">
+          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📸 ವರ್ಕರ್ ಮುಖ ಕ್ಯಾಪ್ಚರ್ ಹಾಜರಾತಿ</p>
+          <video id="wAttVideo" autoplay playsinline></video>
+          <canvas id="wAttCanvas" class="hidden"></canvas>
+          <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startWAttCam('user')">📷 ಫ್ರಂಟ್ ಕ್ಯಾಮೆರಾ</button>
+            <button type="button" class="btn btn-indigo" style="padding:7px 11px; font-size:0.74rem;" onclick="startWAttCam('environment')">🔄 ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ</button>
+            <button type="button" class="btn btn-green" style="padding:7px 11px; font-size:0.74rem;" onclick="processWorkerFaceOk()">✅ OK ಹಾಜರಾತಿ</button>
+            <button type="button" class="btn btn-red" style="padding:7px 11px; font-size:0.74rem;" onclick="processWorkerFaceAbsent()">❌ ಆಬ್ಸೆಂಟ್</button>
+          </div>
+          <div id="wAttFailBox" class="hidden" style="margin-top:10px; background:#1e293b; padding:10px; border-radius:10px;">
+            <p style="font-size:0.76rem; color:#fca5a5; margin-bottom:6px;">3 ಬಾರಿ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ — ವರ್ಕರ್ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:</p>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="wManualIdFallback" maxlength="4" placeholder="4-ಡಿಜಿಟ್ ID" />
+              <button type="button" class="btn btn-amber" onclick="submitManualWorkerFallback()">✅ OK</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Worker Form (Camera only, no file upload) -->
+        <form id="wAddFormEl" onsubmit="addWorkerForm(event)" style="margin-bottom:14px;">
           <div class="form-grid">
             <div class="form-group">
               <div class="label-row"><label>ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormName')">🎤</button></div>
@@ -618,6 +727,19 @@
             </div>
           </div>
           <br />
+          <div class="camera-box">
+            <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಕ್ಯಾಮೆರಾ ಓಪನ್ ಮಾಡಿ ವರ್ಕರ್ ಮುಖ ಕ್ಯಾಪ್ಚರ್ ಮಾಡಿ</p>
+            <video id="wRegVideo" autoplay playsinline></video>
+            <canvas id="wRegCanvas" class="hidden"></canvas>
+            <div id="wRegSnapWrap" class="hidden" style="margin-top:8px;">
+              <img id="wRegSnapImg" style="width:74px; height:74px; border-radius:50%; object-fit:cover; border:2.5px solid #22c55e;" />
+            </div>
+            <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startWRegCam()">📷 ಕ್ಯಾಮೆರಾ ಆನ್</button>
+              <button type="button" class="btn btn-amber" style="padding:7px 11px; font-size:0.74rem;" onclick="snapWorkerPhoto()">📸 ಫೋಟೋ ಕ್ಯಾಪ್ಚರ್</button>
+            </div>
+          </div>
+
           <button type="submit" class="btn btn-pink" style="width:100%;">➕ ವರ್ಕರ್ ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ</button>
         </form>
         <div id="pWorkersList"></div>
@@ -652,7 +774,7 @@
           <button type="button" class="btn btn-red" style="padding:7px 11px; font-size:0.74rem;" onclick="processTeacherFaceAbsent()">❌ ಆಬ್ಸೆಂಟ್</button>
         </div>
         <div id="tAttFailBox" class="hidden" style="margin-top:10px; background:#1e293b; padding:10px; border-radius:10px;">
-          <p style="font-size:0.76rem; color:#fca5a5; margin-bottom:6px;">2 ಬಾರಿ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ — ಶಿಕ್ಷಕರ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:</p>
+          <p style="font-size:0.76rem; color:#fca5a5; margin-bottom:6px;">3 ಬಾರಿ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ — ಶಿಕ್ಷಕರ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:</p>
           <div style="display:flex; gap:6px;">
             <input type="text" id="tManualIdFallback" maxlength="4" placeholder="4-ಡಿಜಿಟ್ ID" />
             <button type="button" class="btn btn-amber" onclick="submitManualTeacherFallback()">✅ OK</button>
@@ -683,11 +805,16 @@
 
           <div class="form-group">
             <label>ಗಂಡು / ಹೆಣ್ಣು / ಇತರೆ *</label>
-            <select id="tFormGender" onchange="toggleTeacherOtherGender()">
+            <select id="tFormGender" onchange="toggleTeacherGenderFields()">
               <option value="ಗಂಡು (Male)">ಗಂಡು (Male)</option>
               <option value="ಹೆಣ್ಣು (Female)">ಹೆಣ್ಣು (Female)</option>
               <option value="ಇತರೆ (Type / Other)">ಇತರೆ (Type / Other)</option>
             </select>
+          </div>
+
+          <div class="form-group" id="tFatherGroup">
+            <div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormFather')">🎤</button></div>
+            <input type="text" id="tFormFather" placeholder="ತಂದೆಯ ಹೆಸರು" />
           </div>
 
           <div class="form-group hidden" id="tOtherGenderGroup">
@@ -696,8 +823,8 @@
           </div>
 
           <div class="form-group">
-            <div class="label-row"><label>ಮಕ್ಕಳ ಸಂಖ್ಯೆ *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormKids')">🎤</button></div>
-            <input type="number" id="tFormKids" min="0" value="25" required />
+            <div class="label-row"><label>ವಯಸ್ಸು *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormAge')">🎤</button></div>
+            <input type="number" id="tFormAge" min="18" max="85" placeholder="ಉದಾ: 32" required />
           </div>
         </div>
 
@@ -776,7 +903,7 @@
             <button type="button" class="btn btn-red" style="padding:7px 11px; font-size:0.74rem;" onclick="processKidFaceAbsent()">❌ ಆಬ್ಸೆಂಟ್</button>
           </div>
           <div id="kidAttFailBox" class="hidden" style="margin-top:10px; background:#1e293b; padding:10px; border-radius:10px;">
-            <p style="font-size:0.76rem; color:#fca5a5; margin-bottom:6px;">2 ಬಾರಿ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ — ಮಗುವಿನ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:</p>
+            <p style="font-size:0.76rem; color:#fca5a5; margin-bottom:6px;">3 ಬಾರಿ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ — ಮಗುವಿನ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:</p>
             <div style="display:flex; gap:6px;">
               <input type="text" id="kidManualIdFallback" maxlength="4" placeholder="4-ಡಿಜಿಟ್ ID" />
               <button type="button" class="btn btn-amber" onclick="submitManualKidFallback()">✅ OK</button>
@@ -805,26 +932,26 @@
           <div class="form-grid">
             <div class="form-group">
               <div class="label-row"><label>ಮಗುವಿನ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('kName')">🎤</button></div>
-              <input type="text" id="kName" required />
+              <input type="text" id="kName" oninput="updateKidAutoSchoolField()" required />
+            </div>
+            <div class="form-group">
+              <div class="label-row"><label>ತಂದೆಯ ಮೊಬೈಲ್ ನಂಬರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('kMobile')">🎤</button></div>
+              <input type="tel" id="kMobile" pattern="[0-9]{10}" oninput="updateKidAutoSchoolField()" required />
             </div>
             <div class="form-group">
               <div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('kFather')">🎤</button></div>
-              <input type="text" id="kFather" required />
+              <input type="text" id="kFather" oninput="updateKidAutoSchoolField()" required />
             </div>
             <div class="form-group">
-              <div class="label-row"><label>ಮಗು ಎಷ್ಟನೇ ತರಗತಿ *</label><button type="button" class="mic-mini" onclick="voiceFill('kClass')">🎤</button></div>
-              <input type="text" id="kClass" required />
-            </div>
-            <div class="form-group">
-              <div class="label-row"><label>ಮೊಬೈಲ್ ನಂಬರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('kMobile')">🎤</button></div>
-              <input type="tel" id="kMobile" pattern="[0-9]{10}" required />
+              <div class="label-row"><label>ತರಗತಿ *</label><button type="button" class="mic-mini" onclick="voiceFill('kClass')">🎤</button></div>
+              <input type="text" id="kClass" oninput="updateKidAutoSchoolField()" required />
             </div>
             <div class="form-group">
               <div class="label-row"><label>ಊರು ಯಾವುದು *</label><button type="button" class="mic-mini" onclick="voiceFill('kVillage')">🎤</button></div>
               <input type="text" id="kVillage" required />
             </div>
             <div class="form-group">
-              <label>ಜಿಲ್ಲೆ / ತಾಲ್ಲೂಕು / ಶಾಲೆ (ಆಟೋ)</label>
+              <label>ತಾಲೂಕು / ಜಿಲ್ಲೆ / ಶಾಲೆ (ಆಟೋಮೆಟಿಕ್)</label>
               <input type="text" id="kAutoSchoolInfo" readonly />
             </div>
           </div>
@@ -844,6 +971,29 @@
   <section id="view-driverLive" class="hidden">
     <div class="card">
       <h2>🚌 ಚಾಲಕರು ಲಾಗಿನ್ & ಲೈವ್ ಗೂಗಲ್ GPS</h2>
+      <div class="two-grid">
+        <button type="button" class="btn btn-green" onclick="openDriverLiveAttendanceCam()">📸 ಹಾಜರಾತಿ ಹಾಕಲು</button>
+        <button type="button" class="btn btn-indigo" onclick="openScreen('principal')">➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಲು</button>
+      </div>
+
+      <div id="dLiveAttBox" class="camera-box hidden">
+        <video id="dLiveAttVideo" autoplay playsinline></video>
+        <canvas id="dLiveAttCanvas" class="hidden"></canvas>
+        <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="openCamOnVideo(document.getElementById('dLiveAttVideo'),'user')">📷 ಫ್ರಂಟ್</button>
+          <button type="button" class="btn btn-indigo" style="padding:7px 11px; font-size:0.74rem;" onclick="openCamOnVideo(document.getElementById('dLiveAttVideo'),'environment')">🔄 ಬ್ಯಾಕ್</button>
+          <button type="button" class="btn btn-green" style="padding:7px 11px; font-size:0.74rem;" onclick="processDriverFaceOk('dLiveAttVideo','dLiveAttCanvas','dLiveFailBox')">✅ OK</button>
+          <button type="button" class="btn btn-red" style="padding:7px 11px; font-size:0.74rem;" onclick="processDriverFaceAbsent()">❌ ಆಬ್ಸೆಂಟ್</button>
+        </div>
+        <div id="dLiveFailBox" class="hidden" style="margin-top:10px; background:#1e293b; padding:10px; border-radius:10px;">
+          <p style="font-size:0.76rem; color:#fca5a5; margin-bottom:6px;">3 ಬಾರಿ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ — ಚಾಲಕರ ID ಹಾಕಿ:</p>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="dLiveManualId" maxlength="4" placeholder="4-ಡಿಜಿಟ್ ID" />
+            <button type="button" class="btn btn-amber" onclick="submitManualDriverFallback('dLiveManualId')">✅ OK</button>
+          </div>
+        </div>
+      </div>
+
       <div class="form-grid">
         <div class="form-group">
           <div class="label-row"><label>ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID *</label><button type="button" class="mic-mini" onclick="voiceFill('liveDriverIdInput')">🎤</button></div>
@@ -917,11 +1067,12 @@
 
 <script>
   const MASTER_CODE = "9353444070";
-  const DB_KEY = "SHIKSHAKARU_DEVARU_V3";
+  const DB_KEY = "SHIKSHAKARU_DEVARU_V4";
 
   function defaultData() {
     return {
       lang: "kn",
+      lastDayKey: getTodayKey(),
       session: {
         screen: "home",
         principalId: null,
@@ -936,6 +1087,23 @@
       attendanceLogs: [],
       driverGps: {}
     };
+  }
+
+  function getTodayKey() {
+    const n = new Date();
+    const y = n.getFullYear();
+    const m = String(n.getMonth() + 1).padStart(2, "0");
+    const d = String(n.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatKannadaDay(dateObj = new Date()) {
+    return dateObj.toLocaleDateString("kn-IN", {
+      year: "numeric",
+      month: "short",
+      day: "2-digit",
+      weekday: "long"
+    });
   }
 
   function loadData() {
@@ -953,7 +1121,13 @@
   }
 
   function saveData(d) {
-    localStorage.setItem(DB_KEY, JSON.stringify(d));
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(d));
+    } catch {
+      // Trim old attendance logs if low storage on budget phone
+      d.attendanceLogs = d.attendanceLogs.slice(-400);
+      localStorage.setItem(DB_KEY, JSON.stringify(d));
+    }
   }
 
   let appData = loadData();
@@ -963,12 +1137,32 @@
   let authSnapPhoto = "";
   let tRegSnapPhoto = "";
   let tRegFaceSig = null;
+  let dRegSnapPhoto = "";
+  let dRegFaceSig = null;
+  let wRegSnapPhoto = "";
+  let wRegFaceSig = null;
   let kidRegSnapPhoto = "";
   let kidRegFaceSig = null;
 
   let tFaceFailCount = 0;
+  let dFaceFailCount = 0;
+  let wFaceFailCount = 0;
   let kidFaceFailCount = 0;
   let gpsWatcher = null;
+
+  function checkMidnightDayRollover() {
+    const today = getTodayKey();
+    document.getElementById("liveClockDay").textContent = formatKannadaDay(new Date());
+    if (appData.lastDayKey !== today) {
+      appData.lastDayKey = today;
+      saveData(appData);
+      showToast("🕛 ಹೊಸ ದಿನ (12:00 AM) ಆರಂಭವಾಗಿದೆ — ಇಂದಿನ ಹೊಸ ಹಾಜರಾತಿ ಸಿದ್ಧವಾಗಿದೆ!");
+      if (appData.session.principalId) renderPrincipalDashboard();
+      if (appData.session.teacherId) renderKidsList();
+    }
+  }
+
+  setInterval(checkMidnightDayRollover, 15000);
 
   function showToast(msg) {
     const t = document.getElementById("toast");
@@ -977,29 +1171,49 @@
     setTimeout(() => t.classList.remove("show"), 3400);
   }
 
-  function speakText(msg) {
-    if (!("speechSynthesis" in window)) return;
+  function speakTextAndThen(msg, onDone = null) {
+    if (!("speechSynthesis" in window)) {
+      if (onDone) onDone();
+      return;
+    }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(msg);
     u.lang = appData.lang === "en" ? "en-IN" : "kn-IN";
     u.rate = 0.95;
+    let fired = false;
+    const finishOnce = () => {
+      if (fired) return;
+      fired = true;
+      if (onDone) onDone();
+    };
+    u.onend = finishOnce;
+    u.onerror = finishOnce;
     window.speechSynthesis.speak(u);
+    setTimeout(finishOnce, 4500);
   }
 
   function playWelcomeAudio() {
     const msg = appData.lang === "en"
       ? "Welcome to our digital service. Welcome to Shikshakaru Devaru app."
       : "ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ. ನಮ್ಮ ಶಿಕ್ಷಕರು ದೇವರು ಆ್ಯಪ್‌ಗೆ ಸುಸ್ವಾಗತ.";
-    speakText(msg);
+    speakTextAndThen(msg);
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    playWelcomeAudio();
-  });
+  function shareAppLink() {
+    const shareUrl = window.location.href;
+    const shareText = `🌸 ಶಿಕ್ಷಕರು ದೇವರು (Shikshakaru Devaru) ಆ್ಯಪ್ — ನಮ್ಮ ಡಿಜಿಟಲ್ ಶಾಲಾ ಹಾಜರಾತಿ & ಸೇವಾ ಲಿಂಕ್:\n${shareUrl}`;
+    if (navigator.share) {
+      navigator.share({
+        title: "ಶಿಕ್ಷಕರು ದೇವರು",
+        text: shareText,
+        url: shareUrl
+      }).catch(() => {});
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+    }
+  }
 
-  window.addEventListener("popstate", () => {
-    goBackScreen(true);
-  });
+  window.addEventListener("popstate", () => goBackScreen(true));
 
   function pushNavState() {
     if (window.history && window.history.pushState) {
@@ -1075,6 +1289,7 @@
     rec.lang = appData.lang === "en" ? "en-IN" : "kn-IN";
     rec.onresult = (ev) => {
       document.getElementById(inputId).value = ev.results[0][0].transcript;
+      if (inputId.startsWith("k")) updateKidAutoSchoolField();
     };
     rec.start();
   }
@@ -1182,7 +1397,7 @@
     const c = document.getElementById("pAuthCanvas");
     c.width = 240; c.height = 180;
     c.getContext("2d").drawImage(v, 0, 0, 240, 180);
-    authSnapPhoto = c.toDataURL("image/jpeg", 0.75);
+    authSnapPhoto = c.toDataURL("image/jpeg", 0.72);
     document.getElementById("pAuthSnapImg").src = authSnapPhoto;
     document.getElementById("pAuthSnapWrap").classList.remove("hidden");
     showToast("✅ ಸೆಲ್ಫಿ ಫೋಟೋ ಸೇವ್ ಆಗಿದೆ");
@@ -1202,9 +1417,9 @@
       schoolName: document.getElementById("pNewSchoolName").value.trim(),
       photo: authSnapPhoto || "",
       joinedAt: Date.now(),
-      planMonths: 6,
+      planMonths: 120,
       approved: true,
-      expiresAt: Date.now() + (180 * 86400000)
+      expiresAt: 0
     };
     appData.schools.push(school);
     appData.session.principalId = id;
@@ -1223,10 +1438,6 @@
     const school = appData.schools.find(s => s.id === pid);
     if (!school) {
       showToast("❌ ಈ ID ನಮ್ಮಲ್ಲಿ ಇಲ್ಲ!");
-      return;
-    }
-    if (!school.approved || (school.expiresAt && Date.now() > school.expiresAt)) {
-      showToast("⛔ ಈ ID ಲಾಕ್ ಆಗಿದೆ / ಅವಧಿ ಮುಗಿದಿದೆ.");
       return;
     }
     appData.session.principalId = school.id;
@@ -1266,7 +1477,7 @@
       `ಪ್ರಿನ್ಸಿಪಾಲ್: ${school.principalName} • ${school.village}, ${school.taluk}, ${school.district}`;
     document.getElementById("pHeadPhoto").src = school.photo || "";
 
-    const today = new Date().toISOString().split("T")[0];
+    const today = getTodayKey();
     document.getElementById("cntTeachersTotal").textContent = appData.teachers.filter(t => t.schoolId === school.id).length;
     document.getElementById("cntTeachersToday").textContent = appData.attendanceLogs.filter(a => a.schoolId === school.id && a.role === "TEACHER" && a.date === today && a.status === "Present").length;
     document.getElementById("cntWorkersTotal").textContent = appData.workers.filter(w => w.schoolId === school.id).length;
@@ -1285,8 +1496,16 @@
     });
     document.getElementById("pTab-drivers").classList.toggle("hidden", tab !== "drivers");
     document.getElementById("pTab-workers").classList.toggle("hidden", tab !== "workers");
-    if (tab === "drivers") renderDriversList();
-    if (tab === "workers") renderWorkersList();
+    if (tab === "drivers") {
+      document.getElementById("dAttCamCard").classList.add("hidden");
+      document.getElementById("dAddFormEl").classList.remove("hidden");
+      renderDriversList();
+    }
+    if (tab === "workers") {
+      document.getElementById("wAttCamCard").classList.add("hidden");
+      document.getElementById("wAddFormEl").classList.remove("hidden");
+      renderWorkersList();
+    }
   }
 
   /* ==================== DEDICATED TEACHERS PAGE ==================== */
@@ -1310,6 +1529,7 @@
     stopActiveCam();
     document.getElementById("tAttCamCard").classList.add("hidden");
     document.getElementById("tAddFormCard").classList.remove("hidden");
+    toggleTeacherGenderFields();
     startTRegCam();
   }
 
@@ -1321,8 +1541,9 @@
     openCamOnVideo(document.getElementById("tRegVideo"), "user");
   }
 
-  function toggleTeacherOtherGender() {
+  function toggleTeacherGenderFields() {
     const val = document.getElementById("tFormGender").value;
+    document.getElementById("tFatherGroup").classList.toggle("hidden", !val.includes("ಗಂಡು"));
     document.getElementById("tOtherGenderGroup").classList.toggle("hidden", !val.includes("ಇತರೆ"));
   }
 
@@ -1340,7 +1561,7 @@
       showToast("⚠️ ಮುಖ ಕಾಣಿಸುತ್ತಿಲ್ಲ — ಮುಖ ತೋರಿಸಿ!");
       return;
     }
-    tRegSnapPhoto = c.toDataURL("image/jpeg", 0.75);
+    tRegSnapPhoto = c.toDataURL("image/jpeg", 0.72);
     tRegFaceSig = sig;
     document.getElementById("tRegSnapImg").src = tRegSnapPhoto;
     document.getElementById("tRegSnapWrap").classList.remove("hidden");
@@ -1363,18 +1584,20 @@
       district: school.district,
       taluk: school.taluk,
       principalName: school.principalName,
+      joinedDate: formatKannadaDay(new Date()),
       name: document.getElementById("tFormName").value.trim(),
       mobile: document.getElementById("tFormMobile").value.trim(),
       className: document.getElementById("tFormClass").value.trim(),
       gender: genderVal,
-      studentCount: parseInt(document.getElementById("tFormKids").value, 10) || 0,
+      fatherName: document.getElementById("tFormFather").value.trim(),
+      age: parseInt(document.getElementById("tFormAge").value, 10) || 30,
       photo: tRegSnapPhoto || "",
       faceSig: tRegFaceSig || null
     };
     appData.teachers.push(item);
     saveData(appData);
     e.target.reset();
-    toggleTeacherOtherGender();
+    toggleTeacherGenderFields();
     tRegSnapPhoto = "";
     tRegFaceSig = null;
     document.getElementById("tRegSnapWrap").classList.add("hidden");
@@ -1384,9 +1607,10 @@
 
   function recordTeacherAttendance(t, status) {
     const now = new Date();
-    const dateStr = now.toISOString().split("T")[0];
+    const dateStr = getTodayKey();
     const dayName = now.toLocaleDateString("kn-IN", { weekday: "long" });
     const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const isNight = now.getHours() >= 21 || now.getHours() < 5;
 
     appData.attendanceLogs = appData.attendanceLogs.filter(a => !(a.personId === t.id && a.date === dateStr));
     appData.attendanceLogs.push({
@@ -1402,11 +1626,15 @@
     renderTeachersList();
 
     if (status === "Present") {
-      speakText(`OK. ಶಿಕ್ಷಕರು ${t.name}, ಐಡಿ ${t.id} ಹಾಜರಾಗಿದ್ದಾರೆ.`);
-      showToast(`✅ OK — ${t.name} (ID: ${t.id})`);
-      const msg = `ನಮಸ್ಕಾರ,\nಶಿಕ್ಷಕರು *${t.name}* (ID: ${t.id}) ಅವರು *${t.schoolName}* ಶಾಲೆಗೆ ಹಾಜರಾಗಿದ್ದಾರೆ ✅.\n📅 ${dateStr} (${dayName})\n🕒 ${timeStr}`;
-      const ph = t.mobile.replace(/\D/g, "");
-      window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+      const voiceLine = isNight
+        ? `ಶಿಕ್ಷಕರು ${t.name}, ಐಡಿ ${t.id}. ಈಗ ರಾತ್ರಿ ಸಮಯ ಆಗಿದೆ, ಹಾಜರಾತಿ ದಾಖಲಾಗಿದೆ.`
+        : `ಶಿಕ್ಷಕರು ${t.name}, ಐಡಿ ${t.id} ಹಾಜರಾಗಿದ್ದಾರೆ.`;
+      showToast(`🔊 ${voiceLine}`);
+      speakTextAndThen(voiceLine, () => {
+        const msg = `ನಮಸ್ಕಾರ,\nಶಿಕ್ಷಕರು *${t.name}* (ID: ${t.id}) ಅವರು *${t.schoolName}* ಶಾಲೆಗೆ ಹಾಜರಾಗಿದ್ದಾರೆ ✅.\n📅 ${dateStr} (${dayName})\n🕒 ${timeStr}`;
+        const ph = t.mobile.replace(/\D/g, "");
+        window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+      });
     } else {
       showToast(`❌ ಆಬ್ಸೆಂಟ್ ದಾಖಲಾಗಿದೆ — ${t.name} (ID: ${t.id})`);
     }
@@ -1427,8 +1655,8 @@
 
     if (!matched) {
       tFaceFailCount++;
-      showToast(`⚠️ ಈ ಮುಖ ಹೊಸದಾಗಿದೆ / ಗುರುತಿಲ್ಲ (${tFaceFailCount}/2)`);
-      if (tFaceFailCount >= 2) {
+      showToast(`⚠️ ಈ ಮುಖ ಹೊಸದಾಗಿದೆ / ಗುರುತಿಲ್ಲ (${tFaceFailCount}/3)`);
+      if (tFaceFailCount >= 3) {
         document.getElementById("tAttFailBox").classList.remove("hidden");
       }
       return;
@@ -1461,32 +1689,85 @@
     document.getElementById("tManualIdFallback").value = "";
   }
 
-  function downloadTeacherPdfWithBoxes(teacherId) {
+  /* Pure Kannada Canvas-rendered PDF so Kannada script never breaks */
+  function downloadKannadaTeacherPdf(teacherId) {
     const t = appData.teachers.find(x => x.id === teacherId);
     if (!t) return;
     const logs = appData.attendanceLogs.filter(a => a.personId === teacherId);
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    const doc = new jsPDF("p", "mm", "a4");
 
-    doc.setFontSize(15);
-    doc.text("Shikshakaru Devaru - Teacher Attendance Report", 14, 16);
-    doc.setFontSize(11);
-    doc.text(`ID: ${t.id} | Name: ${t.name} | Class: ${t.className}`, 14, 25);
-    doc.text(`School: ${t.schoolName} | District: ${t.district || "-"} | Taluk: ${t.taluk || "-"}`, 14, 32);
-    if (t.photo) {
-      try { doc.addImage(t.photo, "JPEG", 160, 14, 30, 30); } catch {}
+    const renderPageCanvas = (pageLogs, isFirstPage) => {
+      const cw = 1240;
+      const ch = 1754;
+      const canvas = document.createElement("canvas");
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, cw, ch);
+
+      ctx.fillStyle = "#312e81";
+      ctx.fillRect(40, 36, cw - 80, 74);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 34px 'Noto Sans Kannada', sans-serif";
+      ctx.fillText("ಶಿಕ್ಷಕರು ದೇವರು — ಶಿಕ್ಷಕರ ಹಾಜರಾತಿ ವರದಿ", 64, 84);
+
+      let y = 155;
+      if (isFirstPage) {
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 28px 'Noto Sans Kannada', sans-serif";
+        ctx.fillText(`ಐಡಿ: ${t.id}   |   ಶಿಕ್ಷಕರ ಹೆಸರು: ${t.name}`, 56, y); y += 44;
+        ctx.font = "25px 'Noto Sans Kannada', sans-serif";
+        ctx.fillText(`ವಯಸ್ಸು: ${t.age || "-"} ವರ್ಷ   |   ಮೊಬೈಲ್: ${t.mobile}`, 56, y); y += 42;
+        ctx.fillText(`ಶಾಲೆಯ ಹೆಸರು: ${t.schoolName}   |   ತರಗತಿ: ${t.className}`, 56, y); y += 42;
+        ctx.fillText(`ಜಿಲ್ಲೆ: ${t.district || "-"}   |   ತಾಲೂಕು: ${t.taluk || "-"}`, 56, y); y += 42;
+        ctx.fillText(`ಆ್ಯಪ್‌ಗೆ ಸೇರಿದ ದಿನಾಂಕ: ${t.joinedDate || getTodayKey()}`, 56, y); y += 52;
+
+        if (t.photo) {
+          const img = new Image();
+          img.src = t.photo;
+          try { ctx.drawImage(img, cw - 235, 132, 175, 175); } catch {}
+        }
+      }
+
+      ctx.font = "bold 26px 'Noto Sans Kannada', sans-serif";
+      ctx.fillStyle = "#1e1b4b";
+      ctx.fillText("ಹಾಜರಾತಿ ವಿವರಗಳು (ದಿನಾಂಕ, ದಿನ ಮತ್ತು ಟೈಮಿಂಗ್):", 56, y);
+      y += 22;
+
+      pageLogs.forEach((l, idx) => {
+        y += 52;
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(56, y - 34, cw - 112, 44);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "22px 'Noto Sans Kannada', sans-serif";
+        const stKn = l.status === "Present" ? "ಹಾಜರಿ (✓)" : "ಗೈರು / ಆಬ್ಸೆಂಟ್ (✕)";
+        ctx.fillText(
+          `${idx + 1}. ದಿನಾಂಕ: ${l.date}  |  ದಿನ: ${l.dayName || "-"}  |  ಟೈಮಿಂಗ್: ${l.time}  |  ಸ್ಥಿತಿ: ${stKn}`,
+          70,
+          y - 4
+        );
+      });
+
+      return canvas.toDataURL("image/jpeg", 0.88);
+    };
+
+    const chunkSize = 22;
+    const pages = logs.length ? [] : [[]];
+    for (let i = 0; i < logs.length; i += chunkSize) {
+      pages.push(logs.slice(i, i + chunkSize));
     }
 
-    let y = 48;
-    logs.forEach((l, idx) => {
-      if (y > 270) { doc.addPage(); y = 20; }
-      doc.rect(14, y - 5, 182, 9);
-      doc.text(`${idx + 1}. Date: ${l.date} | Day: ${l.dayName || "-"} | Time: ${l.time} | Status: ${l.status}`, 16, y + 1);
-      y += 11;
+    pages.forEach((pLogs, pIdx) => {
+      if (pIdx > 0) doc.addPage();
+      const imgData = renderPageCanvas(pLogs, pIdx === 0);
+      doc.addImage(imgData, "JPEG", 0, 0, 210, 297);
     });
 
-    doc.save(`Teacher_${t.id}_Report.pdf`);
-    showToast("📄 ಶಿಕ್ಷಕರ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!");
+    doc.save(`Shikshakaru_Devaru_Teacher_${t.id}.pdf`);
+    showToast("📄 ಶುದ್ಧ ಕನ್ನಡ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!");
   }
 
   function deleteRecord(type, id) {
@@ -1504,8 +1785,10 @@
       appData.attendanceLogs = appData.attendanceLogs.filter(a => a.personId !== id);
     } else if (type === "driver") {
       appData.drivers = appData.drivers.filter(x => x.id !== id);
+      appData.attendanceLogs = appData.attendanceLogs.filter(a => a.personId !== id);
     } else if (type === "worker") {
       appData.workers = appData.workers.filter(x => x.id !== id);
+      appData.attendanceLogs = appData.attendanceLogs.filter(a => a.personId !== id);
     } else if (type === "student") {
       appData.students = appData.students.filter(x => x.id !== id);
       appData.attendanceLogs = appData.attendanceLogs.filter(a => a.personId !== id);
@@ -1526,23 +1809,26 @@
       box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">ಶಿಕ್ಷಕರ ಪಟ್ಟಿ ಖಾಲಿ ಇದೆ.</p>`;
       return;
     }
+    const today = getTodayKey();
     box.innerHTML = list.map(t => {
+      const todayLog = appData.attendanceLogs.find(a => a.personId === t.id && a.date === today && a.status === "Present");
       const pCount = appData.attendanceLogs.filter(a => a.personId === t.id && a.status === "Present").length;
       const aCount = appData.attendanceLogs.filter(a => a.personId === t.id && a.status === "Absent").length;
+      const checkBadge = todayLog ? `<span class="badge badge-ok">✓ ಹಾಜರಿ (${todayLog.time})</span>` : "";
       return `
         <div class="list-row">
           <div style="display:flex; align-items:center; gap:9px;">
             <img src="${t.photo || ''}" class="avatar-sm" />
             <div>
               <span class="id-chip">🆔 ${t.id}</span>
-              <strong style="margin-left:5px;">${t.name}</strong> (${t.className} • ${t.gender})
+              <strong style="margin-left:5px;">${t.name}</strong> (${t.age || "-"} ವಯಸ್ಸು • ${t.gender}) ${checkBadge}
               <div style="font-size:0.74rem; color:var(--muted);">
-                ${t.schoolName} • ✅ ${pCount} ದಿನ • ❌ ${aCount} ದಿನ
+                ${t.schoolName} • ✓ ${pCount} ದಿನ • ✕ ${aCount} ದಿನ
               </div>
             </div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-indigo" style="padding:6px 10px; font-size:0.74rem;" onclick="downloadTeacherPdfWithBoxes('${t.id}')">📥 PDF</button>
+            <button type="button" class="btn btn-indigo" style="padding:6px 10px; font-size:0.74rem;" onclick="downloadKannadaTeacherPdf('${t.id}')">📥 PDF</button>
             <button type="button" class="btn btn-red" style="padding:6px 10px; font-size:0.74rem;" onclick="deleteRecord('teacher', '${t.id}')">🗑️ ಡಿಲೀಟ್</button>
           </div>
         </div>
@@ -1551,6 +1837,45 @@
   }
 
   /* ==================== DRIVERS & WORKERS ==================== */
+  function openDriverAttendanceMode() {
+    dFaceFailCount = 0;
+    document.getElementById("dAttFailBox").classList.add("hidden");
+    document.getElementById("dAddFormEl").classList.add("hidden");
+    document.getElementById("dAttCamCard").classList.remove("hidden");
+    startDAttCam("user");
+  }
+
+  function openAddDriverFormMode() {
+    stopActiveCam();
+    document.getElementById("dAttCamCard").classList.add("hidden");
+    document.getElementById("dAddFormEl").classList.remove("hidden");
+    startDRegCam();
+  }
+
+  function startDAttCam(facing) { openCamOnVideo(document.getElementById("dAttVideo"), facing); }
+  function startDRegCam() { openCamOnVideo(document.getElementById("dRegVideo"), "user"); }
+
+  function snapDriverPhoto() {
+    const v = document.getElementById("dRegVideo");
+    if (!activeStream || v.videoWidth === 0) {
+      showToast("❌ ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ!");
+      return;
+    }
+    const c = document.getElementById("dRegCanvas");
+    c.width = 240; c.height = 180;
+    c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+    const sig = extractFaceSig(c);
+    if (sig.skinRatio < 0.10) {
+      showToast("⚠️ ಮುಖ ಕಾಣಿಸುತ್ತಿಲ್ಲ!");
+      return;
+    }
+    dRegSnapPhoto = c.toDataURL("image/jpeg", 0.72);
+    dRegFaceSig = sig;
+    document.getElementById("dRegSnapImg").src = dRegSnapPhoto;
+    document.getElementById("dRegSnapWrap").classList.remove("hidden");
+    showToast("✅ ಚಾಲಕರ ಫೋಟೋ ಕ್ಯಾಪ್ಚರ್ ಆಗಿದೆ");
+  }
+
   function addDriverForm(e) {
     e.preventDefault();
     const school = appData.schools.find(s => s.id === appData.session.principalId);
@@ -1568,15 +1893,99 @@
         village: document.getElementById("dFormVillage").value.trim(),
         district: document.getElementById("dFormDistrict").value.trim(),
         taluk: document.getElementById("dFormTaluk").value.trim(),
-        dlPhoto: reader.result
+        dlPhoto: reader.result,
+        selfiePhoto: dRegSnapPhoto || reader.result,
+        faceSig: dRegFaceSig || null
       };
       appData.drivers.push(drv);
       saveData(appData);
       e.target.reset();
+      dRegSnapPhoto = "";
+      dRegFaceSig = null;
+      document.getElementById("dRegSnapWrap").classList.add("hidden");
       renderDriversList();
-      showFourId(id, `${drv.name} — ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID`, drv.dlPhoto);
+      showFourId(id, `${drv.name} — ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID`, drv.selfiePhoto);
     };
     reader.readAsDataURL(file);
+  }
+
+  function recordDriverAttendance(drv, status) {
+    const now = new Date();
+    const dateStr = getTodayKey();
+    const dayName = now.toLocaleDateString("kn-IN", { weekday: "long" });
+    const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    appData.attendanceLogs = appData.attendanceLogs.filter(a => !(a.personId === drv.id && a.date === dateStr));
+    appData.attendanceLogs.push({
+      personId: drv.id,
+      schoolId: drv.schoolId,
+      role: "DRIVER",
+      date: dateStr,
+      dayName,
+      time: timeStr,
+      status
+    });
+    saveData(appData);
+    renderDriversList();
+    if (status === "Present") {
+      speakTextAndThen(`ಚಾಲಕರು ${drv.name}, ಐಡಿ ${drv.id} ಹಾಜರಾಗಿದ್ದಾರೆ.`, () => {
+        const msg = `ನಮಸ್ಕಾರ,\nಚಾಲಕರು *${drv.name}* (ID: ${drv.id}) ಹಾಜರಾಗಿದ್ದಾರೆ ✓.\n📅 ${dateStr} (${dayName})\n🕒 ${timeStr}`;
+        const ph = drv.mobile.replace(/\D/g, "");
+        window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+      });
+    } else {
+      showToast(`❌ ಆಬ್ಸೆಂಟ್ — ${drv.name} (ID: ${drv.id})`);
+    }
+  }
+
+  function processDriverFaceOk(vidId = "dAttVideo", canId = "dAttCanvas", failBoxId = "dAttFailBox") {
+    const v = document.getElementById(vidId);
+    if (!activeStream || v.videoWidth === 0) {
+      showToast("❌ ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ!");
+      return;
+    }
+    const c = document.getElementById(canId);
+    c.width = 240; c.height = 180;
+    c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+    const liveSig = extractFaceSig(c);
+    const list = appData.session.principalId
+      ? appData.drivers.filter(d => d.schoolId === appData.session.principalId)
+      : appData.drivers;
+    const matched = list.find(d => compareFaces(d.faceSig, liveSig));
+    if (!matched) {
+      dFaceFailCount++;
+      showToast(`⚠️ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ (${dFaceFailCount}/3)`);
+      if (dFaceFailCount >= 3) document.getElementById(failBoxId).classList.remove("hidden");
+      return;
+    }
+    dFaceFailCount = 0;
+    document.getElementById(failBoxId).classList.add("hidden");
+    recordDriverAttendance(matched, "Present");
+  }
+
+  function processDriverFaceAbsent() {
+    const list = appData.session.principalId
+      ? appData.drivers.filter(d => d.schoolId === appData.session.principalId)
+      : appData.drivers;
+    if (!list.length) return;
+    const did = prompt("ಆಬ್ಸೆಂಟ್ ಹಾಕಲು ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:", list[0].id);
+    const drv = list.find(x => x.id === (did || "").trim());
+    if (!drv) { showToast("❌ ತಪ್ಪಾದ ID!"); return; }
+    recordDriverAttendance(drv, "Absent");
+  }
+
+  function submitManualDriverFallback(inputId = "dManualIdFallback") {
+    const did = document.getElementById(inputId).value.trim();
+    const drv = appData.drivers.find(d => d.id === did);
+    if (!drv) { showToast("❌ ಸರಿಯಾದ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ!"); return; }
+    recordDriverAttendance(drv, "Present");
+    document.getElementById(inputId).value = "";
+  }
+
+  function openDriverLiveAttendanceCam() {
+    dFaceFailCount = 0;
+    document.getElementById("dLiveFailBox").classList.add("hidden");
+    document.getElementById("dLiveAttBox").classList.remove("hidden");
+    openCamOnVideo(document.getElementById("dLiveAttVideo"), "user");
   }
 
   function renderDriversList() {
@@ -1586,15 +1995,18 @@
       box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">ಚಾಲಕರ ಪಟ್ಟಿ ಖಾಲಿ ಇದೆ.</p>`;
       return;
     }
+    const today = getTodayKey();
     box.innerHTML = list.map(d => {
       const gps = appData.driverGps[d.id];
+      const att = appData.attendanceLogs.find(a => a.personId === d.id && a.date === today && a.status === "Present");
       return `
         <div class="list-row">
           <div style="display:flex; align-items:center; gap:9px;">
-            <img src="${d.dlPhoto || ''}" class="avatar-sm" />
+            <img src="${d.selfiePhoto || d.dlPhoto || ''}" class="avatar-sm" />
             <div>
               <span class="id-chip">🆔 ${d.id}</span>
               <strong style="margin-left:5px;">${d.name}</strong>
+              ${att ? `<span class="badge badge-ok">✓ ಹಾಜರಿ (${att.time})</span>` : ""}
               <div style="font-size:0.74rem; color:var(--muted);">ಊರು: ${d.village}, ${d.taluk}, ${d.district}</div>
               ${gps && gps.active ? `<span class="badge badge-ok">🟢 GPS: ${gps.lat}, ${gps.lng}</span>` : ""}
             </div>
@@ -1603,6 +2015,46 @@
         </div>
       `;
     }).join("");
+  }
+
+  /* WORKERS */
+  function openWorkerAttendanceMode() {
+    wFaceFailCount = 0;
+    document.getElementById("wAttFailBox").classList.add("hidden");
+    document.getElementById("wAddFormEl").classList.add("hidden");
+    document.getElementById("wAttCamCard").classList.remove("hidden");
+    startWAttCam("user");
+  }
+
+  function openAddWorkerFormMode() {
+    stopActiveCam();
+    document.getElementById("wAttCamCard").classList.add("hidden");
+    document.getElementById("wAddFormEl").classList.remove("hidden");
+    startWRegCam();
+  }
+
+  function startWAttCam(facing) { openCamOnVideo(document.getElementById("wAttVideo"), facing); }
+  function startWRegCam() { openCamOnVideo(document.getElementById("wRegVideo"), "user"); }
+
+  function snapWorkerPhoto() {
+    const v = document.getElementById("wRegVideo");
+    if (!activeStream || v.videoWidth === 0) {
+      showToast("❌ ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ!");
+      return;
+    }
+    const c = document.getElementById("wRegCanvas");
+    c.width = 240; c.height = 180;
+    c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+    const sig = extractFaceSig(c);
+    if (sig.skinRatio < 0.10) {
+      showToast("⚠️ ಮುಖ ಕಾಣಿಸುತ್ತಿಲ್ಲ!");
+      return;
+    }
+    wRegSnapPhoto = c.toDataURL("image/jpeg", 0.72);
+    wRegFaceSig = sig;
+    document.getElementById("wRegSnapImg").src = wRegSnapPhoto;
+    document.getElementById("wRegSnapWrap").classList.remove("hidden");
+    showToast("✅ ವರ್ಕರ್ ಫೋಟೋ ಕ್ಯಾಪ್ಚರ್ ಆಗಿದೆ");
   }
 
   function addWorkerForm(e) {
@@ -1618,13 +2070,86 @@
       motherName: document.getElementById("wFormMother").value.trim(),
       husbandName: document.getElementById("wFormHusband").value.trim(),
       village: document.getElementById("wFormVillage").value.trim(),
-      mobile: document.getElementById("wFormMobile").value.trim()
+      mobile: document.getElementById("wFormMobile").value.trim(),
+      photo: wRegSnapPhoto || "",
+      faceSig: wRegFaceSig || null
     };
     appData.workers.push(w);
     saveData(appData);
     e.target.reset();
+    wRegSnapPhoto = "";
+    wRegFaceSig = null;
+    document.getElementById("wRegSnapWrap").classList.add("hidden");
     renderPrincipalDashboard();
-    showFourId(id, `${w.name} — ವರ್ಕರ್ 4-ಡಿಜಿಟ್ ID`);
+    showFourId(id, `${w.name} — ವರ್ಕರ್ 4-ಡಿಜಿಟ್ ID`, w.photo);
+  }
+
+  function recordWorkerAttendance(w, status) {
+    const now = new Date();
+    const dateStr = getTodayKey();
+    const dayName = now.toLocaleDateString("kn-IN", { weekday: "long" });
+    const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    appData.attendanceLogs = appData.attendanceLogs.filter(a => !(a.personId === w.id && a.date === dateStr));
+    appData.attendanceLogs.push({
+      personId: w.id,
+      schoolId: w.schoolId,
+      role: "WORKER",
+      date: dateStr,
+      dayName,
+      time: timeStr,
+      status
+    });
+    saveData(appData);
+    renderWorkersList();
+    if (status === "Present") {
+      speakTextAndThen(`ವರ್ಕರ್ ${w.name}, ಐಡಿ ${w.id} ಹಾಜರಾಗಿದ್ದಾರೆ.`, () => {
+        const msg = `ನಮಸ್ಕಾರ,\nವರ್ಕರ್ *${w.name}* (ID: ${w.id}) ಹಾಜರಾಗಿದ್ದಾರೆ ✓.\n📅 ${dateStr} (${dayName})\n🕒 ${timeStr}`;
+        const ph = w.mobile.replace(/\D/g, "");
+        window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+      });
+    } else {
+      showToast(`❌ ಆಬ್ಸೆಂಟ್ — ${w.name} (ID: ${w.id})`);
+    }
+  }
+
+  function processWorkerFaceOk() {
+    const v = document.getElementById("wAttVideo");
+    if (!activeStream || v.videoWidth === 0) {
+      showToast("❌ ಕ್ಯಾಮೆರಾ ಆನ್ ಮಾಡಿ!");
+      return;
+    }
+    const c = document.getElementById("wAttCanvas");
+    c.width = 240; c.height = 180;
+    c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+    const liveSig = extractFaceSig(c);
+    const list = appData.workers.filter(w => w.schoolId === appData.session.principalId);
+    const matched = list.find(w => compareFaces(w.faceSig, liveSig));
+    if (!matched) {
+      wFaceFailCount++;
+      showToast(`⚠️ ಮುಖ ಕ್ಯಾಚ್ ಆಗಿಲ್ಲ (${wFaceFailCount}/3)`);
+      if (wFaceFailCount >= 3) document.getElementById("wAttFailBox").classList.remove("hidden");
+      return;
+    }
+    wFaceFailCount = 0;
+    document.getElementById("wAttFailBox").classList.add("hidden");
+    recordWorkerAttendance(matched, "Present");
+  }
+
+  function processWorkerFaceAbsent() {
+    const list = appData.workers.filter(w => w.schoolId === appData.session.principalId);
+    if (!list.length) return;
+    const wid = prompt("ಆಬ್ಸೆಂಟ್ ಹಾಕಲು ವರ್ಕರ್ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:", list[0].id);
+    const w = list.find(x => x.id === (wid || "").trim());
+    if (!w) { showToast("❌ ತಪ್ಪಾದ ID!"); return; }
+    recordWorkerAttendance(w, "Absent");
+  }
+
+  function submitManualWorkerFallback() {
+    const wid = document.getElementById("wManualIdFallback").value.trim();
+    const w = appData.workers.find(x => x.id === wid && x.schoolId === appData.session.principalId);
+    if (!w) { showToast("❌ ಸರಿಯಾದ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ!"); return; }
+    recordWorkerAttendance(w, "Present");
+    document.getElementById("wManualIdFallback").value = "";
   }
 
   function renderWorkersList() {
@@ -1634,16 +2159,24 @@
       box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">ವರ್ಕರ್ಸ್ ಪಟ್ಟಿ ಖಾಲಿ ಇದೆ.</p>`;
       return;
     }
-    box.innerHTML = list.map(w => `
-      <div class="list-row">
-        <div>
-          <span class="id-chip">🆔 ${w.id}</span>
-          <strong style="margin-left:5px;">${w.name}</strong> (${w.gender})
-          <div style="font-size:0.74rem; color:var(--muted);">ಊರು: ${w.village} • ತಂದೆ: ${w.fatherName} • ತಾಯಿ: ${w.motherName}</div>
+    const today = getTodayKey();
+    box.innerHTML = list.map(w => {
+      const att = appData.attendanceLogs.find(a => a.personId === w.id && a.date === today && a.status === "Present");
+      return `
+        <div class="list-row">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <img src="${w.photo || ''}" class="avatar-sm" />
+            <div>
+              <span class="id-chip">🆔 ${w.id}</span>
+              <strong style="margin-left:5px;">${w.name}</strong> (${w.gender})
+              ${att ? `<span class="badge badge-ok">✓ ಹಾಜರಿ (${att.time})</span>` : ""}
+              <div style="font-size:0.74rem; color:var(--muted);">ಊರು: ${w.village} • ತಂದೆ: ${w.fatherName} • ತಾಯಿ: ${w.motherName}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-red" style="padding:6px 10px; font-size:0.74rem;" onclick="deleteRecord('worker', '${w.id}')">🗑️ ಡಿಲೀಟ್</button>
         </div>
-        <button type="button" class="btn btn-red" style="padding:6px 10px; font-size:0.74rem;" onclick="deleteRecord('worker', '${w.id}')">🗑️ ಡಿಲೀಟ್</button>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   /* ==================== TEACHER LOGIN -> STUDENTS ==================== */
@@ -1679,16 +2212,12 @@
     stopActiveCam();
     document.getElementById("kidAttCamCard").classList.add("hidden");
     document.getElementById("kidAddFormCard").classList.remove("hidden");
+    updateKidAutoSchoolField();
     startKidRegCam();
   }
 
-  function startKidAttCam(facing) {
-    openCamOnVideo(document.getElementById("kidAttVideo"), facing);
-  }
-
-  function startKidRegCam() {
-    openCamOnVideo(document.getElementById("kidRegVideo"), "user");
-  }
+  function startKidAttCam(facing) { openCamOnVideo(document.getElementById("kidAttVideo"), facing); }
+  function startKidRegCam() { openCamOnVideo(document.getElementById("kidRegVideo"), "user"); }
 
   function snapKidPhoto() {
     const v = document.getElementById("kidRegVideo");
@@ -1704,25 +2233,42 @@
       showToast("⚠️ ಮುಖ ಗೊತ್ತಿಲ್ಲ!");
       return;
     }
-    kidRegSnapPhoto = c.toDataURL("image/jpeg", 0.75);
+    kidRegSnapPhoto = c.toDataURL("image/jpeg", 0.72);
     kidRegFaceSig = sig;
     document.getElementById("kidSnapImg").src = kidRegSnapPhoto;
     document.getElementById("kidSnapWrap").classList.remove("hidden");
     showToast("✅ ಮಗುವಿನ ಫೋಟೋ ಸೇವ್ ಆಗಿದೆ");
   }
 
+  function updateKidAutoSchoolField() {
+    const t = appData.teachers.find(x => x.id === appData.session.teacherId);
+    if (!t) return;
+    const school = appData.schools.find(s => s.id === t.schoolId);
+    const taluk = school ? school.taluk : "";
+    const dist = school ? school.district : "";
+    const sname = school ? school.schoolName : t.schoolName;
+    const hasCore =
+      document.getElementById("kName").value.trim() ||
+      document.getElementById("kMobile").value.trim() ||
+      document.getElementById("kFather").value.trim() ||
+      document.getElementById("kClass").value.trim();
+    document.getElementById("kAutoSchoolInfo").value = hasCore
+      ? `${taluk} / ${dist} / ${sname}`
+      : `${taluk} / ${dist} / ${sname}`;
+  }
+
   function renderTeacherStudentDash() {
     const t = appData.teachers.find(x => x.id === appData.session.teacherId);
     if (!t) return;
     const school = appData.schools.find(s => s.id === t.schoolId);
-    const locText = school ? `${school.district} / ${school.taluk} / ${school.schoolName}` : t.schoolName;
+    const locText = school ? `${school.taluk} / ${school.district} / ${school.schoolName}` : t.schoolName;
 
     document.getElementById("tsLoginCard").classList.add("hidden");
     document.getElementById("tsDashCard").classList.remove("hidden");
     document.getElementById("tsTId").textContent = t.id;
     document.getElementById("tsTName").textContent = `${t.name} (${t.className})`;
     document.getElementById("tsTSchoolMeta").textContent = locText;
-    document.getElementById("kAutoSchoolInfo").value = locText;
+    updateKidAutoSchoolField();
     renderKidsList();
   }
 
@@ -1755,13 +2301,20 @@
     kidRegSnapPhoto = "";
     kidRegFaceSig = null;
     document.getElementById("kidSnapWrap").classList.add("hidden");
+    updateKidAutoSchoolField();
     renderKidsList();
     showFourId(kidId, `${kid.name} — ಮಗುವಿನ 4-ಡಿಜಿಟ್ ID`, kid.photo);
   }
 
+  function sendParentAbsentNotice(kid) {
+    const msg = `ನಮಸ್ಕಾರ,\nನಿಮ್ಮ ಮಕ್ಕಳು *${kid.name}* (ID: ${kid.id}) ಇವತ್ತು ಶಾಲೆಗೆ ಯಾಕೆ ಬಂದಿಲ್ಲ ಅಂತ ಕಾರಣ ಕಳಿಸಿ.\nಮತ್ತೆ ನಾಳೆಯಿಂದ ಕರೆಕ್ಟಾಗಿ ಟೈಮಿಗೆ ಶಾಲೆಗೆ ಕಳಿಸಿ.`;
+    const ph = kid.mobile.replace(/\D/g, "");
+    window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
   function recordKidAttendance(kid, status, customReason = "") {
     const now = new Date();
-    const dateStr = now.toISOString().split("T")[0];
+    const dateStr = getTodayKey();
     const dayName = now.toLocaleDateString("kn-IN", { weekday: "long" });
     const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     const isLateAfter10 = now.getHours() >= 10;
@@ -1781,13 +2334,18 @@
     renderKidsList();
 
     if (status === "Present") {
-      speakText(`OK. ಮಗು ${kid.name}, ಐಡಿ ${kid.id} ಹಾಜರಾಗಿದೆ.`);
-      let msg = `ನಮಸ್ಕಾರ,\nಮಗು *${kid.name}* (ID: ${kid.id}) ಇಂದು (${dateStr}) *${timeStr}* ಕ್ಕೆ ಶಾಲೆಗೆ ಹಾಜರಾಗಿದೆ ✅.`;
-      if (isLateAfter10) {
-        msg = `ನಮಸ್ಕಾರ,\nಮಗು *${kid.name}* (ID: ${kid.id}) ಇಂದು (${dateStr}) *${timeStr}* ಕ್ಕೆ ತಡವಾಗಿ ಬಂದಿದ್ದಾರೆ ⏰.\nನಾಳೆ ನಿಮ್ಮ ಮಕ್ಕಳನ್ನು ಸ್ವಲ್ಪ ಜಲ್ದಿ ಕಳಿಸಿ, ಇವತ್ತು ಲೇಟ್ ಆಗಿದೆ ಏನು ಕಾರಣ ಅಂತ ನಿಮ್ಮ ಮಕ್ಕಳಿಗೆ ಕೇಳಿ ನಾಳೆ ಜಲ್ದಿ ಕಳಿಸಿ.`;
-      }
-      const ph = kid.mobile.replace(/\D/g, "");
-      window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+      const speakMsg = `ಮಗು ${kid.name}, ಐಡಿ ${kid.id} ಹಾಜರಾಗಿದೆ.`;
+      showToast(`🔊 ${speakMsg}`);
+      speakTextAndThen(speakMsg, () => {
+        let waMsg = `ನಮಸ್ಕಾರ,\nಮಗು *${kid.name}* (ID: ${kid.id}) ಇಂದು (${dateStr}) *${timeStr}* ಕ್ಕೆ ಶಾಲೆಗೆ ಹಾಜರಾಗಿದ್ದಾರೆ ✓.`;
+        if (isLateAfter10) {
+          waMsg = `ನಮಸ್ಕಾರ,\nಮಗು *${kid.name}* (ID: ${kid.id}) ಇಂದು (${dateStr}) *${timeStr}* ಕ್ಕೆ ತಡವಾಗಿ ಬಂದಿದ್ದಾರೆ ⏰.\nನಾಳೆ ನಿಮ್ಮ ಮಕ್ಕಳನ್ನು ಸ್ವಲ್ಪ ಜಲ್ದಿ ಕಳಿಸಿ.`;
+        }
+        const ph = kid.mobile.replace(/\D/g, "");
+        window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(waMsg)}`, "_blank");
+      });
+    } else {
+      sendParentAbsentNotice(kid);
     }
   }
 
@@ -1806,8 +2364,8 @@
 
     if (!matched) {
       kidFaceFailCount++;
-      showToast(`⚠️ ಮುಖ ಮ್ಯಾಚ್ ಆಗಿಲ್ಲ (${kidFaceFailCount}/2)`);
-      if (kidFaceFailCount >= 2) {
+      showToast(`⚠️ ಮುಖ ಮ್ಯಾಚ್ ಆಗಿಲ್ಲ (${kidFaceFailCount}/3)`);
+      if (kidFaceFailCount >= 3) {
         document.getElementById("kidAttFailBox").classList.remove("hidden");
       }
       return;
@@ -1820,14 +2378,13 @@
   function processKidFaceAbsent() {
     const kids = appData.students.filter(s => s.teacherId === appData.session.teacherId);
     if (!kids.length) return;
-    const kidId = prompt("ಆಬ್ಸೆಂಟ್ ಹಾಕಲು ಮಗುವಿನ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:", kids[0].id);
+    const kidId = prompt("ಕಟ್ / ಗೈರು ಹಾಕಲು ಮಗುವಿನ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ:", kids[0].id);
     const kid = kids.find(k => k.id === (kidId || "").trim());
     if (!kid) {
       showToast("❌ ತಪ್ಪಾದ ID!");
       return;
     }
-    const reason = prompt("ಕಾರಣ ಬರೆಯಿರಿ:", "ಬಂದಿಲ್ಲ") || "ಬಂದಿಲ್ಲ";
-    recordKidAttendance(kid, "Absent", reason);
+    recordKidAttendance(kid, "Absent", "ಶಾಲೆಗೆ ಬಂದಿಲ್ಲ");
   }
 
   function submitManualKidFallback() {
@@ -1844,8 +2401,7 @@
   function markKidAbsentById(kidId) {
     const kid = appData.students.find(k => k.id === kidId);
     if (!kid) return;
-    const reason = prompt("ಕಾರಣ ಬರೆಯಿರಿ:", "ಅನಾರೋಗ್ಯ / ವೈಯಕ್ತಿಕ ಕಾರಣ") || "ಬಂದಿಲ್ಲ";
-    recordKidAttendance(kid, "Absent", reason);
+    recordKidAttendance(kid, "Absent", "ಶಾಲೆಗೆ ಬಂದಿಲ್ಲ");
   }
 
   function downloadKidPdfReport(kidId) {
@@ -1856,27 +2412,48 @@
     const aCount = logs.filter(l => l.status === "Absent").length;
 
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
-    doc.setFontSize(14);
-    doc.text("Shikshakaru Devaru - Student Report", 14, 16);
-    doc.setFontSize(10.5);
-    doc.text(`Student ID: ${k.id} | Name: ${k.name} | Class: ${k.className}`, 14, 25);
-    doc.text(`School: ${k.schoolName} | Taluk: ${k.taluk || "-"} | District: ${k.district || "-"}`, 14, 32);
-    doc.text(`Class Teacher: ${k.teacherName} | Present: ${pCount} days | Absent: ${aCount} days`, 14, 39);
+    const doc = new jsPDF("p", "mm", "a4");
+    const cw = 1240, ch = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = cw; canvas.height = ch;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, cw, ch);
+
+    ctx.fillStyle = "#0f766e";
+    ctx.fillRect(40, 36, cw - 80, 74);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 34px 'Noto Sans Kannada', sans-serif";
+    ctx.fillText("ಶಿಕ್ಷಕರು ದೇವರು — ಮಗುವಿನ ಹಾಜರಾತಿ ವರದಿ", 64, 84);
+
+    let y = 155;
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 27px 'Noto Sans Kannada', sans-serif";
+    ctx.fillText(`ಮಗುವಿನ ID: ${k.id}   |   ಹೆಸರು: ${k.name}   |   ತರಗತಿ: ${k.className}`, 56, y); y += 44;
+    ctx.font = "24px 'Noto Sans Kannada', sans-serif";
+    ctx.fillText(`ಶಾಲೆ: ${k.schoolName}   |   ತಾಲೂಕು: ${k.taluk || "-"}   |   ಜಿಲ್ಲೆ: ${k.district || "-"}`, 56, y); y += 42;
+    ctx.fillText(`ಕ್ಲಾಸ್ ಟೀಚರ್: ${k.teacherName}   |   ಹಾಜರಿ: ${pCount} ದಿನ   |   ಗೈರು: ${aCount} ದಿನ`, 56, y); y += 52;
+
     if (k.photo) {
-      try { doc.addImage(k.photo, "JPEG", 162, 13, 28, 28); } catch {}
+      const img = new Image();
+      img.src = k.photo;
+      try { ctx.drawImage(img, cw - 235, 132, 175, 175); } catch {}
     }
 
-    let y = 52;
-    logs.forEach((l, i) => {
-      if (y > 270) { doc.addPage(); y = 20; }
-      doc.rect(14, y - 5, 182, 9);
-      doc.text(`${i + 1}. Date: ${l.date} | Day: ${l.dayName || "-"} | Time: ${l.time} | ${l.status}${l.reason ? " (" + l.reason + ")" : ""}`, 16, y + 1);
-      y += 11;
+    logs.slice(0, 22).forEach((l, i) => {
+      y += 50;
+      ctx.strokeStyle = "#0d9488";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(56, y - 34, cw - 112, 44);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "21px 'Noto Sans Kannada', sans-serif";
+      const st = l.status === "Present" ? "ಹಾಜರಿ (✓)" : `ಗೈರು (✕) - ${l.reason || "ಕಾರಣ"}`;
+      ctx.fillText(`${i + 1}. ದಿನಾಂಕ: ${l.date} | ದಿನ: ${l.dayName || "-"} | ಟೈಮಿಂಗ್: ${l.time} | ${st}`, 70, y - 4);
     });
 
+    doc.addImage(canvas.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, 210, 297);
     doc.save(`Student_${k.id}_Report.pdf`);
-    showToast("📄 ಮಗುವಿನ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!");
+    showToast("📄 ಮಗುವಿನ ಶುದ್ಧ ಕನ್ನಡ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!");
   }
 
   function renderKidsList() {
@@ -1886,7 +2463,7 @@
       box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">ಇನ್ನೂ ಮಕ್ಕಳನ್ನು ಸೇರಿಸಿಲ್ಲ.</p>`;
       return;
     }
-    const today = new Date().toISOString().split("T")[0];
+    const today = getTodayKey();
     box.innerHTML = kids.map(k => {
       const todayLog = appData.attendanceLogs.find(a => a.personId === k.id && a.date === today);
       const pDays = appData.attendanceLogs.filter(a => a.personId === k.id && a.status === "Present").length;
@@ -1894,8 +2471,8 @@
       const reasonLine = todayLog && todayLog.status === "Absent" && todayLog.reason
         ? `<div style="font-size:0.74rem; color:#be123c; font-weight:700;">📌 ಕಾರಣ: ${todayLog.reason}</div>` : "";
       const tickBadge = todayLog && todayLog.status === "Present"
-        ? `<span class="badge badge-ok">✔️ ಹಾಜರಿ (${todayLog.time})</span>`
-        : (todayLog ? `<span class="badge badge-err">❌ ಗೈರು</span>` : "");
+        ? `<span class="badge badge-ok">✓ ಹಾಜರಿ (${todayLog.time})</span>`
+        : (todayLog ? `<span class="badge badge-err">✕ ಗೈರು</span>` : "");
 
       return `
         <div class="list-row">
@@ -1904,13 +2481,12 @@
             <div>
               <span class="id-chip">🆔 ${k.id}</span>
               <strong style="margin-left:5px;">${k.name}</strong> (${k.className}) ${tickBadge}
-              <div style="font-size:0.74rem; color:var(--muted);">ಊರು: ${k.village} • ✅ ${pDays} ದಿನ • ❌ ${aDays} ದಿನ</div>
+              <div style="font-size:0.74rem; color:var(--muted);">ಊರು: ${k.village} • ✓ ${pDays} ದಿನ • ✕ ${aDays} ದಿನ</div>
               ${reasonLine}
             </div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-green" style="padding:6px 10px; font-size:0.74rem;" onclick="openKidAttendanceMode()">📸 ಹಾಜರಾತಿ</button>
-            <button type="button" class="btn btn-amber" style="padding:6px 10px; font-size:0.74rem;" onclick="markKidAbsentById('${k.id}')">❌ ಕಟ್ / ಗೈರು</button>
+            <button type="button" class="btn btn-amber" style="padding:6px 10px; font-size:0.74rem;" onclick="markKidAbsentById('${k.id}')">✕ ಕಟ್ / ಗೈರು</button>
             <button type="button" class="btn btn-indigo" style="padding:6px 10px; font-size:0.74rem;" onclick="downloadKidPdfReport('${k.id}')">📥 PDF</button>
             <button type="button" class="btn btn-red" style="padding:6px 10px; font-size:0.74rem;" onclick="deleteRecord('student', '${k.id}')">🗑️ ಡಿಲೀಟ್</button>
           </div>
@@ -1955,7 +2531,7 @@
       return;
     }
     const now = new Date();
-    const dateStr = now.toISOString().split("T")[0];
+    const dateStr = getTodayKey();
     const dayName = now.toLocaleDateString("kn-IN", { weekday: "long" });
     appData.attendanceLogs = appData.attendanceLogs.filter(a => !(a.personId === kid.id && a.date === dateStr));
     appData.attendanceLogs.push({
@@ -1998,7 +2574,7 @@
     if (!s) return;
     s.planMonths = months;
     s.approved = true;
-    s.expiresAt = Date.now() + (months * 30 * 86400000);
+    s.expiresAt = 0;
     saveData(appData);
     renderMasterPanel();
     showToast(`✅ ${s.schoolName} — ${months} ತಿಂಗಳು OK ಆಗಿದೆ!`);
@@ -2017,7 +2593,6 @@
     box.innerHTML = appData.schools.map(s => {
       const tCnt = appData.teachers.filter(t => t.schoolId === s.id).length;
       const kCnt = appData.students.filter(st => st.schoolId === s.id).length;
-      const activeNow = s.approved && (!s.expiresAt || Date.now() <= s.expiresAt);
       return `
         <div class="list-row" style="flex-direction:column; align-items:stretch;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -2026,7 +2601,7 @@
               <div>
                 <span class="id-chip">🆔 ${s.id}</span>
                 <strong style="margin-left:5px;">${s.schoolName}</strong>
-                <span class="badge ${activeNow ? 'badge-ok' : 'badge-err'}">${activeNow ? 'OK (' + s.planMonths + 'M)' : 'LOCKED'}</span>
+                <span class="badge badge-ok">OK (${s.planMonths}M)</span>
                 <div style="font-size:0.74rem; color:var(--muted);">ಪ್ರಿನ್ಸಿಪಾಲ್: ${s.principalName} • ${s.village}, ${s.taluk}, ${s.district}</div>
               </div>
             </div>
@@ -2047,6 +2622,7 @@
   }
 
   (function boot() {
+    checkMidnightDayRollover();
     pushNavState();
     renderScreen(appData.session.screen || "home", false);
   })();
