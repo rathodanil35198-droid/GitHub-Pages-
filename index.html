@@ -422,11 +422,11 @@
     <div class="camera-box" style="margin-bottom:14px;">
       <div class="face-guide-ring">👤 ಮುಖವನ್ನು ಇಲ್ಲಿ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
       <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">
-        📷 ಆ್ಯಪ್ ಓಪನ್ ಮಾಡಿದ ತಕ್ಷಣ ಮುಖ ಸ್ಕ್ಯಾನ್ (ಫ್ರಂಟ್ / ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ)
+        📷 ಆ್ಯಪ್ ಓಪನ್ ಮಾಡಿದ ತಕ್ಷಣ ಆಟೋಮ್ಯಾಟಿಕ್ ಮುಖ ಕ್ಯಾಪ್ಚರ್ & ಗುರುತಿಸುವಿಕೆ
       </p>
       <video id="homeFaceVideo" autoplay playsinline muted></video>
       <canvas id="homeFaceCanvas" class="hidden"></canvas>
-      <div id="homeFaceStatus" class="face-scan-status">ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ...</div>
+      <div id="homeFaceStatus" class="face-scan-status">ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ — ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ...</div>
       <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
         <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startHomeFaceScan('user')">📷 ಫ್ರಂಟ್ ಕ್ಯಾಮೆರಾ</button>
         <button type="button" class="btn btn-indigo" style="padding:7px 11px; font-size:0.74rem;" onclick="startHomeFaceScan('environment')">🔄 ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ</button>
@@ -520,7 +520,7 @@
         <div class="camera-box">
           <div class="face-guide-ring">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
           <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">
-            📷 ಪ್ರಿನ್ಸಿಪಾಲ್ ಫೋಟೋ (ಫ್ರಂಟ್ / ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ)
+            📷 ಪ್ರಿನ್ಸಿಪಾಲ್ ಫೋಟೋ (ಫ್ರಂಟ್ / ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ — ಮುಖ ತೋರಿಸಿದರೆ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ)
           </p>
           <video id="pAuthVideo" autoplay playsinline muted></video>
           <canvas id="pAuthCanvas" class="hidden"></canvas>
@@ -591,7 +591,7 @@
 
         <div id="dAttCamCard" class="camera-box hidden">
           <div class="face-guide-ring">👤 ಚಾಲಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
-          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📸 ಚಾಲಕರ ಮುಖ ಕ್ಯಾಪ್ಚರ್ ಹಾಜರಾತಿ</p>
+          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📸 ಚಾಲಕರ ಮುಖ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಹಾಜರಾತಿ</p>
           <video id="dAttVideo" autoplay playsinline muted></video>
           <canvas id="dAttCanvas" class="hidden"></canvas>
           <div id="dAttStatus" class="face-scan-status"></div>
@@ -624,7 +624,7 @@
           <br />
           <div class="camera-box">
             <div class="face-guide-ring">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
-            <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಕ್ಯಾಮೆರಾ ಓಪನ್ ಮಾಡಿ ಚಾಲಕರ ಫೋಟೋ ಹಾಕಿ</p>
+            <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಕ್ಯಾಮೆರಾ ಓಪನ್ ಮಾಡಿ ಚಾಲಕರ ಫೋಟೋ ಹಾಕಿ (ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ)</p>
             <video id="dRegVideo" autoplay playsinline muted></video>
             <canvas id="dRegCanvas" class="hidden"></canvas>
             <div id="dRegSnapWrap" class="hidden" style="margin-top:8px;">
@@ -650,7 +650,7 @@
 
         <div id="wAttCamCard" class="camera-box hidden">
           <div class="face-guide-ring">👤 ವರ್ಕರ್ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
-          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📸 ವರ್ಕರ್ ಮುಖ ಕ್ಯಾಪ್ಚರ್ ಹಾಜರಾತಿ</p>
+          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📸 ವರ್ಕರ್ ಮುಖ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಹಾಜರಾತಿ</p>
           <video id="wAttVideo" autoplay playsinline muted></video>
           <canvas id="wAttCanvas" class="hidden"></canvas>
           <div id="wAttStatus" class="face-scan-status"></div>
@@ -683,7 +683,7 @@
           <br />
           <div class="camera-box">
             <div class="face-guide-ring">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
-            <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಕ್ಯಾಮೆರಾ ಓಪನ್ ಮಾಡಿ ವರ್ಕರ್ ಫೋಟೋ ಹಾಕಿ</p>
+            <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಕ್ಯಾಮೆರಾ ಓಪನ್ ಮಾಡಿ ವರ್ಕರ್ ಫೋಟೋ ಹಾಕಿ (ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ)</p>
             <video id="wRegVideo" autoplay playsinline muted></video>
             <canvas id="wRegCanvas" class="hidden"></canvas>
             <div id="wRegSnapWrap" class="hidden" style="margin-top:8px;">
@@ -712,7 +712,7 @@
     </div>
 
     <div id="tAttCamCard" class="card hidden">
-      <h2>📸 ಶಿಕ್ಷಕರ ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</h2>
+      <h2>📸 ಶಿಕ್ಷಕರ ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ (ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್)</h2>
       <div class="camera-box" style="margin-bottom:10px;">
         <div class="face-guide-ring">👤 ಶಿಕ್ಷಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
         <video id="tAttVideo" autoplay playsinline muted></video>
@@ -757,7 +757,7 @@
         <br />
         <div class="camera-box">
           <div class="face-guide-ring">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
-          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಶಿಕ್ಷಕರ ಫೋಟೋ ಹಾಕಿ</p>
+          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಶಿಕ್ಷಕರ ಫೋಟೋ ಹಾಕಿ (ಮುಖ ತೋರಿಸಿದರೆ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ)</p>
           <video id="tRegVideo" autoplay playsinline muted></video>
           <canvas id="tRegCanvas" class="hidden"></canvas>
           <div id="tRegSnapWrap" class="hidden" style="margin-top:8px;">
@@ -830,7 +830,7 @@
       </div>
 
       <div id="kidAttCamCard" class="card hidden">
-        <h2>📸 ಮಕ್ಕಳ ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</h2>
+        <h2>📸 ಮಕ್ಕಳ ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ (ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್)</h2>
         <div class="camera-box" style="margin-bottom:0;">
           <div class="face-guide-ring">👤 ಮಗುವಿನ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
           <video id="kidAttVideo" autoplay playsinline muted></video>
@@ -857,7 +857,7 @@
         <h2>➕ ಮಕ್ಕಳನ್ನು ಸೇರಿಸಿ</h2>
         <div class="camera-box">
           <div class="face-guide-ring">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
-          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಮಗುವಿನ ಫೋಟೋ ಹಾಕಿ</p>
+          <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಮಗುವಿನ ಫೋಟೋ ಹಾಕಿ (ಮುಖ ತೋರಿಸಿದರೆ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ)</p>
           <video id="kidRegVideo" autoplay playsinline muted></video>
           <canvas id="kidRegCanvas" class="hidden"></canvas>
           <div id="kidSnapWrap" class="hidden" style="margin-top:8px;">
@@ -998,7 +998,7 @@
 <script>
   const MASTER_CODE = "9353444070";
   const SUPPORT_PHONE = "8105010768";
-  const DB_KEY = "SHIKSHAKARU_DEVARU_V7";
+  const DB_KEY = "SHIKSHAKARU_DEVARU_V8";
 
   function defaultData() {
     return {
@@ -1063,9 +1063,10 @@
   let appData = loadData();
   let screenHistory = [appData.session.screen || "home"];
   let activeStream = null;
-  let homeAutoScanTimer = null;
+  let autoScanLoopTimer = null;
   let lastUnknownFaceNoticeAt = 0;
   let lastParentSpokenMessage = "";
+  let attendanceCooldownMap = {};
 
   let authSnapPhoto = "";
   let tRegSnapPhoto = "";
@@ -1092,6 +1093,7 @@
     document.getElementById("liveClockDay").textContent = formatKannadaDay(new Date());
     if (appData.lastDayKey !== today) {
       appData.lastDayKey = today;
+      attendanceCooldownMap = {};
       saveData(appData);
       showToast("🕛 ಹೊಸ ದಿನ ಆರಂಭವಾಗಿದೆ — ಇಂದಿನ ಹೊಸ ಹಾಜರಾತಿ ಸಿದ್ಧವಾಗಿದೆ!");
       if (appData.session.principalId) renderPrincipalDashboard();
@@ -1127,7 +1129,24 @@
     u.onend = finishOnce;
     u.onerror = finishOnce;
     window.speechSynthesis.speak(u);
-    setTimeout(finishOnce, 5500);
+    const estMs = Math.max(3500, Math.min(14000, msg.length * 75));
+    setTimeout(finishOnce, estMs);
+  }
+
+  function openNormalWhatsAppMessage(mobile, text) {
+    const cleanNum = (mobile || "").replace(/\D/g, "");
+    const phoneWithCc = cleanNum.length === 10 ? "91" + cleanNum : cleanNum;
+    const encoded = encodeURIComponent(text);
+    const nativeAppUrl = phoneWithCc
+      ? `whatsapp://send?phone=${phoneWithCc}&text=${encoded}`
+      : `whatsapp://send?text=${encoded}`;
+
+    const a = document.createElement("a");
+    a.href = nativeAppUrl;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   function playWelcomeAudio() {
@@ -1154,17 +1173,8 @@
   }
 
   function shareAppLink() {
-    const shareUrl = window.location.origin + window.location.pathname;
-    const shareText = `🌸 ಶಿಕ್ಷಕರು ದೇವರು ಆ್ಯಪ್ ಲಿಂಕ್:\n${shareUrl}`;
-    if (navigator.share) {
-      navigator.share({
-        title: "ಶಿಕ್ಷಕರು ದೇವರು",
-        text: shareText,
-        url: shareUrl
-      }).catch(() => {});
-    } else {
-      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
-    }
+    const shareText = `🌸 ಶಿಕ್ಷಕರು ದೇವರು — ನಮ್ಮ ಡಿಜಿಟಲ್ ಶಾಲಾ ಹಾಜರಾತಿ ಸೇವೆ.`;
+    openNormalWhatsAppMessage("", shareText);
   }
 
   window.addEventListener("popstate", () => goBackScreen(true));
@@ -1364,9 +1374,9 @@
   }
 
   function stopActiveCam() {
-    if (homeAutoScanTimer) {
-      clearInterval(homeAutoScanTimer);
-      homeAutoScanTimer = null;
+    if (autoScanLoopTimer) {
+      clearInterval(autoScanLoopTimer);
+      autoScanLoopTimer = null;
     }
     if (activeStream) {
       activeStream.getTracks().forEach(t => t.stop());
@@ -1374,22 +1384,21 @@
     }
   }
 
-  /* ==================== HIGH-ACCURACY FACE SIGNATURE & MATCHING ==================== */
+  /* ==================== RESILIENT & ACCURATE FACE SIGNATURE & MATCHING ==================== */
   function extractFaceSig(canvas) {
     const ctx = canvas.getContext("2d");
     const w = canvas.width, h = canvas.height;
-    // Focus tightly on facial region (x: 20%..80%, y: 14%..86%)
-    const xStart = Math.floor(w * 0.20);
-    const xEnd = Math.floor(w * 0.80);
-    const yStart = Math.floor(h * 0.14);
-    const yEnd = Math.floor(h * 0.86);
+    const xStart = Math.floor(w * 0.16);
+    const xEnd = Math.floor(w * 0.84);
+    const yStart = Math.floor(h * 0.10);
+    const yEnd = Math.floor(h * 0.90);
     const rw = Math.max(12, xEnd - xStart);
     const rh = Math.max(12, yEnd - yStart);
 
     const data = ctx.getImageData(xStart, yStart, rw, rh).data;
     let skin = 0, total = 0;
     const grid = [];
-    const cols = 10, rows = 10;
+    const cols = 8, rows = 8;
     const cellW = Math.max(1, Math.floor(rw / cols));
     const cellH = Math.max(1, Math.floor(rh / rows));
 
@@ -1401,7 +1410,7 @@
             const idx = (py * rw + px) * 4;
             const r = data[idx], g = data[idx + 1], b = data[idx + 2];
             total++;
-            if (r > 42 && g > 22 && b > 14 && r >= g * 0.88 && r >= b * 0.88) skin++;
+            if (r > 35 && g > 18 && b > 12 && r >= g * 0.82 && r >= b * 0.82) skin++;
             sumL += (0.299 * r + 0.587 * g + 0.114 * b);
             cnt++;
           }
@@ -1411,7 +1420,7 @@
     }
 
     const skinRatio = skin / Math.max(1, total);
-    if (skinRatio < 0.10) {
+    if (skinRatio < 0.08) {
       return { skinRatio, unitVec: null, hasFace: false };
     }
 
@@ -1437,13 +1446,13 @@
     if (!savedSig || !savedSig.unitVec) return false;
 
     const len = Math.min(savedSig.unitVec.length, liveSig.unitVec.length);
-    if (len < 20) return false;
+    if (len < 16) return false;
 
     let dot = 0;
     for (let i = 0; i < len; i++) {
       dot += savedSig.unitVec[i] * liveSig.unitVec[i];
     }
-    return dot >= 0.74;
+    return dot >= 0.52;
   }
 
   function findMatchedPersonAcrossAll(liveSig, preferredRole = null) {
@@ -1467,11 +1476,30 @@
       );
     }
 
+    let bestMatch = null;
+    let bestScore = 0.52;
+
     for (const p of pools) {
-      const found = p.items.find(person => compareFacesStrict(person.faceSig, liveSig));
-      if (found) return { role: p.role, person: found };
+      for (const person of p.items) {
+        if (!person.faceSig || !person.faceSig.unitVec || !liveSig.unitVec) continue;
+        const len = Math.min(person.faceSig.unitVec.length, liveSig.unitVec.length);
+        let dot = 0;
+        for (let i = 0; i < len; i++) dot += person.faceSig.unitVec[i] * liveSig.unitVec[i];
+        if (dot >= bestScore) {
+          bestScore = dot;
+          bestMatch = { role: p.role, person };
+        }
+      }
     }
-    return null;
+    return bestMatch;
+  }
+
+  function canAutoTriggerPerson(personId) {
+    const now = Date.now();
+    const last = attendanceCooldownMap[personId] || 0;
+    if (now - last < 12000) return false;
+    attendanceCooldownMap[personId] = now;
+    return true;
   }
 
   /* ==================== HOME AUTO FACE SCAN ON APP OPEN ==================== */
@@ -1479,14 +1507,14 @@
     const vid = document.getElementById("homeFaceVideo");
     const statusEl = document.getElementById("homeFaceStatus");
     if (!vid || !statusEl) return;
-    statusEl.textContent = "ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ...";
+    statusEl.textContent = "ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ — ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ...";
     await openCamOnVideo(vid, facing);
 
-    if (homeAutoScanTimer) clearInterval(homeAutoScanTimer);
-    homeAutoScanTimer = setInterval(() => {
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
       if (appData.session.screen !== "home") return;
       runHomeFaceCheck(false);
-    }, 2400);
+    }, 1800);
   }
 
   function manualScanHomeFace() {
@@ -1516,7 +1544,8 @@
 
     const match = findMatchedPersonAcrossAll(liveSig, null);
     if (match) {
-      statusEl.textContent = `✅ ಗುರುತಿಸಲಾಗಿದೆ: ${match.person.name} (ID: ${match.person.id})`;
+      if (!canAutoTriggerPerson(match.person.id) && !isManual) return;
+      statusEl.textContent = `✅ ಆಟೋಮ್ಯಾಟಿಕ್ ಗುರುತಿಸಲಾಗಿದೆ: ${match.person.name} (ID: ${match.person.id})`;
       if (match.role === "TEACHER") {
         stopActiveCam();
         appData.session.teacherId = match.person.id;
@@ -1548,7 +1577,7 @@
     } else {
       statusEl.textContent = "ಮುಖ ಗುರುತು ಹಿಡಿಯಕ್ಕೆ ಆಗುತ್ತಿಲ್ಲ — ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ";
       const now = Date.now();
-      if (isManual || now - lastUnknownFaceNoticeAt > 9000) {
+      if (isManual || now - lastUnknownFaceNoticeAt > 10000) {
         lastUnknownFaceNoticeAt = now;
         speakTextAndThen("ಮುಖ ಗುರುತು ಹಿಡಿಯಕ್ಕೆ ಆಗುತ್ತಿಲ್ಲ. ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ.");
         showToast("❌ ಮುಖ ಗುರುತು ಹಿಡಿಯಕ್ಕೆ ಆಗುತ್ತಿಲ್ಲ — ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ!");
@@ -1564,7 +1593,25 @@
     else stopActiveCam();
   }
 
-  function startAuthCam(facing) { openCamOnVideo(document.getElementById("pAuthVideo"), facing); }
+  async function startAuthCam(facing) {
+    await openCamOnVideo(document.getElementById("pAuthVideo"), facing);
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (authSnapPhoto) return;
+      const v = document.getElementById("pAuthVideo");
+      const c = document.getElementById("pAuthCanvas");
+      if (!activeStream || !v || v.videoWidth === 0) return;
+      c.width = 240; c.height = 180;
+      c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+      const sig = extractFaceSig(c);
+      if (sig.hasFace) {
+        authSnapPhoto = c.toDataURL("image/jpeg", 0.72);
+        document.getElementById("pAuthSnapImg").src = authSnapPhoto;
+        document.getElementById("pAuthSnapWrap").classList.remove("hidden");
+        showToast("📸 ಮುಖ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗಿದೆ!");
+      }
+    }, 1800);
+  }
 
   function snapAuthPhoto() {
     const v = document.getElementById("pAuthVideo");
@@ -1581,7 +1628,7 @@
   function submitNewPrincipalLogin(e) {
     e.preventDefault();
     if (!authSnapPhoto) {
-      showToast("⚠️ ಫೋಟೋ ಹಾಕಿ!");
+      showToast("⚠️ ಮುಖವನ್ನು ಕ್ಯಾಮೆರಾಗೆ ತೋರಿಸಿ — ಫೋಟೋ ಹಾಕಿ!");
       return;
     }
     const id = genUnique4Digit();
@@ -1695,7 +1742,7 @@
 
   function openTeacherAttendanceMode() {
     tFaceFailCount = 0;
-    document.getElementById("tAttStatus").textContent = "ಶಿಕ್ಷಕರ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ...";
+    document.getElementById("tAttStatus").textContent = "ಶಿಕ್ಷಕರ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ — ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ...";
     document.getElementById("tAttFailBox").classList.add("hidden");
     document.getElementById("tAddFormCard").classList.add("hidden");
     document.getElementById("tAttCamCard").classList.remove("hidden");
@@ -1710,8 +1757,35 @@
     startTRegCam();
   }
 
-  function startTAttCam(facing) { openCamOnVideo(document.getElementById("tAttVideo"), facing); }
-  function startTRegCam() { openCamOnVideo(document.getElementById("tRegVideo"), "user"); }
+  async function startTAttCam(facing) {
+    await openCamOnVideo(document.getElementById("tAttVideo"), facing);
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (document.getElementById("tAttCamCard").classList.contains("hidden")) return;
+      autoCaptureTeacherAttendance();
+    }, 1800);
+  }
+
+  async function startTRegCam() {
+    await openCamOnVideo(document.getElementById("tRegVideo"), "user");
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (tRegSnapPhoto || document.getElementById("tAddFormCard").classList.contains("hidden")) return;
+      const v = document.getElementById("tRegVideo");
+      const c = document.getElementById("tRegCanvas");
+      if (!activeStream || !v || v.videoWidth === 0) return;
+      c.width = 240; c.height = 180;
+      c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+      const sig = extractFaceSig(c);
+      if (sig.hasFace) {
+        tRegSnapPhoto = c.toDataURL("image/jpeg", 0.72);
+        tRegFaceSig = sig;
+        document.getElementById("tRegSnapImg").src = tRegSnapPhoto;
+        document.getElementById("tRegSnapWrap").classList.remove("hidden");
+        showToast("📸 ಶಿಕ್ಷಕರ ಮುಖ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗಿದೆ!");
+      }
+    }, 1800);
+  }
 
   function toggleTeacherGenderFields() {
     const val = document.getElementById("tFormGender").value;
@@ -1735,7 +1809,7 @@
   function addTeacherForm(e) {
     e.preventDefault();
     if (!tRegSnapPhoto) {
-      showToast("⚠️ ಫೋಟೋ ಹಾಕಿ!");
+      showToast("⚠️ ಮುಖವನ್ನು ಕ್ಯಾಮೆರಾಗೆ ತೋರಿಸಿ — ಫೋಟೋ ಹಾಕಿ!");
       return;
     }
     const school = appData.schools.find(s => s.id === appData.session.principalId);
@@ -1765,6 +1839,7 @@
     };
     appData.teachers.push(item);
     saveData(appData);
+    stopActiveCam();
     e.target.reset();
     toggleTeacherGenderFields();
     tRegSnapPhoto = "";
@@ -1794,7 +1869,6 @@
     saveData(appData);
     renderTeachersList();
 
-    const appUrl = window.location.origin + window.location.pathname;
     const principalName = t.principalName || (appData.schools.find(s => s.id === t.schoolId)?.principalName) || "-";
 
     if (status === "Present") {
@@ -1803,15 +1877,31 @@
         : `ಶಿಕ್ಷಕರು ${t.name}, ಐಡಿ ${t.id} ಹಾಜರಾಗಿದ್ದಾರೆ.`;
       showToast(`🔊 ${voiceLine}`);
       speakTextAndThen(voiceLine, () => {
-        const msg = `ನಮಸ್ಕಾರ,\nಶಿಕ್ಷಕರು ಹೆಸರು: *${t.name}* (ID: ${t.id})\nಪ್ರಿನ್ಸಿಪಾಲ್ ಹೆಸರು: *${principalName}*\nಶಾಲೆಯ ಹೆಸರು: *${t.schoolName}*\nಊರು: *${t.village || "-"}*\nತಾಲೂಕು / ಜಿಲ್ಲೆ: *${t.taluk || "-"} / ${t.district || "-"}*\nಮೊಬೈಲ್ ನಂಬರ್: ${t.mobile}\n📅 ದಿನಾಂಕ: ${dateStr} (${dayName})\n🕒 ಟೈಮಿಂಗ್: ${timeStr}\n✅ ಹಾಜರಾತಿ ದಾಖಲಾಗಿದೆ.\n🔗 ಆ್ಯಪ್ ಲಿಂಕ್: ${appUrl}`;
-        const ph = t.mobile.replace(/\D/g, "");
-        window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+        const msg = `ನಮಸ್ಕಾರ,\nಶಿಕ್ಷಕರು ಹೆಸರು: *${t.name}* (ID: ${t.id})\nಪ್ರಿನ್ಸಿಪಾಲ್ ಹೆಸರು: *${principalName}*\nಶಾಲೆಯ ಹೆಸರು: *${t.schoolName}*\nಊರು: *${t.village || "-"}*\nತಾಲೂಕು / ಜಿಲ್ಲೆ: *${t.taluk || "-"} / ${t.district || "-"}*\nಮೊಬೈಲ್ ನಂಬರ್: ${t.mobile}\n📅 ದಿನಾಂಕ: ${dateStr} (${dayName})\n🕒 ಟೈಮಿಂಗ್: ${timeStr}\n✅ ಹಾಜರಾತಿ ದಾಖಲಾಗಿದೆ.`;
+        openNormalWhatsAppMessage(t.mobile, msg);
       });
     } else {
-      const absentMsg = `ನಮಸ್ಕಾರ,\nಶಿಕ್ಷಕರು *${t.name}* (ID: ${t.id}) ಅವರು ಇವತ್ತು ಶಾಲೆಗೆ ಬಂದಿಲ್ಲ / ಆಬ್ಸೆಂಟ್ ಆಗಿದ್ದಾರೆ.\nಶಾಲೆ: *${t.schoolName}* (${t.village || "-"}, ${t.taluk || "-"}, ${t.district || "-"})\nಪ್ರಿನ್ಸಿಪಾಲ್: *${principalName}*\n📅 ${dateStr} (${dayName})\n🔗 ಆ್ಯಪ್ ಲಿಂಕ್: ${appUrl}`;
-      const ph = t.mobile.replace(/\D/g, "");
-      window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(absentMsg)}`, "_blank");
+      const absentMsg = `ನಮಸ್ಕಾರ,\nಶಿಕ್ಷಕರು *${t.name}* (ID: ${t.id}) ಅವರು ಇವತ್ತು ಶಾಲೆಗೆ ಬಂದಿಲ್ಲ / ಆಬ್ಸೆಂಟ್ ಆಗಿದ್ದಾರೆ.\nಶಾಲೆ: *${t.schoolName}* (${t.village || "-"}, ${t.taluk || "-"}, ${t.district || "-"})\nಪ್ರಿನ್ಸಿಪಾಲ್: *${principalName}*\n📅 ${dateStr} (${dayName})`;
+      openNormalWhatsAppMessage(t.mobile, absentMsg);
       showToast(`❌ ಆಬ್ಸೆಂಟ್ ದಾಖಲಾಗಿದೆ — ${t.name} (ID: ${t.id})`);
+    }
+  }
+
+  function autoCaptureTeacherAttendance() {
+    const v = document.getElementById("tAttVideo");
+    const c = document.getElementById("tAttCanvas");
+    if (!activeStream || !v || v.videoWidth === 0) return;
+    c.width = 240; c.height = 180;
+    c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+    const liveSig = extractFaceSig(c);
+    if (!liveSig.hasFace) return;
+    const list = appData.teachers.filter(t => t.schoolId === appData.session.principalId);
+    const matched = list.find(t => compareFacesStrict(t.faceSig, liveSig));
+    if (matched && canAutoTriggerPerson(matched.id)) {
+      stopActiveCam();
+      document.getElementById("tAttStatus").textContent = `✅ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್: ${matched.name} (ID: ${matched.id})`;
+      document.getElementById("tAttFailBox").classList.add("hidden");
+      recordTeacherAttendance(matched, "Present");
     }
   }
 
@@ -1835,6 +1925,7 @@
       return;
     }
     tFaceFailCount = 0;
+    stopActiveCam();
     statusEl.textContent = `✅ ಗುರುತಿಸಲಾಗಿದೆ: ${matched.name} (ID: ${matched.id})`;
     document.getElementById("tAttFailBox").classList.add("hidden");
     recordTeacherAttendance(matched, "Present");
@@ -1844,6 +1935,7 @@
     const tid = document.getElementById("tManualIdFallback").value.trim();
     const t = appData.teachers.find(x => x.id === tid && x.schoolId === appData.session.principalId);
     if (!t) { showToast("❌ ಸರಿಯಾದ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ!"); return; }
+    stopActiveCam();
     recordTeacherAttendance(t, "Present");
     document.getElementById("tManualIdFallback").value = "";
   }
@@ -1993,7 +2085,7 @@
   /* ==================== DRIVERS & WORKERS ==================== */
   function openDriverAttendanceMode() {
     dFaceFailCount = 0;
-    document.getElementById("dAttStatus").textContent = "ಚಾಲಕರ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ...";
+    document.getElementById("dAttStatus").textContent = "ಚಾಲಕರ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ — ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ...";
     document.getElementById("dAttFailBox").classList.add("hidden");
     document.getElementById("dAddFormEl").classList.add("hidden");
     document.getElementById("dAttCamCard").classList.remove("hidden");
@@ -2007,8 +2099,47 @@
     startDRegCam();
   }
 
-  function startDAttCam(facing) { openCamOnVideo(document.getElementById("dAttVideo"), facing); }
-  function startDRegCam() { openCamOnVideo(document.getElementById("dRegVideo"), "user"); }
+  async function startDAttCam(facing) {
+    await openCamOnVideo(document.getElementById("dAttVideo"), facing);
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (document.getElementById("dAttCamCard").classList.contains("hidden")) return;
+      const v = document.getElementById("dAttVideo");
+      const c = document.getElementById("dAttCanvas");
+      if (!activeStream || !v || v.videoWidth === 0) return;
+      c.width = 240; c.height = 180;
+      c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+      const sig = extractFaceSig(c);
+      if (!sig.hasFace) return;
+      const list = appData.session.principalId ? appData.drivers.filter(d => d.schoolId === appData.session.principalId) : appData.drivers;
+      const matched = list.find(d => compareFacesStrict(d.faceSig, sig));
+      if (matched && canAutoTriggerPerson(matched.id)) {
+        stopActiveCam();
+        recordDriverAttendance(matched, "Present");
+      }
+    }, 1800);
+  }
+
+  async function startDRegCam() {
+    await openCamOnVideo(document.getElementById("dRegVideo"), "user");
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (dRegSnapPhoto) return;
+      const v = document.getElementById("dRegVideo");
+      const c = document.getElementById("dRegCanvas");
+      if (!activeStream || !v || v.videoWidth === 0) return;
+      c.width = 240; c.height = 180;
+      c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+      const sig = extractFaceSig(c);
+      if (sig.hasFace) {
+        dRegSnapPhoto = c.toDataURL("image/jpeg", 0.72);
+        dRegFaceSig = sig;
+        document.getElementById("dRegSnapImg").src = dRegSnapPhoto;
+        document.getElementById("dRegSnapWrap").classList.remove("hidden");
+        showToast("📸 ಚಾಲಕರ ಮುಖ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗಿದೆ!");
+      }
+    }, 1800);
+  }
 
   function snapDriverPhoto() {
     const v = document.getElementById("dRegVideo");
@@ -2026,7 +2157,7 @@
   function addDriverForm(e) {
     e.preventDefault();
     if (!dRegSnapPhoto) {
-      showToast("⚠️ ಫೋಟೋ ಹಾಕಿ!");
+      showToast("⚠️ ಮುಖವನ್ನು ಕ್ಯಾಮೆರಾಗೆ ತೋರಿಸಿ — ಫೋಟೋ ಹಾಕಿ!");
       return;
     }
     const school = appData.schools.find(s => s.id === appData.session.principalId);
@@ -2050,6 +2181,7 @@
       };
       appData.drivers.push(drv);
       saveData(appData);
+      stopActiveCam();
       e.target.reset();
       dRegSnapPhoto = "";
       dRegFaceSig = null;
@@ -2080,8 +2212,7 @@
     if (status === "Present") {
       speakTextAndThen(`ಚಾಲಕರು ${drv.name}, ಐಡಿ ${drv.id} ಹಾಜರಾಗಿದ್ದಾರೆ.`, () => {
         const msg = `ನಮಸ್ಕಾರ,\nಚಾಲಕರು *${drv.name}* (ID: ${drv.id}) ಹಾಜರಾಗಿದ್ದಾರೆ.\n📅 ${dateStr} (${dayName})\n🕒 ${timeStr}`;
-        const ph = drv.mobile.replace(/\D/g, "");
-        window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+        openNormalWhatsAppMessage(drv.mobile, msg);
       });
     } else {
       showToast(`❌ ಆಬ್ಸೆಂಟ್ — ${drv.name} (ID: ${drv.id})`);
@@ -2109,6 +2240,7 @@
       return;
     }
     dFaceFailCount = 0;
+    stopActiveCam();
     if (statusEl) statusEl.textContent = `✅ ಗುರುತಿಸಲಾಗಿದೆ: ${matched.name} (ID: ${matched.id})`;
     document.getElementById(failBoxId).classList.add("hidden");
     recordDriverAttendance(matched, "Present");
@@ -2118,6 +2250,7 @@
     const did = document.getElementById(inputId).value.trim();
     const drv = appData.drivers.find(d => d.id === did);
     if (!drv) { showToast("❌ ಸರಿಯಾದ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ!"); return; }
+    stopActiveCam();
     recordDriverAttendance(drv, "Present");
     document.getElementById(inputId).value = "";
   }
@@ -2162,7 +2295,7 @@
   /* WORKERS */
   function openWorkerAttendanceMode() {
     wFaceFailCount = 0;
-    document.getElementById("wAttStatus").textContent = "ವರ್ಕರ್ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ...";
+    document.getElementById("wAttStatus").textContent = "ವರ್ಕರ್ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ — ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ...";
     document.getElementById("wAttFailBox").classList.add("hidden");
     document.getElementById("wAddFormEl").classList.add("hidden");
     document.getElementById("wAttCamCard").classList.remove("hidden");
@@ -2176,8 +2309,47 @@
     startWRegCam();
   }
 
-  function startWAttCam(facing) { openCamOnVideo(document.getElementById("wAttVideo"), facing); }
-  function startWRegCam() { openCamOnVideo(document.getElementById("wRegVideo"), "user"); }
+  async function startWAttCam(facing) {
+    await openCamOnVideo(document.getElementById("wAttVideo"), facing);
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (document.getElementById("wAttCamCard").classList.contains("hidden")) return;
+      const v = document.getElementById("wAttVideo");
+      const c = document.getElementById("wAttCanvas");
+      if (!activeStream || !v || v.videoWidth === 0) return;
+      c.width = 240; c.height = 180;
+      c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+      const sig = extractFaceSig(c);
+      if (!sig.hasFace) return;
+      const list = appData.session.principalId ? appData.workers.filter(w => w.schoolId === appData.session.principalId) : appData.workers;
+      const matched = list.find(w => compareFacesStrict(w.faceSig, sig));
+      if (matched && canAutoTriggerPerson(matched.id)) {
+        stopActiveCam();
+        recordWorkerAttendance(matched, "Present");
+      }
+    }, 1800);
+  }
+
+  async function startWRegCam() {
+    await openCamOnVideo(document.getElementById("wRegVideo"), "user");
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (wRegSnapPhoto) return;
+      const v = document.getElementById("wRegVideo");
+      const c = document.getElementById("wRegCanvas");
+      if (!activeStream || !v || v.videoWidth === 0) return;
+      c.width = 240; c.height = 180;
+      c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+      const sig = extractFaceSig(c);
+      if (sig.hasFace) {
+        wRegSnapPhoto = c.toDataURL("image/jpeg", 0.72);
+        wRegFaceSig = sig;
+        document.getElementById("wRegSnapImg").src = wRegSnapPhoto;
+        document.getElementById("wRegSnapWrap").classList.remove("hidden");
+        showToast("📸 ವರ್ಕರ್ ಮುಖ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗಿದೆ!");
+      }
+    }, 1800);
+  }
 
   function snapWorkerPhoto() {
     const v = document.getElementById("wRegVideo");
@@ -2195,7 +2367,7 @@
   function addWorkerForm(e) {
     e.preventDefault();
     if (!wRegSnapPhoto) {
-      showToast("⚠️ ಫೋಟೋ ಹಾಕಿ!");
+      showToast("⚠️ ಮುಖವನ್ನು ಕ್ಯಾಮೆರಾಗೆ ತೋರಿಸಿ — ಫೋಟೋ ಹಾಕಿ!");
       return;
     }
     const school = appData.schools.find(s => s.id === appData.session.principalId);
@@ -2215,6 +2387,7 @@
     };
     appData.workers.push(w);
     saveData(appData);
+    stopActiveCam();
     e.target.reset();
     wRegSnapPhoto = "";
     wRegFaceSig = null;
@@ -2243,8 +2416,7 @@
     if (status === "Present") {
       speakTextAndThen(`ವರ್ಕರ್ ${w.name}, ಐಡಿ ${w.id} ಹಾಜರಾಗಿದ್ದಾರೆ.`, () => {
         const msg = `ನಮಸ್ಕಾರ,\nವರ್ಕರ್ *${w.name}* (ID: ${w.id}) ಹಾಜರಾಗಿದ್ದಾರೆ.\n📅 ${dateStr} (${dayName})\n🕒 ${timeStr}`;
-        const ph = w.mobile.replace(/\D/g, "");
-        window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+        openNormalWhatsAppMessage(w.mobile, msg);
       });
     } else {
       showToast(`❌ ಆಬ್ಸೆಂಟ್ — ${w.name} (ID: ${w.id})`);
@@ -2270,6 +2442,7 @@
       return;
     }
     wFaceFailCount = 0;
+    stopActiveCam();
     statusEl.textContent = `✅ ಗುರುತಿಸಲಾಗಿದೆ: ${matched.name} (ID: ${matched.id})`;
     document.getElementById("wAttFailBox").classList.add("hidden");
     recordWorkerAttendance(matched, "Present");
@@ -2279,6 +2452,7 @@
     const wid = document.getElementById("wManualIdFallback").value.trim();
     const w = appData.workers.find(x => x.id === wid && x.schoolId === appData.session.principalId);
     if (!w) { showToast("❌ ಸರಿಯಾದ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ!"); return; }
+    stopActiveCam();
     recordWorkerAttendance(w, "Present");
     document.getElementById("wManualIdFallback").value = "";
   }
@@ -2330,7 +2504,7 @@
 
   function openKidAttendanceMode() {
     kidFaceFailCount = 0;
-    document.getElementById("kidAttStatus").textContent = "ಮಗುವಿನ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ...";
+    document.getElementById("kidAttStatus").textContent = "ಮಗುವಿನ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ತೋರಿಸಿ — ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗುತ್ತದೆ...";
     document.getElementById("kidAttFailBox").classList.add("hidden");
     document.getElementById("kidAddFormCard").classList.add("hidden");
     document.getElementById("kidAttCamCard").classList.remove("hidden");
@@ -2345,8 +2519,48 @@
     startKidRegCam();
   }
 
-  function startKidAttCam(facing) { openCamOnVideo(document.getElementById("kidAttVideo"), facing); }
-  function startKidRegCam() { openCamOnVideo(document.getElementById("kidRegVideo"), "user"); }
+  async function startKidAttCam(facing) {
+    await openCamOnVideo(document.getElementById("kidAttVideo"), facing);
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (document.getElementById("kidAttCamCard").classList.contains("hidden")) return;
+      const v = document.getElementById("kidAttVideo");
+      const c = document.getElementById("kidAttCanvas");
+      if (!activeStream || !v || v.videoWidth === 0) return;
+      c.width = 240; c.height = 180;
+      c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+      const sig = extractFaceSig(c);
+      if (!sig.hasFace) return;
+      const kids = appData.students.filter(s => s.teacherId === appData.session.teacherId);
+      const matched = kids.find(k => compareFacesStrict(k.faceSig, sig));
+      if (matched && canAutoTriggerPerson(matched.id)) {
+        stopActiveCam();
+        document.getElementById("kidAttStatus").textContent = `✅ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್: ${matched.name} (ID: ${matched.id})`;
+        recordKidAttendance(matched, "Present");
+      }
+    }, 1800);
+  }
+
+  async function startKidRegCam() {
+    await openCamOnVideo(document.getElementById("kidRegVideo"), "user");
+    if (autoScanLoopTimer) clearInterval(autoScanLoopTimer);
+    autoScanLoopTimer = setInterval(() => {
+      if (kidRegSnapPhoto || document.getElementById("kidAddFormCard").classList.contains("hidden")) return;
+      const v = document.getElementById("kidRegVideo");
+      const c = document.getElementById("kidRegCanvas");
+      if (!activeStream || !v || v.videoWidth === 0) return;
+      c.width = 240; c.height = 180;
+      c.getContext("2d").drawImage(v, 0, 0, 240, 180);
+      const sig = extractFaceSig(c);
+      if (sig.hasFace) {
+        kidRegSnapPhoto = c.toDataURL("image/jpeg", 0.72);
+        kidRegFaceSig = sig;
+        document.getElementById("kidSnapImg").src = kidRegSnapPhoto;
+        document.getElementById("kidSnapWrap").classList.remove("hidden");
+        showToast("📸 ಮಗುವಿನ ಮುಖ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್ ಆಗಿದೆ!");
+      }
+    }, 1800);
+  }
 
   function snapKidPhoto() {
     const v = document.getElementById("kidRegVideo");
@@ -2409,7 +2623,7 @@
   function addKidForm(e) {
     e.preventDefault();
     if (!kidRegSnapPhoto) {
-      showToast("⚠️ ಫೋಟೋ ಹಾಕಿ!");
+      showToast("⚠️ ಮುಖವನ್ನು ಕ್ಯಾಮೆರಾಗೆ ತೋರಿಸಿ — ಫೋಟೋ ಹಾಕಿ!");
       return;
     }
     const t = appData.teachers.find(x => x.id === appData.session.teacherId);
@@ -2435,6 +2649,7 @@
     };
     appData.students.push(kid);
     saveData(appData);
+    stopActiveCam();
     e.target.reset();
     kidRegSnapPhoto = "";
     kidRegFaceSig = null;
@@ -2446,14 +2661,12 @@
   }
 
   function sendParentAbsentNotice(kid, dateStr, dayName, timeStr) {
-    const appUrl = window.location.origin + window.location.pathname;
-    const msg = `ನಮಸ್ಕಾರ,\nತಂದೆಯ ಹೆಸರು: *${kid.fatherName}*\nಮಗುವಿನ ಹೆಸರು: *${kid.name}* (ID: ${kid.id})\nಶಾಲೆಯ ಹೆಸರು: *${kid.schoolName}*\nತಾಲೂಕು / ಜಿಲ್ಲೆ: *${kid.taluk || "-"} / ${kid.district || "-"}*\n📅 ದಿನಾಂಕ: ${dateStr} (${dayName}) | 🕒 ${timeStr}\n\nನಿಮ್ಮ ಮಕ್ಕಳು ಇವತ್ತು ಶಾಲೆಗೆ ಬಂದಿಲ್ಲ. ಏನು ಕಾರಣ ಅಂತ ದಯವಿಟ್ಟು ತಿಳಿಸಿ.\nನಾಳೆಯಿಂದ ಕರೆಕ್ಟಾಗಿ ಟೈಮಿಗೆ ನಿಮ್ಮ ಮಕ್ಕಳನ್ನು ತಪ್ಪದೆ ಶಾಲೆಗೆ ಕಳಿಸಿ.\n🔗 ಆ್ಯಪ್ ಲಿಂಕ್: ${appUrl}`;
-    const ph = kid.mobile.replace(/\D/g, "");
-    window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}`, "_blank");
+    const msg = `ನಮಸ್ಕಾರ,\nತಂದೆಯ ಹೆಸರು: *${kid.fatherName}*\nಮಗುವಿನ ಹೆಸರು: *${kid.name}* (ID: ${kid.id})\nಶಾಲೆಯ ಹೆಸರು: *${kid.schoolName}*\nತಾಲೂಕು / ಜಿಲ್ಲೆ: *${kid.taluk || "-"} / ${kid.district || "-"}*\n📅 ದಿನಾಂಕ: ${dateStr} (${dayName}) | 🕒 ${timeStr}\n\nನಿಮ್ಮ ಮಕ್ಕಳು ಇವತ್ತು ಶಾಲೆಗೆ ಬಂದಿಲ್ಲ. ಏನು ಕಾರಣ ಅಂತ ದಯವಿಟ್ಟು ತಿಳಿಸಿ.\nನಾಳೆಯಿಂದ ಕರೆಕ್ಟಾಗಿ ಟೈಮಿಗೆ ನಿಮ್ಮ ಮಕ್ಕಳನ್ನು ತಪ್ಪದೆ ಶಾಲೆಗೆ ಕಳಿಸಿ.`;
+    openNormalWhatsAppMessage(kid.mobile, msg);
   }
 
-  function buildParentSafetyMessage(kid, dateStr, dayName, timeStr, appUrl) {
-    return `ನಮಸ್ಕಾರ,\nತಂದೆಯ ಹೆಸರು: *${kid.fatherName}*\nಮಗುವಿನ ಹೆಸರು: *${kid.name}* (ID: ${kid.id})\nಶಾಲೆಯ ಹೆಸರು: *${kid.schoolName}*\nಊರು / ತಾಲೂಕು / ಜಿಲ್ಲೆ: *${kid.village || "-"} / ${kid.taluk || "-"} / ${kid.district || "-"}*\nಶಿಕ್ಷಕರು: *${kid.teacherName}*\n📅 ದಿನಾಂಕ: ${dateStr} (${dayName}) | 🕒 ಟೈಮಿಂಗ್: ${timeStr}\n\nನಿಮ್ಮ ಮಕ್ಕಳು ಸುರಕ್ಷಿತವಾಗಿ ಶಾಲೆಗೆ ತಲುಪಿದ್ದಾರೆ ಮತ್ತು ಹಾಜರೆಯನ್ನು ಹಾಕಿದ್ದಾರೆ. ಇದೇ ತರ ದಿನನಿತ್ಯ ಶಾಲೆಗೆ ಕಳಿಸಿ ತಪ್ಪಲಾರದೆ. ನಮಸ್ಕಾರ.\n🔗 ಆ್ಯಪ್ ಲಿಂಕ್: ${appUrl}`;
+  function buildParentSafetyMessage(kid, dateStr, dayName, timeStr) {
+    return `ನಮಸ್ಕಾರ,\nತಂದೆಯ ಹೆಸರು: *${kid.fatherName}*\nಮಗುವಿನ ಹೆಸರು: *${kid.name}* (ID: ${kid.id})\nಶಾಲೆಯ ಹೆಸರು: *${kid.schoolName}*\nಊರು / ತಾಲೂಕು / ಜಿಲ್ಲೆ: *${kid.village || "-"} / ${kid.taluk || "-"} / ${kid.district || "-"}*\nಶಿಕ್ಷಕರು: *${kid.teacherName}*\n📅 ದಿನಾಂಕ: ${dateStr} (${dayName}) | 🕒 ಟೈಮಿಂಗ್: ${timeStr}\n\nನಿಮ್ಮ ಮಕ್ಕಳು ಸುರಕ್ಷಿತವಾಗಿ ಶಾಲೆಗೆ ತಲುಪಿದ್ದಾರೆ ಮತ್ತು ಹಾಜರೆಯನ್ನು ಹಾಕಿದ್ದಾರೆ. ಇದೇ ತರ ದಿನನಿತ್ಯ ಶಾಲೆಗೆ ಕಳಿಸಿ ತಪ್ಪಲಾರದೆ. ನಮಸ್ಕಾರ.`;
   }
 
   function recordKidAttendance(kid, status, customReason = "") {
@@ -2477,16 +2690,12 @@
     refreshTeacherKidsCounts(kid.teacherId);
     renderKidsList();
 
-    const baseAppUrl = window.location.origin + window.location.pathname;
-
     if (status === "Present") {
       const spokenLine = `ನಮಸ್ಕಾರ. ತಂದೆಯ ಹೆಸರು ${kid.fatherName}. ಮಗುವಿನ ಹೆಸರು ${kid.name}, ಐಡಿ ${kid.id}. ಶಾಲೆಯ ಹೆಸರು ${kid.schoolName}, ತಾಲೂಕು ${kid.taluk || ""}, ಜಿಲ್ಲೆ ${kid.district || ""}. ನಿಮ್ಮ ಮಕ್ಕಳು ಸುರಕ್ಷಿತವಾಗಿ ಶಾಲೆಗೆ ತಲುಪಿದ್ದಾರೆ ಮತ್ತು ಹಾಜರೆಯನ್ನು ಹಾಕಿದ್ದಾರೆ. ಇದೇ ತರ ದಿನನಿತ್ಯ ಶಾಲೆಗೆ ಕಳಿಸಿ ತಪ್ಪಲಾರದೆ. ನಮಸ್ಕಾರ.`;
       showToast(`🔊 ${kid.name} (ID: ${kid.id}) ಹಾಜರಾತಿ ದಾಖಲಾಗಿದೆ`);
       speakTextAndThen(spokenLine, () => {
-        const parentOpenLink = `${baseAppUrl}?parentMsg=${encodeURIComponent(spokenLine)}`;
-        const waText = `${buildParentSafetyMessage(kid, dateStr, dayName, timeStr, baseAppUrl)}\n\n🔊 ಆಡಿಯೋ ಕೇಳಲು ಲಿಂಕ್:\n${parentOpenLink}`;
-        const ph = kid.mobile.replace(/\D/g, "");
-        window.open(`https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(waText)}`, "_blank");
+        const waText = buildParentSafetyMessage(kid, dateStr, dayName, timeStr);
+        openNormalWhatsAppMessage(kid.mobile, waText);
       });
     } else {
       sendParentAbsentNotice(kid, dateStr, dayName, timeStr);
@@ -2513,6 +2722,7 @@
       return;
     }
     kidFaceFailCount = 0;
+    stopActiveCam();
     statusEl.textContent = `✅ ಗುರುತಿಸಲಾಗಿದೆ: ${matched.name} (ID: ${matched.id})`;
     document.getElementById("kidAttFailBox").classList.add("hidden");
     recordKidAttendance(matched, "Present");
@@ -2522,6 +2732,7 @@
     const kidId = document.getElementById("kidManualIdFallback").value.trim();
     const kid = appData.students.find(k => k.id === kidId && k.teacherId === appData.session.teacherId);
     if (!kid) { showToast("❌ ಸರಿಯಾದ 4-ಡಿಜಿಟ್ ID ಹಾಕಿ!"); return; }
+    stopActiveCam();
     recordKidAttendance(kid, "Present");
     document.getElementById("kidManualIdFallback").value = "";
   }
@@ -2672,11 +2883,10 @@
     e.target.reset();
 
     const teacher = appData.teachers.find(t => t.id === kid.teacherId);
-    const appUrl = window.location.origin + window.location.pathname;
-    const noticeMsg = `ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ,\nಮಗು ಹೆಸರು: *${kid.name}* (ID: ${kid.id})\nತಂದೆಯ ಹೆಸರು: *${kid.fatherName}*\nಶಾಲೆ: *${kid.schoolName}*\n📅 ${dateStr} (${dayName}) | 🕒 ${timeStr}\nಪೋಷಕರು ಕಳಿಸಿದ ಕಾರಣ: *${reason}*\n🔗 ಆ್ಯಪ್ ಲಿಂಕ್: ${appUrl}`;
-    const targetMobile = (teacher && teacher.mobile ? teacher.mobile : kid.mobile).replace(/\D/g, "");
+    const noticeMsg = `ನಮಸ್ಕಾರ ಶಿಕ್ಷಕರೇ,\nಮಗು ಹೆಸರು: *${kid.name}* (ID: ${kid.id})\nತಂದೆಯ ಹೆಸರು: *${kid.fatherName}*\nಶಾಲೆ: *${kid.schoolName}*\n📅 ${dateStr} (${dayName}) | 🕒 ${timeStr}\nಪೋಷಕರು ಕಳಿಸಿದ ಕಾರಣ: *${reason}*`;
+    const targetMobile = (teacher && teacher.mobile ? teacher.mobile : kid.mobile);
     if (targetMobile) {
-      window.open(`https://wa.me/${targetMobile.length === 10 ? "91" + targetMobile : targetMobile}?text=${encodeURIComponent(noticeMsg)}`, "_blank");
+      openNormalWhatsAppMessage(targetMobile, noticeMsg);
     }
     showToast(`✅ ${kid.name} (ID: ${kid.id}) ಅವರ ಕಾರಣ ದಾಖಲಾಗಿದೆ!`);
   }
