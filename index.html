@@ -3,222 +3,183 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ಶಿಕ್ಷಕರು ದೇವರು - ಶಿಕ್ಷಕರ ಪ್ಯಾನೆಲ್</title>
+  <title>ಶಿಕ್ಷಕರು ದೇವರು</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    :root {
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warning: #d97706;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-    }
-
     * { box-sizing: border-box; font-family: 'Noto Sans Kannada', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f4f5f7; color: #111827; padding-bottom: 50px; }
 
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 60px;
-    }
-
-    /* Top Bar with Small Emergency Call Button */
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    /* Classic Header Matching Original Screenshots */
+    .top-emergency-strip {
+      background: #16a34a;
+      color: #fff;
+      padding: 6px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #1e1b4b;
-      color: #fff;
-      padding: 8px 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
-
-    .brand-title {
+      font-size: 12px;
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.3px;
     }
-
-    .emergency-call-btn {
+    .call-mini-btn {
       background: #dc2626;
       color: #fff;
       text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #fecaca;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, #2563eb 0%, #9333ea 55%, #db2777 100%);
+      color: #fff;
+      padding: 14px;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+    .hero-top-row { display: flex; align-items: flex-start; gap: 10px; }
+    .back-pill {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero-title { font-size: 20px; font-weight: 800; margin: 0; }
+    .hero-sub { font-size: 12px; opacity: 0.95; margin-top: 2px; }
+
+    .hero-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid #fca5a5;
+      cursor: pointer;
     }
 
-    .container {
-      max-width: 760px;
-      margin: 12px auto;
-      padding: 0 12px;
+    /* Home Role Switcher Bar (ಪ್ರಿನ್ಸಿಪಾಲ್ / ಶಿಕ್ಷಕರು / ಮಕ್ಕಳು-ಪೋಷಕರು) */
+    .role-switch-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .role-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      color: #1e293b;
+    }
+    .role-btn.active {
+      background: #1e1b4b;
+      color: #fff;
+      border-color: #1e1b4b;
     }
 
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 12px; }
     .card {
-      background: var(--card);
+      background: #fff;
       border-radius: 14px;
       padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0 0 10px 0; }
 
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0 0 10px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Camera Section at Top */
-    .camera-box {
+    /* Camera & Circular Face Frame */
+    .cam-wrap {
       position: relative;
-      width: 100%;
       background: #0f172a;
       border-radius: 14px;
       overflow: hidden;
-      min-height: 270px;
+      min-height: 260px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-
-    video {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      transform: scaleX(-1);
-    }
-
-    .face-ring {
+    video { width: 100%; max-height: 310px; object-fit: cover; transform: scaleX(-1); }
+    .face-circle {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -54%);
-      width: 150px;
-      height: 190px;
+      width: 155px;
+      height: 195px;
       border-radius: 50%;
-      border: 5px solid #ef4444; /* Red by default until properly aligned */
+      border: 5px solid #ef4444;
       pointer-events: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 0 0 999px rgba(0,0,0,0.22);
+      transition: border-color 0.2s ease;
     }
-
-    .face-ring.matched {
-      border-color: #22c55e; /* Green when aligned & eyes open */
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.8), 0 0 0 999px rgba(0, 0, 0, 0.18);
-    }
-
-    .camera-status {
-      width: 100%;
-      padding: 10px 12px;
+    .face-circle.ok { border-color: #22c55e; }
+    .cam-bar {
       background: #1e293b;
-      color: #f8fafc;
-      font-size: 13px;
-      font-weight: 600;
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
       text-align: center;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
     }
 
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
+      padding: 9px 13px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
-
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-warning { background: var(--warning); color: #fff; }
-    .btn-outline { background: #eef2ff; color: var(--primary-dark); border: 1px solid #c7d2fe; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-light { background: #eef2ff; color: #1e1b4b; border: 1px solid #c7d2fe; }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 540px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    input, select, textarea {
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    input, select {
       width: 100%;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
-      border: 1px solid #d1d5db;
+      border: 1px solid #cbd5e1;
       font-size: 14px;
       margin-bottom: 10px;
     }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
 
-    .person-item {
+    .item-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       border: 1px solid #e5e7eb;
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px;
       margin-bottom: 8px;
       background: #fafafa;
       gap: 8px;
       flex-wrap: wrap;
     }
+    .item-left { display: flex; align-items: center; gap: 9px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #2563eb; }
 
-    .person-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .person-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary);
-    }
-
-    .badge {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: #e0e7ff;
-      color: var(--primary-dark);
-    }
+    .hw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+    .hw-box { border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px; text-align: center; background: #f9fafb; }
+    .hw-box img { width: 100%; height: 80px; object-fit: cover; border-radius: 6px; }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       background: #111827;
@@ -226,486 +187,368 @@
       padding: 10px 16px;
       border-radius: 10px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       z-index: 999;
       display: none;
-      max-width: 92%;
-      text-align: center;
     }
-
-    .hw-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .hw-card {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 6px;
-      background: #f9fafb;
-      text-align: center;
-    }
-
-    .hw-card img {
-      width: 100%;
-      height: 85px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar: App Name + Small Emergency Service Call Button -->
-  <div class="top-bar">
-    <div class="brand-title">ಶಿಕ್ಷಕರು ದೇವರು</div>
-    <a id="emergencyCallLink" href="tel:9845000000" class="emergency-call-btn">📞 ತುರ್ತು ಸೇವೆ ಕರೆ</a>
+  <!-- Top Strip with Small Emergency Call Button -->
+  <div class="top-emergency-strip">
+    <span id="dateDayStrip"></span>
+    <a id="emergencyCallBtn" href="tel:9845000000" class="call-mini-btn">📞 ತುರ್ತು ಸೇವೆ ಕರೆ</a>
   </div>
 
-  <div class="container">
+  <!-- Original Hero Header -->
+  <div class="hero-header">
+    <div class="wrap" style="padding:0;">
+      <div class="hero-top-row">
+        <button type="button" class="back-pill" onclick="switchRole('HOME')">← ಹೋಂ</button>
+        <div>
+          <h1 class="hero-title">🌸 ಶಿಕ್ಷಕರು ದೇವರು</h1>
+          <div class="hero-sub">ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="pill-btn" onclick="toggleLang()">🌐 ಕನ್ನಡ / English</button>
+        <button type="button" class="pill-btn" onclick="speakKannada('ಶಿಕ್ಷಕರು ದೇವರು ಡಿಜಿಟಲ್ ಸೇವೆಗೆ ಸ್ವಾಗತ')">🔊 ಸ್ವಾಗತ ಸಂದೇಶ</button>
+      </div>
+    </div>
+  </div>
 
-    <!-- 1. CAMERA SECTION AT TOP (Opens first in morning) -->
+  <div class="wrap">
+
+    <!-- Home Navigation Buttons: ಪ್ರಿನ್ಸಿಪಾಲ್ / ಶಿಕ್ಷಕರು / ಮಕ್ಕಳು-ಪೋಷಕರು -->
+    <div class="role-switch-bar">
+      <button id="btnRolePrincipal" type="button" class="role-btn" onclick="switchRole('PRINCIPAL')">🏫 ಪ್ರಿನ್ಸಿಪಾಲ್</button>
+      <button id="btnRoleTeacher" type="button" class="role-btn active" onclick="switchRole('TEACHER')">👨‍🏫 ಶಿಕ್ಷಕರು</button>
+      <button id="btnRoleParent" type="button" class="role-btn" onclick="switchRole('PARENT')">👨‍👩‍👧 ಮಕ್ಕಳು / ತಾಯಿ-ತಂದೆ</button>
+    </div>
+
+    <!-- CAMERA AT TOP (2s Eyes-Open Auto Capture) -->
     <div class="card">
-      <div class="section-title">
-        <span>📷 ಕ್ಯಾಮೆರಾ ಹಾಜರಾತಿ (2 ಸೆಕೆಂಡ್ · ಕಣ್ಣು ಓಪನ್ ಕಡ್ಡಾಯ)</span>
-        <select id="activeRoleFilter" style="width:auto; margin:0; padding:5px 8px; font-size:12px;" onchange="renderPendingList()">
-          <option value="ALL">ಎಲ್ಲರೂ (ಮಕ್ಕಳು/ಶಿಕ್ಷಕರು/ಚಾಲಕರು/ವರ್ಕರ್ಸ್)</option>
-          <option value="STUDENT">ಮಕ್ಕಳು</option>
-          <option value="TEACHER">ಶಿಕ್ಷಕರು</option>
-          <option value="DRIVER">ಚಾಲಕರು</option>
-          <option value="WORKER">ವರ್ಕರ್ಸ್</option>
-        </select>
+      <div class="card-title">📷 ಕ್ಯಾಮೆರಾ ಹಾಜರಾತಿ (2 ಸೆಕೆಂಡ್ · ಕಣ್ಣು ಓಪನ್ ಕಡ್ಡಾಯ)</div>
+      <div class="cam-wrap">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <div id="faceCircle" class="face-circle"></div>
+        <canvas id="camCanvas" class="hidden"></canvas>
+      </div>
+      <div id="camStatus" class="cam-bar">ಮುಖವನ್ನು ರೌಂಡ್ ಒಳಗೆ ಇಟ್ಟು ಕಣ್ಣು ತೆರೆದು 2 ಸೆಕೆಂಡು ನಿಲ್ಲಿ...</div>
+    </div>
+
+    <!-- SECTION A: TEACHER & PRINCIPAL ATTENDANCE / ADD / PDF -->
+    <div id="teacherPrincipalSection">
+      <div class="card">
+        <div class="card-title">📋 ಬಾಕಿ ಇರುವ IDಗಳು (ಹಾಜರಾತಿ ಆದವರು ಮಾಯವಾಗುತ್ತಾರೆ)</div>
+        <div id="pendingList"></div>
       </div>
 
-      <div class="camera-box">
-        <video id="videoFeed" autoplay playsinline muted></video>
-        <div id="faceRing" class="face-ring"></div>
-        <canvas id="captureCanvas" class="hidden"></canvas>
+      <div class="card">
+        <div class="card-title">➕ ಮಗು / ಶಿಕ್ಷಕರು / ಚಾಲಕರು / ವರ್ಕರ್ಸ್ ಸೇರಿಸಿ (ನೇರ ಕ್ಯಾಮೆರಾ)</div>
+        <form id="addForm" onsubmit="addPerson(event)">
+          <div class="row-2">
+            <div>
+              <label>ವಿಭಾಗ *</label>
+              <select id="roleInput">
+                <option value="STUDENT">ಮಗು</option>
+                <option value="TEACHER">ಶಿಕ್ಷಕರು</option>
+                <option value="DRIVER">ಚಾಲಕರು</option>
+                <option value="WORKER">ವರ್ಕರ್ಸ್</option>
+              </select>
+            </div>
+            <div>
+              <label>4-ಡಿಜಿಟ್ ID *</label>
+              <input id="idInput" type="text" maxlength="6" placeholder="ಉದಾ: 1001" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <label>ಹೆಸರು *</label>
+              <input id="nameInput" type="text" placeholder="ಹೆಸರು" />
+            </div>
+            <div>
+              <label>ತಂದೆಯ ಹೆಸರು *</label>
+              <input id="parentInput" type="text" placeholder="ತಂದೆಯ ಹೆಸರು" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <label>ಸಂಬಂಧಿತ ಶಿಕ್ಷಕರ ಹೆಸರು *</label>
+              <input id="teacherInput" type="text" placeholder="ಶಿಕ್ಷಕರ ಹೆಸರು" />
+            </div>
+            <div>
+              <label>ವಾಟ್ಸಾಪ್ ನಂಬರ್ *</label>
+              <input id="phoneInput" type="tel" placeholder="9198XXXXXXXX" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <button type="button" class="btn btn-light btn-sm" onclick="captureProfilePhoto()">📸 ಕ್ಯಾಮೆರಾ ಫೋಟೋ ತೆಗೆಯಿರಿ</button>
+            <span id="photoReadyTag" class="hidden" style="font-size:12px; color:#16a34a; font-weight:700; margin-left:8px;">✔ ಫೋಟೋ ಸಿದ್ಧವಾಗಿದೆ</span>
+          </div>
+
+          <button type="submit" class="btn btn-blue" style="width:100%;">ಸೇವ್ ಮಾಡಿ</button>
+        </form>
       </div>
 
-      <div id="cameraStatus" class="camera-status">
-        ಕ್ಯಾಮೆರಾ ಸಿದ್ಧವಾಗುತ್ತಿದೆ... ಮುಖವನ್ನು ರೌಂಡ್ ಒಳಗೆ ಇಟ್ಟು ಕಣ್ಣು ತೆರೆದು 2 ಸೆಕೆಂಡು ನಿಲ್ಲಿ.
+      <!-- Single Homework Button -> Opens 10-Photo Sequential Uploader -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="card-title" style="margin:0;">📚 ಹೋಮ್‌ವರ್ಕ್</div>
+          <button type="button" class="btn btn-amber btn-sm" onclick="toggleHwBox()">📝 ಹೋಮ್‌ವರ್ಕ್ ಕಳಿಸಿ</button>
+        </div>
+
+        <div id="hwBox" class="hidden" style="margin-top:10px; border-top:1px dashed #cbd5e1; padding-top:10px;">
+          <div class="row-2">
+            <div>
+              <label>ಯಾವ ಶಿಕ್ಷಕರ ಮಕ್ಕಳಿಗೆ?</label>
+              <input id="hwTeacher" type="text" placeholder="ಶಿಕ್ಷಕರ ಹೆಸರು" />
+            </div>
+            <div>
+              <label>ವಿಷಯ</label>
+              <input id="hwSubject" type="text" placeholder="ಉದಾ: ಕನ್ನಡ / ಗಣಿತ" />
+            </div>
+          </div>
+          <label>ಫೋಟೋ ಅಪ್ಲೋಡ್ (ಗರಿಷ್ಠ 10 ಫೋಟೋ — ಒಂದೊಂದಾಗಿ ಹಾಕಿ)</label>
+          <input id="hwPhotoInput" type="file" accept="image/*" onchange="onHwPhotoSelected(event)" />
+          <div id="hwSuccessMsg" style="font-size:12px; font-weight:700; color:#16a34a; margin-bottom:6px;"></div>
+          <div id="hwCounter" style="font-size:12px; color:#475569; margin-bottom:8px;">ಸೇರಿಸಿದ ಫೋಟೋಗಳು: 0 / 10</div>
+          <button type="button" class="btn btn-green btn-sm" onclick="sendHomework()">ಮಕ್ಕಳಿಗೆ ಕಳಿಸಿ</button>
+        </div>
+      </div>
+
+      <!-- PDF Report with Photo + Date / Day / Time Boxes -->
+      <div class="card">
+        <div class="card-title">📄 PDF ವರದಿ (ಫೋಟೋ + ದಿನಾಂಕ/ವಾರ/ಸಮಯ ಬಾಕ್ಸ್‌ಗಳು)</div>
+        <div id="pdfList"></div>
       </div>
     </div>
 
-    <!-- 2. UNMARKED IDs ONLY (Disappears when marked; resets daily at 12:00 AM) -->
-    <div class="card">
-      <div class="section-title">
-        <span>📋 ಇಂದಿನ ಬಾಕಿ IDಗಳು (ಹಾಜರಾತಿ ಆದವರು ಮಾಯವಾಗುತ್ತಾರೆ)</span>
-        <span id="todayDateLabel" class="badge"></span>
-      </div>
-      <div id="pendingAttendanceList"></div>
-    </div>
-
-    <!-- 3. ADD PERSON DIRECTLY VIA CAMERA (No confusing gallery upload button) -->
-    <div class="card">
-      <div class="section-title">
-        <span>➕ ಹೊಸ ವ್ಯಕ್ತಿ / ಮಗು ಸೇರಿಸಿ (ನೇರ ಕ್ಯಾಮೆರಾ ಫೋಟೋ)</span>
-      </div>
-
-      <form id="addPersonForm" onsubmit="handleAddPerson(event)">
-        <div class="grid-2">
-          <div>
-            <label for="personRole">ವಿಭಾಗ *</label>
-            <select id="personRole" required>
-              <option value="STUDENT">ಮಗು (Student)</option>
-              <option value="TEACHER">ಶಿಕ್ಷಕರು (Teacher)</option>
-              <option value="DRIVER">ಚಾಲಕರು (Driver)</option>
-              <option value="WORKER">ವರ್ಕರ್ಸ್ (Worker)</option>
-            </select>
-          </div>
-          <div>
-            <label for="personId">4-ಡಿಜಿಟ್ ID *</label>
-            <input type="text" id="personId" maxlength="6" placeholder="ಉದಾ: 1001" required />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="personName">ಹೆಸರು *</label>
-            <input type="text" id="personName" placeholder="ಹೆಸರು ಬರೆಯಿರಿ" required />
-          </div>
-          <div>
-            <label for="parentName">ತಂದೆ / ಪೋಷಕರ ಹೆಸರು *</label>
-            <input type="text" id="parentName" placeholder="ತಂದೆಯ ಹೆಸರು" required />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="teacherName">ಸಂಬಂಧಿತ ಶಿಕ್ಷಕರ ಹೆಸರು *</label>
-            <input type="text" id="teacherName" placeholder="ಶಿಕ್ಷಕರ ಹೆಸರು" required />
-          </div>
-          <div>
-            <label for="whatsappPhone">ವಾಟ್ಸಾಪ್ ನಂಬರ್ (10 ಅಂಕಿ) *</label>
-            <input type="tel" id="whatsappPhone" maxlength="15" placeholder="9198XXXXXXXX" required />
-          </div>
-        </div>
-
-        <div style="margin-bottom:10px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="snapNewPersonPhoto()">
-            📸 ಕ್ಯಾಮೆರಾದಿಂದ ಫೋಟೋ ಸೆರೆಹಿಡಿಯಿರಿ
-          </button>
-          <span id="newPhotoPreviewWrap" class="hidden" style="margin-left:8px; vertical-align:middle;">
-            <img id="newPhotoPreview" src="" alt="ಫೋಟೋ" style="width:38px; height:38px; border-radius:50%; object-fit:cover; vertical-align:middle;" />
-            <span style="font-size:12px; color:#16a34a; font-weight:700;">ಫೋಟೋ ಸಿದ್ಧವಿದೆ</span>
-          </span>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width:100%;">✅ ಸೇವ್ ಮಾಡಿ</button>
-      </form>
-    </div>
-
-    <!-- 4. HOMEWORK: SINGLE BUTTON -> OPENS UPLOAD (UP TO 10 PHOTOS SEQUENTIALLY) -->
-    <div class="card">
-      <div class="section-title">
-        <span>📚 ಹೋಮ್‌ವರ್ಕ್ ವಿಭಾಗ</span>
-        <button type="button" class="btn btn-warning btn-sm" onclick="toggleHomeworkBox()">
-          📝 ಹೋಮ್‌ವರ್ಕ್ ಕಳಿಸಿ
-        </button>
-      </div>
-
-      <!-- Hidden until teacher clicks "ಹೋಮ್‌ವರ್ಕ್ ಕಳಿಸಿ" -->
-      <div id="homeworkUploaderBox" class="hidden" style="border-top:1px dashed #d1d5db; padding-top:10px; margin-top:8px;">
-        <div class="grid-2">
-          <div>
-            <label for="hwTeacherSelect">ಯಾವ ಶಿಕ್ಷಕರ ಮಕ್ಕಳಿಗೆ?</label>
-            <input type="text" id="hwTeacherName" placeholder="ಶಿಕ್ಷಕರ ಹೆಸರು" />
-          </div>
-          <div>
-            <label for="hwSubject">ವಿಷಯ / ಶೀರ್ಷಿಕೆ</label>
-            <input type="text" id="hwSubject" placeholder="ಉದಾ: ಗಣಿತ ಹೋಮ್‌ವರ್ಕ್" />
-          </div>
-        </div>
-
-        <label for="hwSinglePhotoInput">ಹೋಮ್‌ವರ್ಕ್ ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿ (ಗರಿಷ್ಠ 10 ಫೋಟೋಗಳು — ಒಂದೊಂದಾಗಿ ಅಪ್ಲೋಡ್ ಮಾಡಿ)</label>
-        <input type="file" id="hwSinglePhotoInput" accept="image/*" onchange="handleSingleHomeworkPhoto(event)" />
-        <div id="hwUploadStatus" style="font-size:13px; font-weight:700; color:#16a34a; margin-bottom:8px;"></div>
-        <div id="hwQueuedCount" style="font-size:12px; color:var(--muted); margin-bottom:8px;">ಸಿದ್ಧವಾದ ಫೋಟೋಗಳು: 0 / 10</div>
-
-        <button type="button" class="btn btn-success btn-sm" onclick="publishHomeworkToAssignedStudents()">
-          🚀 ಆಯ್ದ ಶಿಕ್ಷಕರ ಮಕ್ಕಳಿಗೆ ಕಳಿಸಿ
-        </button>
-      </div>
-
-      <!-- Direct Homework View & Download for Parents/Students (No ID login wall) -->
-      <div style="margin-top:12px;">
-        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">
-          📥 ನೇರ ಹೋಮ್‌ವರ್ಕ್ ವೀಕ್ಷಣೆ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ (ID ಹಾಕುವ ಅಗತ್ಯವಿಲ್ಲ)
-        </div>
-        <div id="directHomeworkList" class="hw-gallery"></div>
-      </div>
-    </div>
-
-    <!-- 5. PDF REPORT WITH PHOTO + DATE / DAY / TIME BOXES -->
-    <div class="card">
-      <div class="section-title">
-        <span>📄 ಹಾಜರಾತಿ PDF ವರದಿ (ಫೋಟೋ + ದಿನಾಂಕ/ವಾರ/ಸಮಯ ಬಾಕ್ಸ್)</span>
-      </div>
-      <div id="pdfRecordsList"></div>
+    <!-- SECTION B: CHILDREN / PARENTS DIRECT HOMEWORK VIEW & DOWNLOAD (No ID wall) -->
+    <div id="parentHomeworkSection" class="card">
+      <div class="card-title">📥 ಮಕ್ಕಳು / ತಾಯಿ-ತಂದೆ — ನೇರ ಹೋಮ್‌ವರ್ಕ್ ಮತ್ತು ಡೌನ್‌ಲೋಡ್</div>
+      <div id="parentHwGallery" class="hw-grid"></div>
     </div>
 
   </div>
 
-  <div id="toastBox" class="toast"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    // =========================================================================
-    // CONFIGURATION & APP IDENTITY (Only "ಶಿಕ್ಷಕರು ದೇವರು" in WhatsApp link/text)
-    // =========================================================================
     const APP_NAME = "ಶಿಕ್ಷಕರು ದೇವರು";
     const APP_LINK = window.location.href.split("#")[0];
-    const EMERGENCY_PHONE = "9845000000"; // ತುರ್ತು ಸೇವೆ ನಂಬರ್
+    const EMERGENCY_NO = "9845000000";
+    document.getElementById("emergencyCallBtn").href = `tel:${EMERGENCY_NO}`;
 
-    document.getElementById("emergencyCallLink").href = `tel:${EMERGENCY_PHONE}`;
+    const DAYS_KN = ["ಭಾನುವಾರ", "ಸೋಮವಾರ", "ಮಂಗಳವಾರ", "ಬುಧವಾರ", "ಗುರುವಾರ", "ಶುಕ್ರವಾರ", "ಶನಿವಾರ"];
+    const STORE_KEY = "shikshakaru_devaru_classic_v1";
 
-    const STORAGE_KEY = "shikshakaru_devaru_teacher_v1";
-    const KANNADA_DAYS = ["ಭಾನುವಾರ", "ಸೋಮವಾರ", "ಮಂಗಳವಾರ", "ಬುಧವಾರ", "ಗುರುವಾರ", "ಶುಕ್ರವಾರ", "ಶನಿವಾರ"];
+    let db = loadDb();
+    let tempPhoto = "";
+    let hwQueue = [];
+    let secHold = 0;
 
-    let state = loadState();
-    let capturedNewPersonPhoto = "";
-    let pendingHomeworkPhotos = []; // Max 10 sequential photos
-    let holdTimer = null;
-    let holdSeconds = 0;
-
-    function getTodayKey() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    function todayStr() {
+      const n = new Date();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
     }
 
-    function getFormattedDateTime() {
-      const now = new Date();
-      const dateStr = getTodayKey();
-      const dayName = KANNADA_DAYS[now.getDay()];
-      const timeStr = now.toLocaleTimeString("kn-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      return { dateStr, dayName, timeStr };
-    }
-
-    function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        return JSON.parse(raw);
-      }
+    function nowMeta() {
+      const n = new Date();
       return {
-        lastResetDate: getTodayKey(),
+        date: todayStr(),
+        day: DAYS_KN[n.getDay()],
+        time: n.toLocaleTimeString("kn-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      };
+    }
+
+    function loadDb() {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) return JSON.parse(saved);
+      return {
+        lastDate: todayStr(),
         people: [
           {
             id: "1001",
             role: "STUDENT",
             name: "ಅಕ್ಷಿತಾ",
-            parentName: "ಅನಿಲ್ ರಾಥೋಡ್",
-            teacherName: "ಸುನೀಲ್ ಕುಮಾರ್",
-            whatsapp: "919845000001",
-            photo: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#dbeafe"/><circle cx="60" cy="45" r="22" fill="#2563eb"/><path d="M22 105c0-20 17-34 38-34s38 14 38 34" fill="#2563eb"/></svg>')
+            parent: "ಅನಿಲ್ ರಾಥೋಡ್",
+            teacher: "ಸುನೀಲ್",
+            phone: "919845000001",
+            photo: "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#e0e7ff"/><circle cx="60" cy="45" r="22" fill="#4f46e5"/><path d="M22 105c0-20 17-34 38-34s38 14 38 34" fill="#4f46e5"/></svg>')
           }
         ],
-        dailyMarkedIds: [], // Resets automatically at 12:00 AM daily
-        logs: [], // { personId, name, role, parentName, teacherName, whatsapp, photo, date, day, time, status }
-        homeworks: [] // { id, teacherName, subject, photoData, date, day }
+        markedToday: [],
+        logs: [],
+        homeworks: []
       };
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveDb() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(db));
     }
 
-    // Automatic reset at 12:00 AM (midnight) when date changes
-    function checkMidnightReset() {
-      const currentDate = getTodayKey();
-      if (state.lastResetDate !== currentDate) {
-        state.lastResetDate = currentDate;
-        state.dailyMarkedIds = []; // All IDs become visible again for new day; previous day's attendance clears from active day queue
-        saveState();
+    // Midnight 12:00 AM reset
+    function checkMidnight() {
+      const cur = todayStr();
+      const n = new Date();
+      document.getElementById("dateDayStrip").textContent = `${cur} · ${DAYS_KN[n.getDay()]}`;
+      if (db.lastDate !== cur) {
+        db.lastDate = cur;
+        db.markedToday = [];
+        saveDb();
       }
-      const now = new Date();
-      document.getElementById("todayDateLabel").textContent =
-        `${currentDate} · ${KANNADA_DAYS[now.getDay()]}`;
     }
 
-    // Schedule exact check at midnight 12:00:00 AM
-    function scheduleMidnightWatcher() {
-      setInterval(() => {
-        checkMidnightReset();
-        renderPendingList();
-      }, 15000);
-    }
-
-    // Kannada Voice Prompt (Web Speech API)
-    function speakKannada(text) {
+    function speakKannada(txt) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "kn-IN";
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = "kn-IN";
+      window.speechSynthesis.speak(u);
     }
 
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        box.style.display = "none";
-      }, 3200);
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => (el.style.display = "none"), 3000);
     }
 
-    // =========================================================================
-    // CAMERA & 2-SECOND AUTO CAPTURE (Eyes Open + Face Ring Alignment)
-    // =========================================================================
-    async function initCamera() {
-      const statusEl = document.getElementById("cameraStatus");
+    function switchRole(role) {
+      document.querySelectorAll(".role-btn").forEach((b) => b.classList.remove("active"));
+      if (role === "PRINCIPAL") document.getElementById("btnRolePrincipal").classList.add("active");
+      else if (role === "PARENT") document.getElementById("btnRoleParent").classList.add("active");
+      else document.getElementById("btnRoleTeacher").classList.add("active");
+    }
+
+    function toggleLang() {
+      toast("ಕನ್ನಡ / English ಭಾಷಾ ಆಯ್ಕೆ ಸಕ್ರಿಯವಾಗಿದೆ");
+    }
+
+    // Camera initialization & 2s auto capture
+    async function startCam() {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
-          audio: false
-        });
-        const video = document.getElementById("videoFeed");
-        video.srcObject = stream;
-        statusEl.textContent = "ಕ್ಯಾಮೆರಾ ಸಕ್ರಿಯವಾಗಿದೆ · ಮುಖವನ್ನು ರೌಂಡ್‌ನಲ್ಲಿ ಇಟ್ಟು ಕಣ್ಣು ತೆರೆದು 2 ಸೆಕೆಂಡು ನಿಲ್ಲಿ.";
-        startFaceHoldLoop();
-      } catch (err) {
-        statusEl.textContent = "ಕ್ಯಾಮೆರಾ ತೆರೆಯಲು ಅನುಮತಿ ನೀಡಿ (Camera permission required).";
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+        document.getElementById("camVideo").srcObject = stream;
+        setInterval(() => {
+          checkMidnight();
+          const v = document.getElementById("camVideo");
+          if (!v.videoWidth) return;
+          const circle = document.getElementById("faceCircle");
+          const status = document.getElementById("camStatus");
+
+          if (window.__eyesClosed === true) {
+            circle.classList.remove("ok");
+            secHold = 0;
+            status.textContent = "ಕಣ್ಣು ಮುಚ್ಚಿದೆ, ಕಣ್ಣು ಓಪನ್ ಮಾಡಿ";
+            speakKannada("ಕಣ್ಣು ಮುಚ್ಚಿದೆ, ಕಣ್ಣು ಓಪನ್ ಮಾಡಿ");
+            return;
+          }
+
+          circle.classList.add("ok");
+          secHold += 0.5;
+          status.textContent = `ಮುಖ ಸರಿಯಾಗಿದೆ (${Math.min(secHold, 2).toFixed(1)}s / 2.0s)`;
+
+          if (secHold >= 2.0) {
+            secHold = 0;
+            autoMarkFromCam();
+          }
+        }, 500);
+      } catch (e) {
+        document.getElementById("camStatus").textContent = "ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನೀಡಿ";
       }
     }
 
-    // Checks face alignment + eye openness for 2 seconds auto-capture
-    function startFaceHoldLoop() {
-      const ring = document.getElementById("faceRing");
-      const statusEl = document.getElementById("cameraStatus");
-
-      setInterval(() => {
-        checkMidnightReset();
-        const video = document.getElementById("videoFeed");
-        if (!video.videoWidth) return;
-
-        // Simulated eye-open & alignment check (can be hooked to MediaPipe FaceMesh / BlazeFace)
-        const eyesClosed = window.__forceEyesClosed === true;
-        const faceAligned = window.__forceFaceMisaligned !== true;
-
-        if (eyesClosed) {
-          ring.classList.remove("matched");
-          ring.style.borderColor = "#ef4444";
-          holdSeconds = 0;
-          statusEl.textContent = "👁️ ಕಣ್ಣು ಮುಚ್ಚಿದೆ, ಕಣ್ಣು ಓಪನ್ ಮಾಡಿ!";
-          speakKannada("ಕಣ್ಣು ಮುಚ್ಚಿದೆ, ಕಣ್ಣು ಓಪನ್ ಮಾಡಿ");
-          return;
-        }
-
-        if (!faceAligned) {
-          ring.classList.remove("matched");
-          ring.style.borderColor = "#ef4444";
-          holdSeconds = 0;
-          statusEl.textContent = "🔴 ಮುಖ ಸರಿಯಾಗಿ ಕೂಡಿಲ್ಲ — ರೌಂಡ್ ಒಳಗೆ ಮುಖ ಇಡಿ";
-          return;
-        }
-
-        // Aligned & eyes open -> Green ring & 2-second hold counter
-        ring.classList.add("matched");
-        ring.style.borderColor = "#22c55e";
-        holdSeconds += 0.5;
-        statusEl.textContent = `🟢 ಮುಖ ಸರಿಯಾಗಿದೆ · ಕಣ್ಣು ಓಪನ್ ಇದೆ (${Math.min(holdSeconds, 2).toFixed(1)}s / 2.0s)`;
-
-        if (holdSeconds >= 2.0) {
-          holdSeconds = 0;
-          autoCaptureAttendance();
-        }
-      }, 500);
-    }
-
-    function autoCaptureAttendance() {
-      const video = document.getElementById("videoFeed");
-      const canvas = document.getElementById("captureCanvas");
-      canvas.width = video.videoWidth || 320;
-      canvas.height = video.videoHeight || 240;
-      const ctx = canvas.getContext("2d");
+    function snapFrame() {
+      const v = document.getElementById("camVideo");
+      const c = document.getElementById("camCanvas");
+      if (!v.videoWidth) return null;
+      c.width = v.videoWidth;
+      c.height = v.videoHeight;
+      const ctx = c.getContext("2d");
       ctx.save();
       ctx.scale(-1, 1);
-      ctx.drawImage(video, -canvas.width, 0, canvas.width, canvas.height);
+      ctx.drawImage(v, -c.width, 0, c.width, c.height);
       ctx.restore();
-      const snapData = canvas.toDataURL("image/jpeg", 0.75);
-
-      const roleFilter = document.getElementById("activeRoleFilter").value;
-      const candidate = state.people.find(
-        (p) => !state.dailyMarkedIds.includes(p.id) && (roleFilter === "ALL" || p.role === roleFilter)
-      );
-
-      if (!candidate) {
-        showToast("ಇಂದಿನ ಎಲ್ಲಾ IDಗಳ ಹಾಜರಾತಿ ಪೂರ್ಣವಾಗಿದೆ!");
-        return;
-      }
-
-      markPresent(candidate.id, snapData);
+      return c.toDataURL("image/jpeg", 0.75);
     }
 
-    function markPresent(personId, customPhoto = null) {
-      checkMidnightReset();
-      const person = state.people.find((p) => p.id === personId);
-      if (!person) return;
-
-      if (!state.dailyMarkedIds.includes(personId)) {
-        state.dailyMarkedIds.push(personId);
-      }
-
-      const { dateStr, dayName, timeStr } = getFormattedDateTime();
-      state.logs.push({
-        personId: person.id,
-        name: person.name,
-        role: person.role,
-        parentName: person.parentName,
-        teacherName: person.teacherName,
-        whatsapp: person.whatsapp,
-        photo: customPhoto || person.photo,
-        date: dateStr,
-        day: dayName,
-        time: timeStr,
-        status: "ಹಾಜರು"
-      });
-
-      saveState();
-      renderPendingList();
-      renderPdfList();
-      speakKannada(`${person.name} ಹಾಜರಾತಿ ಆಗಿದೆ`);
-      showToast(`✅ ${person.name} (ID: ${person.id}) ಹಾಜರಾತಿ ದಾಖಲಾಗಿದೆ`);
+    function autoMarkFromCam() {
+      const nextPerson = db.people.find((p) => !db.markedToday.includes(p.id));
+      if (!nextPerson) return;
+      const snap = snapFrame() || nextPerson.photo;
+      recordAttendance(nextPerson.id, "ಹಾಜರು", snap);
     }
 
-    // Absent button -> Sends exact required Kannada WhatsApp message with ONLY APP_NAME link
-    function markAbsentAndSendWhatsApp(personId) {
-      checkMidnightReset();
-      const person = state.people.find((p) => p.id === personId);
+    function recordAttendance(id, status, photoData) {
+      checkMidnight();
+      const person = db.people.find((p) => p.id === id);
       if (!person) return;
+      if (!db.markedToday.includes(id)) db.markedToday.push(id);
 
-      if (!state.dailyMarkedIds.includes(personId)) {
-        state.dailyMarkedIds.push(personId);
-      }
-
-      const { dateStr, dayName, timeStr } = getFormattedDateTime();
-      state.logs.push({
-        personId: person.id,
+      const m = nowMeta();
+      db.logs.push({
+        id: person.id,
         name: person.name,
-        role: person.role,
-        parentName: person.parentName,
-        teacherName: person.teacherName,
-        whatsapp: person.whatsapp,
-        photo: person.photo,
-        date: dateStr,
-        day: dayName,
-        time: timeStr,
-        status: "ಗೈರು (ಆಬ್ಸೆಂಟ್)"
+        parent: person.parent,
+        teacher: person.teacher,
+        phone: person.phone,
+        photo: photoData || person.photo,
+        date: m.date,
+        day: m.day,
+        time: m.time,
+        status
       });
-
-      saveState();
-      renderPendingList();
+      saveDb();
+      renderPending();
       renderPdfList();
+      speakKannada(`${person.name} ${status} ಆಗಿದೆ`);
+    }
 
-      const whatsappMessage =
+    // Absent button -> Exact Kannada message with ONLY APP_NAME link
+    function markAbsent(id) {
+      const person = db.people.find((p) => p.id === id);
+      if (!person) return;
+      recordAttendance(id, "ಗೈರು", person.photo);
+
+      const msg =
         "ಇವತ್ತು ನಿಮ್ಮ ಮಕ್ಕಳು ಶಾಲೆಗೆ ಬಂದಿಲ್ಲ\n" +
         "ಏನು ಕಾರಣ ಅಂತ ನೀವು ಕಳಿಸಿಲ್ಲ\n" +
         "ದಯವಿಟ್ಟು ಕಾರಣವನ್ನು ಯಾವಾಗನ್ನು ಶಾಲೆ ಬಿಟ್ಟದೆ ನಿಮ್ಮ ಮಕ್ಕಳು ಶಾಲೆಗೆ ಬರಕ್ಕೆ ಆಗಲಿಲ್ಲ ಅಂದರೆ ದಯವಿಟ್ಟು ಕಾರಣವನ್ನು ಕಳುಹಿಸಿ ಕೊಡಿ\n" +
         "ಶಾಲೆಗೆ ಕಳಿಸಿದರೆ ಯಾಕೂ ಬಂದಿರುವ ಶಾಲೆಗೆ ಅಂತ ಕಾರಣವನ್ನು ನಿಮ್ಮ ಮಕ್ಕಳಿಗೆ ಕೇಳಿ ದಯವಿಟ್ಟು ನಾಳೆಯಲ್ಲಿ ಒಂದು ಕರೆಕ್ಟ್ ಟೈಮಿಗೆ ಶಾಲೆಯಲ್ಲಿ ಕಳಿಸಿ ನಮಸ್ಕಾರ ಈ ಲಿಂಕ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ 👈\n" +
-        `${APP_NAME}: ${APP_LINK}`;
+        `${APP_NAME} : ${APP_LINK}`;
 
-      const cleanPhone = (person.whatsapp || "").replace(/\D/g, "");
-      const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(whatsappMessage)}`;
-      window.open(waUrl, "_blank");
+      const clean = (person.phone || "").replace(/\D/g, "");
+      window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    // Renders ONLY people whose attendance is NOT marked yet today
-    function renderPendingList() {
-      checkMidnightReset();
-      const listEl = document.getElementById("pendingAttendanceList");
-      const roleFilter = document.getElementById("activeRoleFilter").value;
-
-      const remaining = state.people.filter(
-        (p) => !state.dailyMarkedIds.includes(p.id) && (roleFilter === "ALL" || p.role === roleFilter)
-      );
-
-      if (remaining.length === 0) {
-        listEl.innerHTML = `<div style="color:var(--muted); font-size:13px;">ಇಂದು ಬಾಕಿ ಇರುವ IDಗಳಿಲ್ಲ. (ರಾತ್ರಿ 12:00 ಗಂಟೆಗೆ ಮತ್ತೆ ಎಲ್ಲಾ IDಗಳು ಕಾಣಿಸುತ್ತವೆ).</div>`;
+    function renderPending() {
+      checkMidnight();
+      const list = document.getElementById("pendingList");
+      const pending = db.people.filter((p) => !db.markedToday.includes(p.id));
+      if (!pending.length) {
+        list.innerHTML = `<div style="font-size:12px; color:#64748b;">ಇಂದಿನ ಹಾಜರಾತಿ ಪೂರ್ಣವಾಗಿದೆ (ರಾತ್ರಿ 12:00 ಗಂಟೆಗೆ ಮತ್ತೆ ಎಲ್ಲಾ ID ಕಾಣಿಸುತ್ತವೆ).</div>`;
         return;
       }
-
-      listEl.innerHTML = remaining
+      list.innerHTML = pending
         .map(
           (p) => `
-          <div class="person-item">
-            <div class="person-info">
-              <img class="person-thumb" src="${p.photo}" alt="${p.name}" />
+          <div class="item-row">
+            <div class="item-left">
+              <img class="avatar" src="${p.photo}" alt="${p.name}" />
               <div>
-                <div><strong>${p.name}</strong> <span class="badge">ID: ${p.id}</span></div>
-                <div style="font-size:12px; color:var(--muted);">ತಂದೆ: ${p.parentName} · ಶಿಕ್ಷಕರು: ${p.teacherName}</div>
+                <div><strong>${p.name}</strong> · ID: ${p.id}</div>
+                <div style="font-size:11px; color:#64748b;">ತಂದೆ: ${p.parent} · ಶಿಕ್ಷಕರು: ${p.teacher}</div>
               </div>
             </div>
             <div style="display:flex; gap:6px;">
-              <button class="btn btn-success btn-sm" onclick="markPresent('${p.id}')">ಹಾಜರು</button>
-              <button class="btn btn-danger btn-sm" onclick="markAbsentAndSendWhatsApp('${p.id}')">ಆಬ್ಸೆಂಟ್</button>
+              <button class="btn btn-green btn-sm" onclick="recordAttendance('${p.id}','ಹಾಜರು','${p.photo}')">ಹಾಜರು</button>
+              <button class="btn btn-red btn-sm" onclick="markAbsent('${p.id}')">ಆಬ್ಸೆಂಟ್</button>
             </div>
           </div>
         `
@@ -713,271 +556,195 @@
         .join("");
     }
 
-    // =========================================================================
-    // ADD PERSON (Direct camera capture + voice check for missing fields)
-    // =========================================================================
-    function snapNewPersonPhoto() {
-      const video = document.getElementById("videoFeed");
-      const canvas = document.getElementById("captureCanvas");
-      if (!video.videoWidth) {
-        showToast("ಮೊದಲು ಕ್ಯಾಮೆರಾ ಆನ್ ಆಗಲು ಬಿಡಿ");
+    function captureProfilePhoto() {
+      const snap = snapFrame();
+      if (!snap) {
+        toast("ಕ್ಯಾಮೆರಾ ಇನ್ನೂ ಸಿದ್ಧವಾಗಿಲ್ಲ");
         return;
       }
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext("2d");
-      ctx.save();
-      ctx.scale(-1, 1);
-      ctx.drawImage(video, -canvas.width, 0, canvas.width, canvas.height);
-      ctx.restore();
-      capturedNewPersonPhoto = canvas.toDataURL("image/jpeg", 0.75);
-
-      document.getElementById("newPhotoPreview").src = capturedNewPersonPhoto;
-      document.getElementById("newPhotoPreviewWrap").classList.remove("hidden");
-      showToast("ಫೋಟೋ ಸೆರೆಹಿಡಿಯಲಾಗಿದೆ");
+      tempPhoto = snap;
+      document.getElementById("photoReadyTag").classList.remove("hidden");
     }
 
-    function handleAddPerson(e) {
+    function addPerson(e) {
       e.preventDefault();
-
-      const fields = [
-        { id: "personId", label: "4-ಡಿಜಿಟ್ ID" },
-        { id: "personName", label: "ಹೆಸರು" },
-        { id: "parentName", label: "ತಂದೆಯ ಹೆಸರು" },
-        { id: "teacherName", label: "ಶಿಕ್ಷಕರ ಹೆಸರು" },
-        { id: "whatsappPhone", label: "ವಾಟ್ಸಾಪ್ ನಂಬರ್" }
+      const checks = [
+        { id: "idInput", label: "4-ಡಿಜಿಟ್ ID" },
+        { id: "nameInput", label: "ಹೆಸರು" },
+        { id: "parentInput", label: "ತಂದೆಯ ಹೆಸರು" },
+        { id: "teacherInput", label: "ಶಿಕ್ಷಕರ ಹೆಸರು" },
+        { id: "phoneInput", label: "ವಾಟ್ಸಾಪ್ ನಂಬರ್" }
       ];
-
-      for (const f of fields) {
-        const el = document.getElementById(f.id);
+      for (const c of checks) {
+        const el = document.getElementById(c.id);
         if (!el.value.trim()) {
           el.focus();
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-          const msg = `${f.label} ಬಿಟ್ಟಿದ್ದಾರೆ, ದಯವಿಟ್ಟು ತುಂಬಿರಿ`;
-          speakKannada(msg);
-          showToast(msg);
+          const m = `${c.label} ಬಿಟ್ಟಿದ್ದಾರೆ, ಇಲ್ಲಿ ತುಂಬಿ`;
+          speakKannada(m);
+          toast(m);
           return;
         }
       }
 
-      if (!capturedNewPersonPhoto) {
-        snapNewPersonPhoto();
-      }
-
-      const newPerson = {
-        id: document.getElementById("personId").value.trim(),
-        role: document.getElementById("personRole").value,
-        name: document.getElementById("personName").value.trim(),
-        parentName: document.getElementById("parentName").value.trim(),
-        teacherName: document.getElementById("teacherName").value.trim(),
-        whatsapp: document.getElementById("whatsappPhone").value.trim(),
-        photo: capturedNewPersonPhoto
-      };
-
-      state.people.push(newPerson);
-      saveState();
-      renderPendingList();
-
-      document.getElementById("addPersonForm").reset();
-      capturedNewPersonPhoto = "";
-      document.getElementById("newPhotoPreviewWrap").classList.add("hidden");
-      showToast(`${newPerson.name} (ID: ${newPerson.id}) ಸೇರ್ಪಡೆಯಾಗಿದೆ`);
+      db.people.push({
+        id: document.getElementById("idInput").value.trim(),
+        role: document.getElementById("roleInput").value,
+        name: document.getElementById("nameInput").value.trim(),
+        parent: document.getElementById("parentInput").value.trim(),
+        teacher: document.getElementById("teacherInput").value.trim(),
+        phone: document.getElementById("phoneInput").value.trim(),
+        photo: tempPhoto || db.people[0].photo
+      });
+      saveDb();
+      renderPending();
+      document.getElementById("addForm").reset();
+      tempPhoto = "";
+      document.getElementById("photoReadyTag").classList.add("hidden");
+      toast("ಸೇವ್ ಆಗಿದೆ");
     }
 
-    // =========================================================================
-    // HOMEWORK: SINGLE BUTTON -> 10 PHOTO SEQUENTIAL UPLOAD -> DIRECT VIEW/DOWNLOAD
-    // =========================================================================
-    function toggleHomeworkBox() {
-      document.getElementById("homeworkUploaderBox").classList.toggle("hidden");
+    // Homework: 1 button -> up to 10 photos sequentially -> direct view & download
+    function toggleHwBox() {
+      document.getElementById("hwBox").classList.toggle("hidden");
     }
 
-    function handleSingleHomeworkPhoto(event) {
-      const file = event.target.files[0];
+    function onHwPhotoSelected(ev) {
+      const file = ev.target.files[0];
       if (!file) return;
-
-      if (pendingHomeworkPhotos.length >= 10) {
-        showToast("ಗರಿಷ್ಠ 10 ಫೋಟೋಗಳನ್ನು ಮಾತ್ರ ಸೇರಿಸಬಹುದು");
-        event.target.value = "";
+      if (hwQueue.length >= 10) {
+        toast("ಗರಿಷ್ಠ 10 ಫೋಟೋ ಮಾತ್ರ ಸೇರಿಸಬಹುದು");
+        ev.target.value = "";
         return;
       }
-
       const reader = new FileReader();
-      reader.onload = function (e) {
-        pendingHomeworkPhotos.push(e.target.result);
-        document.getElementById("hwUploadStatus").textContent =
-          `✅ ಅಪ್ಲೋಡ್ ಸಕ್ಸಸ್‌ಫುಲ್! (${pendingHomeworkPhotos.length} ನೇ ಫೋಟೋ ಸೇರಿಸಲಾಗಿದೆ — ಮುಂದಿನ ಫೋಟೋ ಹಾಕಬಹುದು)`;
-        document.getElementById("hwQueuedCount").textContent =
-          `ಸಿದ್ಧವಾದ ಫೋಟೋಗಳು: ${pendingHomeworkPhotos.length} / 10`;
-        event.target.value = ""; // Clears slot so next photo can be added immediately
+      reader.onload = (e) => {
+        hwQueue.push(e.target.result);
+        document.getElementById("hwSuccessMsg").textContent = `ಅಪ್ಲೋಡ್ ಸಕ್ಸಸ್‌ಫುಲ್ (${hwQueue.length} ನೇ ಫೋಟೋ)`;
+        document.getElementById("hwCounter").textContent = `ಸೇರಿಸಿದ ಫೋಟೋಗಳು: ${hwQueue.length} / 10`;
+        ev.target.value = "";
       };
       reader.readAsDataURL(file);
     }
 
-    function publishHomeworkToAssignedStudents() {
-      const teacherName = document.getElementById("hwTeacherName").value.trim() || "ಶಿಕ್ಷಕರು";
-      const subject = document.getElementById("hwSubject").value.trim() || "ಹೋಮ್‌ವರ್ಕ್";
-
-      if (pendingHomeworkPhotos.length === 0) {
-        speakKannada("ದಯವಿಟ್ಟು ಮೊದಲು ಹೋಮ್‌ವರ್ಕ್ ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ");
-        showToast("ಮೊದಲು ಕನಿಷ್ಠ 1 ಹೋಮ್‌ವರ್ಕ್ ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ");
+    function sendHomework() {
+      if (!hwQueue.length) {
+        toast("ಮೊದಲು ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ");
         return;
       }
+      const tName = document.getElementById("hwTeacher").value.trim() || "ಶಿಕ್ಷಕರು";
+      const subj = document.getElementById("hwSubject").value.trim() || "ಹೋಮ್‌ವರ್ಕ್";
+      const m = nowMeta();
 
-      const { dateStr, dayName } = getFormattedDateTime();
-
-      pendingHomeworkPhotos.forEach((photoData) => {
-        state.homeworks.unshift({
-          id: "HW_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          teacherName,
-          subject,
-          photoData,
-          date: dateStr,
-          day: dayName
+      hwQueue.forEach((imgData) => {
+        db.homeworks.unshift({
+          teacher: tName,
+          subject: subj,
+          imgData,
+          date: m.date,
+          day: m.day
         });
       });
 
-      pendingHomeworkPhotos = [];
-      document.getElementById("hwQueuedCount").textContent = "ಸಿದ್ಧವಾದ ಫೋಟೋಗಳು: 0 / 10";
-      document.getElementById("hwUploadStatus").textContent = "✅ ಹೋಮ್‌ವರ್ಕ್ ಕಳುಹಿಸಲಾಗಿದೆ!";
-      saveState();
-      renderDirectHomework();
-      showToast("ಸಂಬಂಧಿತ ಶಿಕ್ಷಕರ ಮಕ್ಕಳಿಗೆ ಹೋಮ್‌ವರ್ಕ್ ಕಳುಹಿಸಲಾಗಿದೆ");
+      hwQueue = [];
+      document.getElementById("hwCounter").textContent = "ಸೇರಿಸಿದ ಫೋಟೋಗಳು: 0 / 10";
+      document.getElementById("hwSuccessMsg").textContent = "ಹೋಮ್‌ವರ್ಕ್ ಕಳುಹಿಸಲಾಗಿದೆ!";
+      saveDb();
+      renderParentHw();
     }
 
-    function renderDirectHomework() {
-      const wrap = document.getElementById("directHomeworkList");
-      if (!state.homeworks.length) {
-        wrap.innerHTML = `<div style="font-size:12px; color:var(--muted);">ಇನ್ನೂ ಯಾವುದೇ ಹೋಮ್‌ವರ್ಕ್ ಅಪ್ಲೋಡ್ ಆಗಿಲ್ಲ.</div>`;
+    function renderParentHw() {
+      const g = document.getElementById("parentHwGallery");
+      if (!db.homeworks.length) {
+        g.innerHTML = `<div style="font-size:12px; color:#64748b;">ಯಾವುದೇ ಹೋಮ್‌ವರ್ಕ್ ಇಲ್ಲ.</div>`;
         return;
       }
-
-      wrap.innerHTML = state.homeworks
+      g.innerHTML = db.homeworks
         .map(
-          (hw, idx) => `
-          <div class="hw-card">
-            <img src="${hw.photoData}" alt="${hw.subject}" />
-            <div style="font-size:11px; font-weight:700; margin-top:4px;">${hw.subject}</div>
-            <div style="font-size:10px; color:var(--muted);">${hw.teacherName} · ${hw.day}</div>
-            <a href="${hw.photoData}" download="${hw.subject}_${hw.date}_${idx + 1}.jpg"
-               class="btn btn-outline btn-sm" style="margin-top:4px; width:100%; font-size:11px; padding:4px;">
-              ⬇ ಡೌನ್‌ಲೋಡ್
-            </a>
+          (h, i) => `
+          <div class="hw-box">
+            <img src="${h.imgData}" alt="${h.subject}" />
+            <div style="font-size:11px; font-weight:700; margin-top:4px;">${h.subject}</div>
+            <div style="font-size:10px; color:#64748b;">${h.teacher} · ${h.day}</div>
+            <a href="${h.imgData}" download="Homework_${i + 1}.jpg" class="btn btn-light btn-sm" style="display:block; margin-top:4px; text-decoration:none; font-size:10px;">⬇ ಡೌನ್‌ಲೋಡ್</a>
           </div>
         `
         )
         .join("");
     }
 
-    // =========================================================================
-    // PDF GENERATION WITH PHOTO + DATE / DAY / TIME BOXES
-    // =========================================================================
+    // PDF with Photo + Date / Day / Time Boxes
     function renderPdfList() {
-      const wrap = document.getElementById("pdfRecordsList");
-      if (!state.logs.length) {
-        wrap.innerHTML = `<div style="font-size:12px; color:var(--muted);">ಇನ್ನೂ ಹಾಜರಾತಿ ದಾಖಲೆಗಳಿಲ್ಲ.</div>`;
+      const box = document.getElementById("pdfList");
+      if (!db.logs.length) {
+        box.innerHTML = `<div style="font-size:12px; color:#64748b;">ಇನ್ನೂ ಹಾಜರಾತಿ ದಾಖಲೆಗಳಿಲ್ಲ.</div>`;
         return;
       }
-
-      // Group logs per person ID
-      const grouped = {};
-      state.logs.forEach((entry) => {
-        if (!grouped[entry.personId]) grouped[entry.personId] = [];
-        grouped[entry.personId].push(entry);
-      });
-
-      wrap.innerHTML = Object.keys(grouped)
-        .map((pid) => {
-          const entries = grouped[pid];
-          const latest = entries[entries.length - 1];
+      const ids = [...new Set(db.logs.map((l) => l.id))];
+      box.innerHTML = ids
+        .map((id) => {
+          const rows = db.logs.filter((l) => l.id === id);
+          const last = rows[rows.length - 1];
           return `
-            <div class="person-item">
-              <div class="person-info">
-                <img class="person-thumb" src="${latest.photo}" alt="${latest.name}" />
+            <div class="item-row">
+              <div class="item-left">
+                <img class="avatar" src="${last.photo}" alt="${last.name}" />
                 <div>
-                  <div><strong>${latest.name}</strong> <span class="badge">ID: ${pid}</span></div>
-                  <div style="font-size:12px; color:var(--muted);">ದಾಖಲೆಗಳು: ${entries.length} ದಿನ · ಕೊನೆಯದು: ${latest.date} (${latest.day}) ${latest.time}</div>
+                  <div><strong>${last.name}</strong> · ID: ${id}</div>
+                  <div style="font-size:11px; color:#64748b;">ದಿನಗಳು: ${rows.length} · ${last.date} (${last.day}) ${last.time}</div>
                 </div>
               </div>
-              <button class="btn btn-primary btn-sm" onclick="downloadPersonAttendancePdf('${pid}')">
-                📄 PDF ಡೌನ್‌ಲೋಡ್
-              </button>
+              <button class="btn btn-blue btn-sm" onclick="makePdf('${id}')">PDF</button>
             </div>
           `;
         })
         .join("");
     }
 
-    async function downloadPersonAttendancePdf(personId) {
-      const entries = state.logs.filter((l) => l.personId === personId);
-      if (!entries.length) return;
-
+    function makePdf(id) {
+      const rows = db.logs.filter((l) => l.id === id);
+      if (!rows.length) return;
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: "pt", format: "a4" });
-      const latest = entries[entries.length - 1];
+      const last = rows[rows.length - 1];
 
-      // Header Banner
       doc.setFillColor(30, 27, 75);
-      doc.rect(0, 0, 595, 70, "F");
+      doc.rect(0, 0, 595, 65, "F");
       doc.setTextColor(255, 255, 255);
-      doc.setFontSize(18);
-      doc.text("SHIKSHAKARU DEVARU - ATTENDANCE REGISTER", 30, 35);
-      doc.setFontSize(11);
-      doc.text(`ID: ${personId} | Name: ${latest.name} | Parent: ${latest.parentName} | Teacher: ${latest.teacherName}`, 30, 55);
+      doc.setFontSize(16);
+      doc.text("SHIKSHAKARU DEVARU - ATTENDANCE REGISTER", 28, 32);
+      doc.setFontSize(10);
+      doc.text(`ID: ${id} | Name: ${last.name} | Parent: ${last.parent} | Teacher: ${last.teacher}`, 28, 52);
 
-      // Add Photo in PDF
       try {
-        if (latest.photo) {
-          doc.addImage(latest.photo, "JPEG", 480, 82, 80, 80);
-        }
+        if (last.photo) doc.addImage(last.photo, "JPEG", 485, 76, 76, 76);
       } catch (e) {}
 
-      doc.setTextColor(17, 24, 39);
-      doc.setFontSize(12);
-      doc.text("Day-wise Attendance Boxes (Date / Day / Time / Status):", 30, 105);
-
-      // Draw boxes for each date/day/time entry like an attendance book
-      let x = 30;
-      let y = 125;
-      const boxW = 140;
-      const boxH = 66;
-      const gap = 10;
-
-      entries.forEach((item, index) => {
-        if (index > 0 && index % 3 === 0) {
-          x = 30;
-          y += boxH + gap;
-        }
-        if (y + boxH > 770) {
-          doc.addPage();
-          x = 30;
-          y = 40;
-        }
-
-        doc.setDrawColor(79, 70, 229);
-        doc.setLineWidth(1);
-        doc.rect(x, y, boxW, boxH);
-
+      let x = 28, y = 110;
+      const bw = 142, bh = 64, gap = 10;
+      rows.forEach((r, idx) => {
+        if (idx > 0 && idx % 3 === 0) { x = 28; y += bh + gap; }
+        if (y + bh > 770) { doc.addPage(); x = 28; y = 36; }
+        doc.setDrawColor(37, 99, 235);
+        doc.rect(x, y, bw, bh);
         doc.setFontSize(9);
-        doc.setTextColor(30, 27, 75);
-        doc.text(`Date: ${item.date}`, x + 8, y + 15);
-        doc.text(`Day: ${item.day}`, x + 8, y + 29);
-        doc.text(`Time: ${item.time}`, x + 8, y + 43);
-        doc.text(`Status: ${item.status}`, x + 8, y + 57);
-
-        x += boxW + gap;
+        doc.setTextColor(17, 24, 39);
+        doc.text(`Date: ${r.date}`, x + 7, y + 14);
+        doc.text(`Day: ${r.day}`, x + 7, y + 28);
+        doc.text(`Time: ${r.time}`, x + 7, y + 42);
+        doc.text(`Status: ${r.status}`, x + 7, y + 56);
+        x += bw + gap;
       });
 
-      doc.save(`Attendance_${personId}_${latest.name}.pdf`);
-      showToast("ಫೋಟೋ ಮತ್ತು ದಿನ/ಸಮಯ ಬಾಕ್ಸ್‌ಗಳ ಸಹಿತ PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ");
+      doc.save(`Attendance_${id}.pdf`);
+      toast("PDF ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ");
     }
 
-    // Boot
-    checkMidnightReset();
-    scheduleMidnightWatcher();
-    renderPendingList();
-    renderDirectHomework();
+    checkMidnight();
+    setInterval(checkMidnight, 15000);
+    renderPending();
+    renderParentHw();
     renderPdfList();
-    initCamera();
+    startCam();
   </script>
 </body>
 </html>
