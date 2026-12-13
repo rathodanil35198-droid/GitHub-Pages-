@@ -37,7 +37,7 @@
     .top-bar {
       background: linear-gradient(135deg, #3730a3 0%, #7c3aed 50%, #db2777 100%);
       color: white;
-      padding: 11px 13px;
+      padding: 10px 13px;
       box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
       position: sticky;
       top: 0;
@@ -46,22 +46,23 @@
 
     .top-call-strip {
       display: flex;
-      justify-content: center;
-      margin-bottom: 8px;
+      justify-content: flex-end;
+      margin-bottom: 6px;
     }
 
     .top-call-btn {
-      width: 100%;
-      max-width: 540px;
       background: linear-gradient(135deg, #16a34a, #15803d);
       color: #ffffff;
-      border: 2px solid #bbf7d0;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 900;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 18px;
+      padding: 4px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .top-row {
@@ -172,7 +173,11 @@
     }
 
     .two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-    @media (max-width: 500px) { .two-grid { grid-template-columns: 1fr; } }
+    .three-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 600px) {
+      .two-grid { grid-template-columns: 1fr; }
+      .three-grid { grid-template-columns: 1fr; }
+    }
 
     .mini-role-strip {
       display: flex;
@@ -453,7 +458,7 @@
 <header class="top-bar">
   <div class="top-call-strip">
     <button type="button" class="top-call-btn" onclick="openOfficePlanModal()">
-      📞 ಕೃತಿ ಸೇವಾ ಕೇಂದ್ರ / ಆಫೀಸ್ ಸಂಪರ್ಕ (ಡೆಮೋ • 3 • 6 • 12 ತಿಂಗಳು)
+      📞 ಕರೆ ಮಾಡಿ
     </button>
   </div>
   <div class="top-row">
@@ -495,7 +500,7 @@
 
     <div class="home-grid">
       <button type="button" class="home-action-btn btn-indigo" onclick="openScreen('principal')">
-        <span>👨‍💼 ಪ್ರಾಂಶುಪಾಲರು ಲಾಗಿನ್</span>
+        <span>👨‍💼 ಪ್ರಾಂಶುಪಾಲರು / Principal ಲಾಗಿನ್</span>
         <span>➡️</span>
       </button>
 
@@ -519,7 +524,7 @@
   <!-- ==================== PRINCIPAL SCREEN ==================== -->
   <section id="view-principal" class="hidden">
     <div id="pAuthChoiceBox" class="card">
-      <h2>👨‍💼 ಪ್ರಾಂಶುಪಾಲರು ಲಾಗಿನ್</h2>
+      <h2>👨‍💼 ಪ್ರಾಂಶುಪಾಲರು / Principal ಲಾಗಿನ್</h2>
       <div class="two-grid">
         <button type="button" class="btn btn-indigo" style="padding:14px;" onclick="showPrincipalMode('new')">
           ➕ ಹೊಸ ಲಾಗಿನ್ ಆಗೋಕೆ
@@ -531,7 +536,7 @@
     </div>
 
     <div id="pNewLoginBox" class="card hidden">
-      <h2>➕ ಹೊಸ ಪ್ರಾಂಶುಪಾಲರು ಲಾಗಿನ್</h2>
+      <h2>➕ ಹೊಸ ಪ್ರಾಂಶುಪಾಲರು / Principal ಲಾಗಿನ್</h2>
       <form onsubmit="submitNewPrincipalLogin(event)">
         <div class="form-grid">
           <div class="form-group">
@@ -551,8 +556,8 @@
             <input type="tel" id="pNewMobile" pattern="[0-9]{10}" placeholder="10 ಅಂಕಿಯ ನಂಬರ್" required />
           </div>
           <div class="form-group">
-            <div class="label-row"><label>ಪ್ರಿನ್ಸಿಪಾಲ್ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('pNewName')">🎤</button></div>
-            <input type="text" id="pNewName" placeholder="ಪ್ರಿನ್ಸಿಪಾಲ್ ಹೆಸರು" required />
+            <div class="label-row"><label>ಪ್ರಾಂಶುಪಾಲರು / Principal ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('pNewName')">🎤</button></div>
+            <input type="text" id="pNewName" placeholder="ಪ್ರಾಂಶುಪಾಲರು / Principal ಹೆಸರು" required />
           </div>
           <div class="form-group">
             <label>ಶಾಲೆ ಯಾವುದು? (ಆಯ್ಕೆ) *</label>
@@ -566,10 +571,6 @@
           <div class="form-group">
             <div class="label-row"><label>ಶಾಲೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('pNewSchoolName')">🎤</button></div>
             <input type="text" id="pNewSchoolName" placeholder="ಶಾಲೆಯ ಹೆಸರು" required />
-          </div>
-          <div class="form-group">
-            <label>ಫೋಟೋ ಅಪ್‌ಲೋಡ್ (ಫೈಲ್ / ಗ್ಯಾಲರಿ)</label>
-            <input type="file" id="pAuthFileInput" accept="image/*" onchange="handleFilePhotoUpload(event, 'PRINCIPAL')" />
           </div>
         </div>
 
@@ -600,7 +601,7 @@
       <h2>🔑 ಹಳೆಯ ಲಾಗಿನ್ ID ಹಾಕಿ ಲಾಗಿನ್</h2>
       <form onsubmit="submitOldPrincipalLogin(event)">
         <div class="form-group">
-          <div class="label-row"><label>4-ಡಿಜಿಟ್ ಪ್ರಾಂಶುಪಾಲರ ID *</label><button type="button" class="mic-mini" onclick="voiceFill('pOldIdInput')">🎤</button></div>
+          <div class="label-row"><label>4-ಡಿಜಿಟ್ ಪ್ರಾಂಶುಪಾಲರು / Principal ID *</label><button type="button" class="mic-mini" onclick="voiceFill('pOldIdInput')">🎤</button></div>
           <input type="text" id="pOldIdInput" maxlength="4" placeholder="4-ಡಿಜಿಟ್ ID" required />
         </div>
         <br />
@@ -641,11 +642,16 @@
         <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="cntStudentsToday">0</div><div class="stat-lbl">ಇಂದಿನ ಮಕ್ಕಳ ಹಾಜರಿ</div></div>
       </div>
 
-      <!-- DRIVERS TAB (CAMERA AT TOP) -->
+      <!-- DRIVERS TAB (BUTTONS FIRST, CAMERA ONLY ON CLICK) -->
       <div id="pTab-drivers" class="card hidden">
         <h2>🚌 ಚಾಲಕರು — ಹಾಜರಾತಿ & ಸೇರ್ಪಡೆ</h2>
 
-        <div id="dAttCamCard" class="camera-box">
+        <div class="two-grid">
+          <button type="button" class="btn btn-green" style="padding:12px;" onclick="openDriverAttendanceMode()">📸 ಹಾಜರಾತಿ ಬಟನ್</button>
+          <button type="button" class="btn btn-indigo" style="padding:12px;" onclick="openAddDriverFormMode()">➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಿ ಬಟನ್</button>
+        </div>
+
+        <div id="dAttCamCard" class="camera-box hidden">
           <div id="dAttRing" class="face-guide-ring">👤 ಚಾಲಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
           <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📸 ಕ್ಯಾಮೆರಾದಲ್ಲಿ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಹಿಡಿದ ತಕ್ಷಣ ಆಟೋಮ್ಯಾಟಿಕ್ ಹಾಜರಾತಿ ದಾಖಲಾಗುತ್ತದೆ</p>
           <video id="dAttVideo" autoplay playsinline muted></video>
@@ -666,23 +672,7 @@
           </div>
         </div>
 
-        <div class="two-grid">
-          <button type="button" class="btn btn-green" style="padding:12px;" onclick="openDriverAttendanceMode()">📸 ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</button>
-          <button type="button" class="btn btn-indigo" style="padding:12px;" onclick="openAddDriverFormMode()">➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಲು</button>
-        </div>
-
         <form id="dAddFormEl" onsubmit="addDriverForm(event)" class="hidden" style="margin-bottom:14px;">
-          <div class="form-grid">
-            <div class="form-group"><div class="label-row"><label>ಚಾಲಕರ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormName')">🎤</button></div><input type="text" id="dFormName" required /></div>
-            <div class="form-group"><div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormFather')">🎤</button></div><input type="text" id="dFormFather" required /></div>
-            <div class="form-group"><div class="label-row"><label>ಮೊಬೈಲ್ ನಂಬರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormMobile')">🎤</button></div><input type="tel" id="dFormMobile" pattern="[0-9]{10}" required /></div>
-            <div class="form-group"><div class="label-row"><label>ಊರು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormVillage')">🎤</button></div><input type="text" id="dFormVillage" required /></div>
-            <div class="form-group"><div class="label-row"><label>ಜಿಲ್ಲೆ *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormDistrict')">🎤</button></div><input type="text" id="dFormDistrict" required /></div>
-            <div class="form-group"><div class="label-row"><label>ತಾಲೂಕು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormTaluk')">🎤</button></div><input type="text" id="dFormTaluk" required /></div>
-            <div class="form-group"><label>DL ಫೋಟೋ ಅಪ್‌ಲೋಡ್ *</label><input type="file" id="dFormDlFile" accept="image/*" required /></div>
-            <div class="form-group"><label>ಚಾಲಕರ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ (ಫೈಲ್ / ಗ್ಯಾಲರಿ)</label><input type="file" accept="image/*" onchange="handleFilePhotoUpload(event, 'DRIVER')" /></div>
-          </div>
-          <br />
           <div class="camera-box">
             <div id="dRegRing" class="face-guide-ring">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
             <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ → ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ → ಕ್ಯಾಮೆರಾ ನೋಡಿ → ಕಣ್ಣು ಮುಚ್ಚಿ ತೆಗೆಯಿರಿ</p>
@@ -698,16 +688,31 @@
               <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startRegLiveness('DRIVER', 'environment')">📷 ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ</button>
             </div>
           </div>
+
+          <div class="form-grid">
+            <div class="form-group"><div class="label-row"><label>ಚಾಲಕರ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormName')">🎤</button></div><input type="text" id="dFormName" required /></div>
+            <div class="form-group"><div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormFather')">🎤</button></div><input type="text" id="dFormFather" required /></div>
+            <div class="form-group"><div class="label-row"><label>ಮೊಬೈಲ್ ನಂಬರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormMobile')">🎤</button></div><input type="tel" id="dFormMobile" pattern="[0-9]{10}" required /></div>
+            <div class="form-group"><div class="label-row"><label>ಊರು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormVillage')">🎤</button></div><input type="text" id="dFormVillage" required /></div>
+            <div class="form-group"><div class="label-row"><label>ಜಿಲ್ಲೆ *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormDistrict')">🎤</button></div><input type="text" id="dFormDistrict" required /></div>
+            <div class="form-group"><div class="label-row"><label>ತಾಲೂಕು *</label><button type="button" class="mic-mini" onclick="voiceFill('dFormTaluk')">🎤</button></div><input type="text" id="dFormTaluk" required /></div>
+          </div>
+          <br />
           <button type="submit" class="btn btn-green" style="width:100%;">➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ</button>
         </form>
         <div id="pDriversList"></div>
       </div>
 
-      <!-- WORKERS TAB (CAMERA AT TOP) -->
+      <!-- WORKERS TAB (BUTTONS FIRST, CAMERA ONLY ON CLICK) -->
       <div id="pTab-workers" class="card hidden">
         <h2>👷‍♂️ ವರ್ಕರ್ಸ್ — ಹಾಜರಾತಿ & ಸೇರ್ಪಡೆ</h2>
 
-        <div id="wAttCamCard" class="camera-box">
+        <div class="two-grid">
+          <button type="button" class="btn btn-green" style="padding:12px;" onclick="openWorkerAttendanceMode()">📸 ಹಾಜರಾತಿ ಬಟನ್</button>
+          <button type="button" class="btn btn-indigo" style="padding:12px;" onclick="openAddWorkerFormMode()">➕ ವರ್ಕರ್ ಸೇರಿಸಿ ಬಟನ್</button>
+        </div>
+
+        <div id="wAttCamCard" class="camera-box hidden">
           <div id="wAttRing" class="face-guide-ring">👤 ವರ್ಕರ್ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
           <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📸 ಕ್ಯಾಮೆರಾದಲ್ಲಿ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಹಿಡಿದ ತಕ್ಷಣ ಆಟೋಮ್ಯಾಟಿಕ್ ಹಾಜರಾತಿ ದಾಖಲಾಗುತ್ತದೆ</p>
           <video id="wAttVideo" autoplay playsinline muted></video>
@@ -728,23 +733,7 @@
           </div>
         </div>
 
-        <div class="two-grid">
-          <button type="button" class="btn btn-green" style="padding:12px;" onclick="openWorkerAttendanceMode()">📸 ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</button>
-          <button type="button" class="btn btn-indigo" style="padding:12px;" onclick="openAddWorkerFormMode()">➕ ವರ್ಕರ್ ಸೇರಿಸಲು</button>
-        </div>
-
         <form id="wAddFormEl" onsubmit="addWorkerForm(event)" class="hidden" style="margin-bottom:14px;">
-          <div class="form-grid">
-            <div class="form-group"><div class="label-row"><label>ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormName')">🎤</button></div><input type="text" id="wFormName" required /></div>
-            <div class="form-group"><label>ಹೆಣ್ಣು / ಗಂಡು *</label><select id="wFormGender" required><option value="ಗಂಡು">ಗಂಡು</option><option value="ಹೆಣ್ಣು">ಹೆಣ್ಣು</option></select></div>
-            <div class="form-group"><div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormFather')">🎤</button></div><input type="text" id="wFormFather" required /></div>
-            <div class="form-group"><div class="label-row"><label>ತಾಯಿಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormMother')">🎤</button></div><input type="text" id="wFormMother" required /></div>
-            <div class="form-group"><div class="label-row"><label>ಗಂಡನ ಹೆಸರು (ಇದ್ದರೆ)</label><button type="button" class="mic-mini" onclick="voiceFill('wFormHusband')">🎤</button></div><input type="text" id="wFormHusband" /></div>
-            <div class="form-group"><div class="label-row"><label>ಊರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormVillage')">🎤</button></div><input type="text" id="wFormVillage" required /></div>
-            <div class="form-group"><div class="label-row"><label>ಮೊಬೈಲ್ ನಂಬರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormMobile')">🎤</button></div><input type="tel" id="wFormMobile" pattern="[0-9]{10}" required /></div>
-            <div class="form-group"><label>ವರ್ಕರ್ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ (ಫೈಲ್ / ಗ್ಯಾಲರಿ)</label><input type="file" accept="image/*" onchange="handleFilePhotoUpload(event, 'WORKER')" /></div>
-          </div>
-          <br />
           <div class="camera-box">
             <div id="wRegRing" class="face-guide-ring">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
             <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ → ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ → ಕ್ಯಾಮೆರಾ ನೋಡಿ → ಕಣ್ಣು ಮುಚ್ಚಿ ತೆಗೆಯಿರಿ</p>
@@ -760,6 +749,17 @@
               <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startRegLiveness('WORKER', 'environment')">📷 ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ</button>
             </div>
           </div>
+
+          <div class="form-grid">
+            <div class="form-group"><div class="label-row"><label>ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormName')">🎤</button></div><input type="text" id="wFormName" required /></div>
+            <div class="form-group"><label>ಹೆಣ್ಣು / ಗಂಡು *</label><select id="wFormGender" required><option value="ಗಂಡು">ಗಂಡು</option><option value="ಹೆಣ್ಣು">ಹೆಣ್ಣು</option></select></div>
+            <div class="form-group"><div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormFather')">🎤</button></div><input type="text" id="wFormFather" required /></div>
+            <div class="form-group"><div class="label-row"><label>ತಾಯಿಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormMother')">🎤</button></div><input type="text" id="wFormMother" required /></div>
+            <div class="form-group"><div class="label-row"><label>ಗಂಡನ ಹೆಸರು (ಇದ್ದರೆ)</label><button type="button" class="mic-mini" onclick="voiceFill('wFormHusband')">🎤</button></div><input type="text" id="wFormHusband" /></div>
+            <div class="form-group"><div class="label-row"><label>ಊರು *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormVillage')">🎤</button></div><input type="text" id="wFormVillage" required /></div>
+            <div class="form-group"><div class="label-row"><label>ಮೊಬೈಲ್ ನಂಬರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('wFormMobile')">🎤</button></div><input type="tel" id="wFormMobile" pattern="[0-9]{10}" required /></div>
+          </div>
+          <br />
           <button type="submit" class="btn btn-pink" style="width:100%;">➕ ವರ್ಕರ್ ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ</button>
         </form>
         <div id="pWorkersList"></div>
@@ -767,11 +767,19 @@
     </div>
   </section>
 
-  <!-- ==================== DEDICATED TEACHERS PAGE (CAMERA AT TOP) ==================== -->
+  <!-- ==================== DEDICATED TEACHERS PAGE (BUTTONS FIRST, CAMERA ON CLICK) ==================== -->
   <section id="view-principalTeachers" class="hidden">
-    <div id="tAttCamCard" class="card">
+    <div class="card">
+      <h2>👩‍🏫 ಶಿಕ್ಷಕರ ವಿಭಾಗ</h2>
+      <div class="two-grid" style="margin-bottom:0;">
+        <button type="button" class="btn btn-green" style="padding:13px;" onclick="openTeacherAttendanceMode()">📸 ಹಾಜರಾತಿ ಬಟನ್</button>
+        <button type="button" class="btn btn-indigo" style="padding:13px;" onclick="openAddTeacherFormMode()">➕ ಶಿಕ್ಷಕರು ಸೇರಿಸಿ ಬಟನ್</button>
+      </div>
+    </div>
+
+    <div id="tAttCamCard" class="card hidden">
       <h2>📸 ಶಿಕ್ಷಕರ ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</h2>
-      <div class="camera-box" style="margin-bottom:10px;">
+      <div class="camera-box" style="margin-bottom:0;">
         <div id="tAttRing" class="face-guide-ring">👤 ಶಿಕ್ಷಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
         <video id="tAttVideo" autoplay playsinline muted></video>
         <canvas id="tAttCanvas" class="hidden"></canvas>
@@ -792,35 +800,9 @@
       </div>
     </div>
 
-    <div class="card">
-      <h2>👩‍🏫 ಶಿಕ್ಷಕರ ವಿಭಾಗ</h2>
-      <div class="two-grid">
-        <button type="button" class="btn btn-green" style="padding:13px;" onclick="openTeacherAttendanceMode()">📸 ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</button>
-        <button type="button" class="btn btn-indigo" style="padding:13px;" onclick="openAddTeacherFormMode()">➕ ಶಿಕ್ಷಕರು ಸೇರಿಸಲು</button>
-      </div>
-    </div>
-
     <div id="tAddFormCard" class="card hidden">
       <h2>➕ ಹೊಸ ಶಿಕ್ಷಕರು ಸೇರಿಸಿ</h2>
       <form onsubmit="addTeacherForm(event)">
-        <div class="form-grid">
-          <div class="form-group"><div class="label-row"><label>ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormName')">🎤</button></div><input type="text" id="tFormName" required /></div>
-          <div class="form-group"><div class="label-row"><label>ಮೊಬೈಲ್ ನಂಬರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormMobile')">🎤</button></div><input type="tel" id="tFormMobile" pattern="[0-9]{10}" required /></div>
-          <div class="form-group"><div class="label-row"><label>ಯಾವ ಕ್ಲಾಸ್ ಟೀಚರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormClass')">🎤</button></div><input type="text" id="tFormClass" placeholder="ಉದಾ: 5ನೇ ತರಗತಿ" required /></div>
-          <div class="form-group">
-            <label>ಗಂಡು / ಹೆಣ್ಣು / ಇತರೆ *</label>
-            <select id="tFormGender" onchange="toggleTeacherGenderFields()">
-              <option value="ಗಂಡು">ಗಂಡು</option>
-              <option value="ಹೆಣ್ಣು">ಹೆಣ್ಣು</option>
-              <option value="ಇತರೆ">ಇತರೆ</option>
-            </select>
-          </div>
-          <div class="form-group" id="tFatherGroup"><div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormFather')">🎤</button></div><input type="text" id="tFormFather" /></div>
-          <div class="form-group hidden" id="tOtherGenderGroup"><label>ಇತರೆ ಆಯ್ಕೆ ಟೈಪ್ ಮಾಡಿ *</label><input type="text" id="tFormGenderOtherText" /></div>
-          <div class="form-group"><div class="label-row"><label>ವಯಸ್ಸು *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormAge')">🎤</button></div><input type="number" id="tFormAge" min="18" max="85" required /></div>
-          <div class="form-group"><label>ಶಿಕ್ಷಕರ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ (ಫೈಲ್ / ಗ್ಯಾಲರಿ)</label><input type="file" accept="image/*" onchange="handleFilePhotoUpload(event, 'TEACHER')" /></div>
-        </div>
-        <br />
         <div class="camera-box">
           <div id="tRegRing" class="face-guide-ring">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
           <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;">📷 ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ → ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ → ಕ್ಯಾಮೆರಾ ನೋಡಿ → ಕಣ್ಣು ಮುಚ್ಚಿ ತೆಗೆಯಿರಿ</p>
@@ -836,6 +818,24 @@
             <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startRegLiveness('TEACHER', 'environment')">📷 ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ</button>
           </div>
         </div>
+
+        <div class="form-grid">
+          <div class="form-group"><div class="label-row"><label>ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormName')">🎤</button></div><input type="text" id="tFormName" required /></div>
+          <div class="form-group"><div class="label-row"><label>ಮೊಬೈಲ್ ನಂಬರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormMobile')">🎤</button></div><input type="tel" id="tFormMobile" pattern="[0-9]{10}" required /></div>
+          <div class="form-group"><div class="label-row"><label>ಯಾವ ಕ್ಲಾಸ್ ಟೀಚರ್ *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormClass')">🎤</button></div><input type="text" id="tFormClass" placeholder="ಉದಾ: 5ನೇ ತರಗತಿ" required /></div>
+          <div class="form-group">
+            <label>ಗಂಡು / ಹೆಣ್ಣು / ಇತರೆ *</label>
+            <select id="tFormGender" onchange="toggleTeacherGenderFields()">
+              <option value="ಗಂಡು">ಗಂಡು</option>
+              <option value="ಹೆಣ್ಣು">ಹೆಣ್ಣು</option>
+              <option value="ಇತರೆ">ಇತರೆ</option>
+            </select>
+          </div>
+          <div class="form-group" id="tFatherGroup"><div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormFather')">🎤</button></div><input type="text" id="tFormFather" /></div>
+          <div class="form-group hidden" id="tOtherGenderGroup"><label>ಇತರೆ ಆಯ್ಕೆ ಟೈಪ್ ಮಾಡಿ *</label><input type="text" id="tFormGenderOtherText" /></div>
+          <div class="form-group"><div class="label-row"><label>ವಯಸ್ಸು *</label><button type="button" class="mic-mini" onclick="voiceFill('tFormAge')">🎤</button></div><input type="number" id="tFormAge" min="18" max="85" required /></div>
+        </div>
+        <br />
         <button type="submit" class="btn btn-indigo" style="width:100%;">➕ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ</button>
       </form>
     </div>
@@ -846,7 +846,7 @@
     </div>
   </section>
 
-  <!-- ==================== TEACHER & STUDENTS SCREEN (CAMERA AT TOP) ==================== -->
+  <!-- ==================== TEACHER & STUDENTS SCREEN (3 BUTTONS FIRST) ==================== -->
   <section id="view-teacherStudent" class="hidden">
     <div id="tsLoginCard" class="card">
       <h2>👩‍🏫 ಶಿಕ್ಷಕರ ಲಾಗಿನ್ (4-ಡಿಜಿಟ್ ID ಹಾಕಿ)</h2>
@@ -861,7 +861,31 @@
     </div>
 
     <div id="tsDashCard" class="hidden">
-      <div id="kidAttCamCard" class="card">
+      <div class="card" style="background:linear-gradient(135deg,#064e3b,#0f766e); color:white;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img id="tsTPhoto" class="avatar-sm" />
+            <div>
+              <span class="id-chip">🆔 <span id="tsTId">----</span></span>
+              <strong id="tsTName" style="font-size:1rem; margin-left:6px;"></strong>
+              <div id="tsTSchoolMeta" style="font-size:0.76rem; color:#ccfbf1; margin-top:3px;"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-red" style="padding:6px 10px; font-size:0.74rem;" onclick="logoutTeacherPanel()">🚪 ಲಾಗ್ ಔಟ್</button>
+        </div>
+      </div>
+
+      <!-- 3 MAIN TEACHER BUTTONS SHOWN FIRST -->
+      <div class="card">
+        <h2>👩‍🏫 ಶಿಕ್ಷಕರ ಆಯ್ಕೆ ಬಟನ್‌ಗಳು</h2>
+        <div class="three-grid">
+          <button type="button" class="btn btn-green" style="padding:13px;" onclick="openKidAttendanceMode()">📸 ಹಾಜರಾತಿ ಹಾಕಲು</button>
+          <button type="button" class="btn btn-indigo" style="padding:13px;" onclick="openAddKidFormMode()">➕ ಮಕ್ಕಳು ಸೇರಿಸಿ</button>
+          <button type="button" class="btn btn-amber" style="padding:13px;" onclick="openHomeworkBoxMode()">📚 ಹೋಮ್‌ವರ್ಕ್ ಕಳಸಿ</button>
+        </div>
+      </div>
+
+      <div id="kidAttCamCard" class="card hidden">
         <h2>📸 ಮಕ್ಕಳ ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</h2>
         <div class="camera-box" style="margin-bottom:0;">
           <div id="kidAttRing" class="face-guide-ring">👤 ಮಗುವಿನ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
@@ -884,20 +908,6 @@
         </div>
       </div>
 
-      <div class="card" style="background:linear-gradient(135deg,#064e3b,#0f766e); color:white;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <img id="tsTPhoto" class="avatar-sm" />
-            <div>
-              <span class="id-chip">🆔 <span id="tsTId">----</span></span>
-              <strong id="tsTName" style="font-size:1rem; margin-left:6px;"></strong>
-              <div id="tsTSchoolMeta" style="font-size:0.76rem; color:#ccfbf1; margin-top:3px;"></div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-red" style="padding:6px 10px; font-size:0.74rem;" onclick="logoutTeacherPanel()">🚪 ಲಾಗ್ ಔಟ್</button>
-        </div>
-      </div>
-
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-num" id="tsKidsTotalCount">0</div>
@@ -913,17 +923,10 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="two-grid" style="margin-bottom:0;">
-          <button type="button" class="btn btn-green" style="padding:13px;" onclick="openKidAttendanceMode()">📸 ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</button>
-          <button type="button" class="btn btn-indigo" style="padding:13px;" onclick="openAddKidFormMode()">➕ ಮಕ್ಕಳು ಸೇರಿಸಲು</button>
-        </div>
-      </div>
-
-      <div class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#f59e0b;">
+      <div id="teacherHomeworkCard" class="card hidden" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#f59e0b;">
         <h2 style="color:#92400e; border-bottom-color:#fcd34d;">📚 ಹೋಮ್‌ವರ್ಕ್ ಕಳುಹಿಸಿ (ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ ಅಪ್‌ಲೋಡ್)</h2>
         <p style="font-size:0.78rem; color:#78350f; margin-bottom:10px;">
-          ಯಾವುದೇ ಐಡಿ ಹಾಕುವ ಅಗತ್ಯವಿಲ್ಲ — ಗ್ಯಾಲರಿಯಿಂದ ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ ಹಾಕಿದರೆ ನಿಮ್ಮಲ್ಲಿರುವ ಎಲ್ಲಾ ಮಕ್ಕಳ ಐಡಿಗಳಿಗೆ/ಆ್ಯಪ್‌ಗೆ ಆಟೋಮ್ಯಾಟಿಕ್ ಹೋಗುತ್ತದೆ.
+          ಯಾವುದೇ ಐಡಿ ಹಾಕುವ ಅಗತ್ಯವಿಲ್ಲ — ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ ಹಾಕಿದರೆ ನಿಮ್ಮಲ್ಲಿರುವ ಎಲ್ಲಾ ಮಕ್ಕಳ ಐಡಿಗಳಿಗೆ ಆಟೋಮ್ಯಾಟಿಕ್ ಹೋಗುತ್ತದೆ.
         </p>
         <div class="form-grid">
           <div class="form-group">
@@ -931,7 +934,7 @@
             <input type="text" id="hwTitleInput" placeholder="ಉದಾ: ಕನ್ನಡ & ಗಣಿತ ಹೋಮ್‌ವರ್ಕ್" required />
           </div>
           <div class="form-group">
-            <label>ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ / ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ *</label>
+            <label>ಫೋಟೋ / ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ *</label>
             <input type="file" id="hwFileInput" accept="image/*,.pdf" />
           </div>
         </div>
@@ -965,7 +968,6 @@
             <div class="form-group"><div class="label-row"><label>ತಂದೆಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('kFather')">🎤</button></div><input type="text" id="kFather" required /></div>
             <div class="form-group"><div class="label-row"><label>ತಾಯಿಯ ಹೆಸರು *</label><button type="button" class="mic-mini" onclick="voiceFill('kMother')">🎤</button></div><input type="text" id="kMother" required /></div>
             <div class="form-group"><div class="label-row"><label>ಊರು ಯಾವುದು *</label><button type="button" class="mic-mini" onclick="voiceFill('kVillage')">🎤</button></div><input type="text" id="kVillage" required /></div>
-            <div class="form-group"><label>ಮಗುವಿನ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ (ಫೈಲ್ / ಗ್ಯಾಲರಿ)</label><input type="file" accept="image/*" onchange="handleFilePhotoUpload(event, 'STUDENT')" /></div>
             <div class="form-group"><label>ತರಗತಿ / ತಾಲೂಕು / ಜಿಲ್ಲೆ / ಶಾಲೆ</label><input type="text" id="kAutoSchoolInfo" readonly /></div>
           </div>
           <br />
@@ -980,9 +982,28 @@
     </div>
   </section>
 
-  <!-- ==================== DRIVER LIVE GPS SCREEN (CAMERA AT TOP) ==================== -->
+  <!-- ==================== DRIVER LIVE GPS SCREEN (BUTTONS FIRST, CAMERA ON CLICK) ==================== -->
   <section id="view-driverLive" class="hidden">
-    <div id="dLiveAttBox" class="card">
+    <div class="card">
+      <h2>🚌 ಚಾಲಕರು ಲಾಗಿನ್ & ಲೈವ್ ಗೂಗಲ್ GPS</h2>
+      <div class="two-grid">
+        <button type="button" class="btn btn-green" onclick="openDriverLiveAttendanceCam()">📸 ಹಾಜರಾತಿ ಬಟನ್</button>
+        <button type="button" class="btn btn-indigo" onclick="openScreen('principal')">➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಿ ಬಟನ್</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <div class="label-row"><label>ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID *</label><button type="button" class="mic-mini" onclick="voiceFill('liveDriverIdInput')">🎤</button></div>
+          <input type="text" id="liveDriverIdInput" maxlength="4" placeholder="ಚಾಲಕರ ID ಹಾಕಿ" />
+        </div>
+      </div>
+      <br />
+      <button type="button" class="btn btn-green" style="width:100%;" onclick="activateDriverGpsOk()">✅ OK — ಗೂಗಲ್ GPS ಲೈವ್ ಲೊಕೇಶನ್ ಆನ್ ಮಾಡಿ</button>
+      <div id="driverGpsStatusMsg" style="margin-top:10px; font-size:0.82rem; font-weight:700; color:#166534;"></div>
+      <iframe id="driverLiveMapFrame" class="map-frame hidden"></iframe>
+    </div>
+
+    <div id="dLiveAttBox" class="card hidden">
       <h2>📸 ಚಾಲಕರ ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</h2>
       <div class="camera-box" style="margin-bottom:0;">
         <div id="dLiveRing" class="face-guide-ring">👤 ಚಾಲಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
@@ -1003,25 +1024,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>🚌 ಚಾಲಕರು ಲಾಗಿನ್ & ಲೈವ್ ಗೂಗಲ್ GPS</h2>
-      <div class="two-grid">
-        <button type="button" class="btn btn-green" onclick="openDriverLiveAttendanceCam()">📸 ಹಾಜರಾತಿ ಕ್ಯಾಮೆರಾ</button>
-        <button type="button" class="btn btn-indigo" onclick="openScreen('principal')">➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಲು</button>
-      </div>
-
-      <div class="form-grid">
-        <div class="form-group">
-          <div class="label-row"><label>ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID *</label><button type="button" class="mic-mini" onclick="voiceFill('liveDriverIdInput')">🎤</button></div>
-          <input type="text" id="liveDriverIdInput" maxlength="4" placeholder="ಚಾಲಕರ ID ಹಾಕಿ" />
-        </div>
-      </div>
-      <br />
-      <button type="button" class="btn btn-green" style="width:100%;" onclick="activateDriverGpsOk()">✅ OK — ಗೂಗಲ್ GPS ಲೈವ್ ಲೊಕೇಶನ್ ಆನ್ ಮಾಡಿ</button>
-      <div id="driverGpsStatusMsg" style="margin-top:10px; font-size:0.82rem; font-weight:700; color:#166534;"></div>
-      <iframe id="driverLiveMapFrame" class="map-frame hidden"></iframe>
     </div>
   </section>
 
@@ -1283,7 +1285,11 @@
       students: [],
       attendanceLogs: [],
       homeworks: [],
-      driverGps: {}
+      driverGps: {},
+      masterChannelSync: {
+        channelName: "ಶಿಕ್ಷಕರು ದೇವರು — ಮಾಸ್ಟರ್ ಚಾನೆಲ್",
+        lastUpdated: null
+      }
     };
   }
 
@@ -1318,8 +1324,29 @@
     }
   }
 
-  function saveData(d) {
+  function syncToMasterChannel(eventType, payload = {}) {
+    appData.masterChannelSync = {
+      channelName: "ಶಿಕ್ಷಕರು ದೇವರು — ಮಾಸ್ಟರ್ ಚಾನೆಲ್",
+      lastEvent: eventType,
+      lastUpdated: new Date().toISOString(),
+      summary: {
+        schools: appData.schools.length,
+        teachers: appData.teachers.length,
+        drivers: appData.drivers.length,
+        workers: appData.workers.length,
+        students: appData.students.length,
+        logs: appData.attendanceLogs.length
+      },
+      ...payload
+    };
     try {
+      localStorage.setItem("MASTER_CHANNEL_LINK_DATA", JSON.stringify(appData.masterChannelSync));
+    } catch {}
+  }
+
+  function saveData(d, eventType = "UPDATE") {
+    try {
+      syncToMasterChannel(eventType);
       localStorage.setItem(DB_KEY, JSON.stringify(d));
     } catch {
       d.attendanceLogs = d.attendanceLogs.slice(-600);
@@ -1383,14 +1410,13 @@
     window.location.href = `tel:${SUPPORT_PHONE}`;
   }
 
-  // Midnight 12:00 AM automatic reset so IDs appear again
   function checkMidnightDayRollover() {
     const today = getTodayKey();
     document.getElementById("liveClockDay").textContent = formatKannadaDay(new Date());
     if (appData.lastDayKey !== today) {
       appData.lastDayKey = today;
       attendanceCooldownMap = {};
-      saveData(appData);
+      saveData(appData, "DAY_ROLLOVER");
       showToast("🕛 ಮಧ್ಯರಾತ್ರಿ 12:00 ರೀಸೆಟ್ — ಇಂದಿನ ಹೊಸ ಹಾಜರಾತಿ ಸಿದ್ಧವಾಗಿದೆ!");
       if (appData.session.principalId) renderPrincipalDashboard();
       if (appData.session.teacherId) renderKidsList();
@@ -1506,7 +1532,7 @@
   function renderScreen(scr, saveSession = true) {
     if (saveSession) {
       appData.session.screen = scr;
-      saveData(appData);
+      saveData(appData, "SCREEN_CHANGE");
     }
     ["home", "principal", "principalTeachers", "teacherStudent", "driverLive", "parentChat"].forEach(id => {
       document.getElementById("view-" + id).classList.toggle("hidden", id !== scr);
@@ -1522,8 +1548,9 @@
         document.getElementById("pOldLoginBox").classList.add("hidden");
       }
     } else if (scr === "principalTeachers") {
+      document.getElementById("tAttCamCard").classList.add("hidden");
+      document.getElementById("tAddFormCard").classList.add("hidden");
       renderTeachersList();
-      startTAttCam("user");
     } else if (scr === "teacherStudent") {
       if (appData.session.teacherId) renderTeacherStudentDash();
       else {
@@ -1531,14 +1558,14 @@
         document.getElementById("tsDashCard").classList.add("hidden");
       }
     } else if (scr === "driverLive") {
-      startDLiveAttCam("user");
+      document.getElementById("dLiveAttBox").classList.add("hidden");
     }
   }
 
   function toggleLanguage() {
     appData.lang = appData.lang === "kn" ? "en" : "kn";
-    saveData(appData);
-    showToast("ಕನ್ನಡ ಭಾಷೆ ಆಯ್ಕೆಯಾಗಿದೆ");
+    saveData(appData, "LANG_TOGGLE");
+    showToast("ಕನ್ನಡ / English ಭಾಷೆ ಸಕ್ರಿಯವಾಗಿದೆ");
   }
 
   function voiceFill(inputId) {
@@ -1591,7 +1618,6 @@
     document.getElementById("actionPickerModal").classList.add("hidden");
   }
 
-  // Only show people whose attendance is NOT yet marked today (marked IDs disappear)
   function openPersonPicker(role, status) {
     let list = [];
     if (role === "TEACHER") {
@@ -1666,7 +1692,7 @@
       });
       videoEl.srcObject = activeStream;
     } catch {
-      showToast("⚠️ ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನೀಡಿ ಅಥವಾ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ!");
+      showToast("⚠️ ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ನೀಡಿ!");
     }
   }
 
@@ -1817,64 +1843,6 @@
     }, 420);
   }
 
-  function handleFilePhotoUpload(event, targetType) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = 360;
-        c.height = 360;
-        const ctx = c.getContext("2d");
-        const scale = Math.max(c.width / img.width, c.height / img.height);
-        const sw = img.width * scale;
-        const sh = img.height * scale;
-        ctx.drawImage(img, (c.width - sw) / 2, Math.min(0, (c.height - sh) / 3), sw, sh);
-
-        const aiRes = window.aiFaceHelper ? window.aiFaceHelper.analyzeFrameWithAi(c) : null;
-        if (!aiRes || !aiRes.hasFace || !aiRes.descriptor) {
-          showToast("❌ ಈ ಫೋಟೋದಲ್ಲಿ ಸ್ಪಷ್ಟ ಮುಖ ಕಾಣಿಸುತ್ತಿಲ್ಲ!");
-          return;
-        }
-
-        const dataUrl = c.toDataURL("image/jpeg", 0.88);
-        const sigObj = { aiDescriptor: aiRes.descriptor, verifiedLive: false };
-
-        if (targetType === "PRINCIPAL") {
-          authSnapPhoto = dataUrl;
-          authFaceSig = sigObj;
-          document.getElementById("pAuthSnapImg").src = dataUrl;
-          document.getElementById("pAuthSnapWrap").classList.remove("hidden");
-        } else if (targetType === "TEACHER") {
-          tRegSnapPhoto = dataUrl;
-          tRegFaceSig = sigObj;
-          document.getElementById("tRegSnapImg").src = dataUrl;
-          document.getElementById("tRegSnapWrap").classList.remove("hidden");
-        } else if (targetType === "DRIVER") {
-          dRegSnapPhoto = dataUrl;
-          dRegFaceSig = sigObj;
-          document.getElementById("dRegSnapImg").src = dataUrl;
-          document.getElementById("dRegSnapWrap").classList.remove("hidden");
-        } else if (targetType === "WORKER") {
-          wRegSnapPhoto = dataUrl;
-          wRegFaceSig = sigObj;
-          document.getElementById("wRegSnapImg").src = dataUrl;
-          document.getElementById("wRegSnapWrap").classList.remove("hidden");
-        } else if (targetType === "STUDENT") {
-          kidRegSnapPhoto = dataUrl;
-          kidRegFaceSig = sigObj;
-          document.getElementById("kidSnapImg").src = dataUrl;
-          document.getElementById("kidSnapWrap").classList.remove("hidden");
-        }
-        showToast("✅ ಫೋಟೋ ಸೇವ್ ಆಗಿದೆ!");
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
   function findBestAiFaceMatch(candidates, liveAiRes, threshold = 0.87) {
     if (!liveAiRes || !liveAiRes.hasFace || !liveAiRes.descriptor) return null;
     let bestPerson = null;
@@ -2009,7 +1977,7 @@
 
     const pCount = logs.filter(l => l.status === "Present").length;
     const aCount = logs.filter(l => l.status === "Absent").length;
-    const photoSrc = person.photo || person.selfiePhoto || person.dlPhoto || "";
+    const photoSrc = person.photo || person.selfiePhoto || "";
 
     const headerLines = [
       `ಐಡಿ: ${person.id}   |   ${roleLabelKn}: ${person.name}`,
@@ -2088,7 +2056,7 @@
       const logs = appData.attendanceLogs.filter(a => a.personId === p.id);
       const pCount = logs.filter(l => l.status === "Present").length;
       const aCount = logs.filter(l => l.status === "Absent").length;
-      const photoSrc = p.photo || p.selfiePhoto || p.dlPhoto || "";
+      const photoSrc = p.photo || p.selfiePhoto || "";
 
       const headerLines = [
         `ಐಡಿ: ${p.id}   |   ${label}: ${p.name}`,
@@ -2154,7 +2122,7 @@
     };
     appData.schools.push(school);
     appData.session.principalId = id;
-    saveData(appData);
+    saveData(appData, "NEW_PRINCIPAL");
     stopActiveCam();
     authSnapPhoto = "";
     authFaceSig = null;
@@ -2170,14 +2138,14 @@
     const school = appData.schools.find(s => s.id === pid);
     if (!school) { showToast("❌ ಈ ID ನಮ್ಮಲ್ಲಿ ಇಲ್ಲ!"); return; }
     appData.session.principalId = school.id;
-    saveData(appData);
+    saveData(appData, "PRINCIPAL_LOGIN");
     renderPrincipalDashboard();
   }
 
   function logoutPrincipal() {
     stopActiveCam();
     appData.session.principalId = null;
-    saveData(appData);
+    saveData(appData, "PRINCIPAL_LOGOUT");
     renderScreen("principal");
   }
 
@@ -2185,7 +2153,7 @@
     const school = appData.schools.find(s => s.id === appData.session.principalId);
     if (!school) {
       appData.session.principalId = null;
-      saveData(appData);
+      saveData(appData, "PRINCIPAL_RESET");
       renderScreen("principal");
       return;
     }
@@ -2198,7 +2166,7 @@
     document.getElementById("pHeadId").textContent = school.id;
     document.getElementById("pHeadSchool").textContent = school.schoolName;
     document.getElementById("pHeadSub").textContent =
-      `ಪ್ರಿನ್ಸಿಪಾಲ್: ${school.principalName} • ${school.village}, ${school.taluk}, ${school.district}`;
+      `ಪ್ರಾಂಶುಪಾಲರು / Principal: ${school.principalName} • ${school.village}, ${school.taluk}, ${school.district}`;
     document.getElementById("pPlanBadgeText").textContent =
       `✅ ಸಕ್ರಿಯ ಪ್ಲಾನ್: ${school.planMonths === 12 ? "1 ವರ್ಷ" : school.planMonths + " ತಿಂಗಳು"} (ಸುರಕ್ಷಿತ)`;
     document.getElementById("pHeadPhoto").src = school.photo || "";
@@ -2216,7 +2184,7 @@
   function switchPrincipalTab(tab) {
     stopActiveCam();
     appData.session.principalTab = tab;
-    saveData(appData);
+    saveData(appData, "PRINCIPAL_TAB");
     ["teachers", "drivers", "workers"].forEach(t => {
       const btn = document.getElementById("btnThree" + t.charAt(0).toUpperCase() + t.slice(1));
       if (btn) btn.classList.toggle("active", t === tab);
@@ -2224,16 +2192,14 @@
     document.getElementById("pTab-drivers").classList.toggle("hidden", tab !== "drivers");
     document.getElementById("pTab-workers").classList.toggle("hidden", tab !== "workers");
     if (tab === "drivers") {
-      document.getElementById("dAttCamCard").classList.remove("hidden");
+      document.getElementById("dAttCamCard").classList.add("hidden");
       document.getElementById("dAddFormEl").classList.add("hidden");
       renderDriversList();
-      startDAttCam("user");
     }
     if (tab === "workers") {
-      document.getElementById("wAttCamCard").classList.remove("hidden");
+      document.getElementById("wAttCamCard").classList.add("hidden");
       document.getElementById("wAddFormEl").classList.add("hidden");
       renderWorkersList();
-      startWAttCam("user");
     }
   }
 
@@ -2241,10 +2207,9 @@
   function openPrincipalTeachersPage() {
     stopActiveCam();
     openScreen("principalTeachers");
-    document.getElementById("tAttCamCard").classList.remove("hidden");
+    document.getElementById("tAttCamCard").classList.add("hidden");
     document.getElementById("tAddFormCard").classList.add("hidden");
     renderTeachersList();
-    startTAttCam("user");
   }
 
   function openTeacherAttendanceMode() {
@@ -2330,7 +2295,7 @@
       faceSig: tRegFaceSig
     };
     appData.teachers.push(item);
-    saveData(appData);
+    saveData(appData, "ADD_TEACHER");
     stopActiveCam();
     e.target.reset();
     toggleTeacherGenderFields();
@@ -2358,7 +2323,7 @@
       time: timeStr,
       status
     });
-    saveData(appData);
+    saveData(appData, "TEACHER_ATTENDANCE");
     renderTeachersList();
 
     const principalName = t.principalName || (appData.schools.find(s => s.id === t.schoolId)?.principalName) || "-";
@@ -2367,7 +2332,7 @@
       const voiceLine = `ಶಿಕ್ಷಕರು ${t.name}, ಐಡಿ ${t.id} ಹಾಜರಾತಿ ಆಗಿದೆ.`;
       showToast(`🔊 ${voiceLine}`);
       speakTextAndThen(voiceLine, () => {
-        const msg = `ಶಿಕ್ಷಕರು ದೇವರು\nನಮಸ್ಕಾರ,\nಶಿಕ್ಷಕರು ಹೆಸರು: *${t.name}* (ID: ${t.id})\nಪ್ರಿನ್ಸಿಪಾಲ್ ಹೆಸರು: *${principalName}*\nಶಾಲೆಯ ಹೆಸರು: *${t.schoolName}*\nಊರು: *${t.village || "-"}* (${t.taluk || "-"}, ${t.district || "-"})\nದಿನಾಂಕ: ${dateStr} (${dayName})\nಟೈಮಿಂಗ್: ${timeStr}\nಹಾಜರಾತಿ ದಾಖಲಾಗಿದೆ.\nಆ್ಯಪ್ ಲಿಂಕ್: ${appLink}`;
+        const msg = `ಶಿಕ್ಷಕರು ದೇವರು\nನಮಸ್ಕಾರ,\nಶಿಕ್ಷಕರು ಹೆಸರು: *${t.name}* (ID: ${t.id})\nಪ್ರಾಂಶುಪಾಲರು ಹೆಸರು: *${principalName}*\nಶಾಲೆಯ ಹೆಸರು: *${t.schoolName}*\nಊರು: *${t.village || "-"}* (${t.taluk || "-"}, ${t.district || "-"})\nದಿನಾಂಕ: ${dateStr} (${dayName})\nಟೈಮಿಂಗ್: ${timeStr}\nಹಾಜರಾತಿ ದಾಖಲಾಗಿದೆ.\nಆ್ಯಪ್ ಲಿಂಕ್: ${appLink}`;
         openCleanWhatsAppMessage(t.mobile, msg);
       });
     } else {
@@ -2406,14 +2371,13 @@
       appData.students = appData.students.filter(x => x.id !== id);
       appData.attendanceLogs = appData.attendanceLogs.filter(a => a.personId !== id);
     }
-    saveData(appData);
+    saveData(appData, "DELETE_RECORD");
     showToast("🗑️ ಡಿಲೀಟ್ ಆಗಿದೆ!");
     if (appData.session.screen === "principalTeachers") renderTeachersList();
     if (appData.session.screen === "principal") renderPrincipalDashboard();
     if (appData.session.screen === "teacherStudent") renderKidsList();
   }
 
-  // Only show IDs not yet marked today (marked IDs disappear until midnight 12:00)
   function renderTeachersList() {
     const pid = appData.session.principalId;
     const rawList = pid ? appData.teachers.filter(t => t.schoolId === pid) : appData.teachers;
@@ -2497,36 +2461,29 @@
       return;
     }
     const school = appData.schools.find(s => s.id === appData.session.principalId);
-    const file = document.getElementById("dFormDlFile").files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const id = genUnique4Digit();
-      const drv = {
-        id,
-        schoolId: school.id,
-        schoolName: school.schoolName,
-        name: document.getElementById("dFormName").value.trim(),
-        fatherName: document.getElementById("dFormFather").value.trim(),
-        mobile: document.getElementById("dFormMobile").value.trim(),
-        village: document.getElementById("dFormVillage").value.trim(),
-        district: document.getElementById("dFormDistrict").value.trim(),
-        taluk: document.getElementById("dFormTaluk").value.trim(),
-        dlPhoto: reader.result,
-        selfiePhoto: dRegSnapPhoto,
-        faceSig: dRegFaceSig
-      };
-      appData.drivers.push(drv);
-      saveData(appData);
-      stopActiveCam();
-      e.target.reset();
-      dRegSnapPhoto = "";
-      dRegFaceSig = null;
-      document.getElementById("dRegSnapWrap").classList.add("hidden");
-      renderDriversList();
-      showFourId(id, `${drv.name} — ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID`, drv.selfiePhoto);
+    const id = genUnique4Digit();
+    const drv = {
+      id,
+      schoolId: school.id,
+      schoolName: school.schoolName,
+      name: document.getElementById("dFormName").value.trim(),
+      fatherName: document.getElementById("dFormFather").value.trim(),
+      mobile: document.getElementById("dFormMobile").value.trim(),
+      village: document.getElementById("dFormVillage").value.trim(),
+      district: document.getElementById("dFormDistrict").value.trim(),
+      taluk: document.getElementById("dFormTaluk").value.trim(),
+      selfiePhoto: dRegSnapPhoto,
+      faceSig: dRegFaceSig
     };
-    reader.readAsDataURL(file);
+    appData.drivers.push(drv);
+    saveData(appData, "ADD_DRIVER");
+    stopActiveCam();
+    e.target.reset();
+    dRegSnapPhoto = "";
+    dRegFaceSig = null;
+    document.getElementById("dRegSnapWrap").classList.add("hidden");
+    renderDriversList();
+    showFourId(id, `${drv.name} — ಚಾಲಕರ 4-ಡಿಜಿಟ್ ID`, drv.selfiePhoto);
   }
 
   function recordDriverAttendance(drv, status) {
@@ -2546,7 +2503,7 @@
       time: timeStr,
       status
     });
-    saveData(appData);
+    saveData(appData, "DRIVER_ATTENDANCE");
     renderDriversList();
     if (status === "Present") {
       const voiceLine = `ಚಾಲಕರು ${drv.name}, ತಂದೆ ${drv.fatherName || ""}, ಐಡಿ ${drv.id} ಹಾಜರಾತಿ ಆಗಿದೆ.`;
@@ -2621,7 +2578,7 @@
       return `
         <div class="list-row">
           <div style="display:flex; align-items:center; gap:9px;">
-            <img src="${d.selfiePhoto || d.dlPhoto || ''}" class="avatar-sm" />
+            <img src="${d.selfiePhoto || ''}" class="avatar-sm" />
             <div>
               <span class="id-chip">🆔 ${d.id}</span>
               <strong style="margin-left:5px;">${d.name}</strong>
@@ -2706,7 +2663,7 @@
       faceSig: wRegFaceSig
     };
     appData.workers.push(w);
-    saveData(appData);
+    saveData(appData, "ADD_WORKER");
     stopActiveCam();
     e.target.reset();
     wRegSnapPhoto = "";
@@ -2733,7 +2690,7 @@
       time: timeStr,
       status
     });
-    saveData(appData);
+    saveData(appData, "WORKER_ATTENDANCE");
     renderWorkersList();
     if (status === "Present") {
       const voiceLine = `ವರ್ಕರ್ ${w.name}, ತಂದೆ ${w.fatherName || ""}, ತಾಯಿ ${w.motherName || ""}, ಐಡಿ ${w.id} ಹಾಜರಾತಿ ಆಗಿದೆ.`;
@@ -2795,15 +2752,14 @@
     const t = appData.teachers.find(x => x.id === tid);
     if (!t) { showToast("❌ ತಪ್ಪಾದ ಶಿಕ್ಷಕರ 4-ಡಿಜಿಟ್ ID!"); return; }
     appData.session.teacherId = t.id;
-    saveData(appData);
+    saveData(appData, "TEACHER_LOGIN");
     renderTeacherStudentDash();
-    startKidAttCam("user");
   }
 
   function logoutTeacherPanel() {
     stopActiveCam();
     appData.session.teacherId = null;
-    saveData(appData);
+    saveData(appData, "TEACHER_LOGOUT");
     renderScreen("teacherStudent");
   }
 
@@ -2815,7 +2771,7 @@
     const file = fileInput.files && fileInput.files[0];
 
     if (!title || !file) {
-      showToast("⚠️ ದಯವಿಟ್ಟು ವಿಷಯ ಬರೆಯಿರಿ ಮತ್ತು ಗ್ಯಾಲರಿಯಿಂದ ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ!");
+      showToast("⚠️ ದಯವಿಟ್ಟು ವಿಷಯ ಬರೆಯಿರಿ ಮತ್ತು ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ!");
       return;
     }
 
@@ -2842,7 +2798,7 @@
         studentIds: kids.map(k => k.id)
       };
       appData.homeworks.unshift(hwItem);
-      saveData(appData);
+      saveData(appData, "HOMEWORK_SENT");
 
       document.getElementById("hwTitleInput").value = "";
       fileInput.value = "";
@@ -2971,6 +2927,7 @@
   function openKidAttendanceMode() {
     document.getElementById("kidAttStatus").textContent = "ಕ್ಯಾಮೆರಾದಲ್ಲಿ ಮಗುವಿನ ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಹಿಡಿದ ತಕ್ಷಣ ಹಾಜರಾತಿ ಆಗುತ್ತದೆ...";
     document.getElementById("kidAddFormCard").classList.add("hidden");
+    document.getElementById("teacherHomeworkCard").classList.add("hidden");
     document.getElementById("kidAttCamCard").classList.remove("hidden");
     startKidAttCam("user");
   }
@@ -2978,9 +2935,18 @@
   function openAddKidFormMode() {
     stopActiveCam();
     document.getElementById("kidAttCamCard").classList.add("hidden");
+    document.getElementById("teacherHomeworkCard").classList.add("hidden");
     document.getElementById("kidAddFormCard").classList.remove("hidden");
     updateKidAutoSchoolField();
     startRegLiveness("STUDENT", "user");
+  }
+
+  function openHomeworkBoxMode() {
+    stopActiveCam();
+    document.getElementById("kidAttCamCard").classList.add("hidden");
+    document.getElementById("kidAddFormCard").classList.add("hidden");
+    document.getElementById("teacherHomeworkCard").classList.remove("hidden");
+    renderTeacherHomeworks();
   }
 
   async function startKidAttCam(facing = "user") {
@@ -3049,6 +3015,10 @@
 
     document.getElementById("tsLoginCard").classList.add("hidden");
     document.getElementById("tsDashCard").classList.remove("hidden");
+    document.getElementById("kidAttCamCard").classList.add("hidden");
+    document.getElementById("kidAddFormCard").classList.add("hidden");
+    document.getElementById("teacherHomeworkCard").classList.add("hidden");
+
     document.getElementById("tsTPhoto").src = t.photo || "";
     document.getElementById("tsTId").textContent = t.id;
     document.getElementById("tsTName").textContent = `${t.name} (${t.className})`;
@@ -3088,7 +3058,7 @@
       faceSig: kidRegFaceSig
     };
     appData.students.push(kid);
-    saveData(appData);
+    saveData(appData, "ADD_STUDENT");
     stopActiveCam();
     e.target.reset();
     kidRegSnapPhoto = "";
@@ -3128,7 +3098,7 @@
       status,
       reason: customReason
     });
-    saveData(appData);
+    saveData(appData, "STUDENT_ATTENDANCE");
     refreshTeacherKidsCounts(kid.teacherId);
     renderKidsList();
 
@@ -3164,7 +3134,6 @@
     downloadPersonPdfWithYearPrompt(k, "ಮಗು");
   }
 
-  // Only show IDs not yet marked today (marked IDs disappear until midnight 12:00)
   function renderKidsList() {
     const kids = appData.students.filter(s => s.teacherId === appData.session.teacherId && !isMarkedToday(s.id));
     const box = document.getElementById("kidsListBox");
@@ -3208,7 +3177,7 @@
         const lat = pos.coords.latitude.toFixed(6);
         const lng = pos.coords.longitude.toFixed(6);
         appData.driverGps[did] = { active: true, lat, lng, updatedAt: new Date().toLocaleTimeString() };
-        saveData(appData);
+        saveData(appData, "DRIVER_GPS");
         document.getElementById("driverGpsStatusMsg").textContent = `ಚಾಲಕ ID ${did} ಲೈವ್ GPS ಆನ್ ಆಗಿದೆ (${lat}, ${lng})`;
         const frame = document.getElementById("driverLiveMapFrame");
         frame.classList.remove("hidden");
@@ -3242,7 +3211,7 @@
       status: "Absent",
       reason
     });
-    saveData(appData);
+    saveData(appData, "PARENT_REASON");
     e.target.reset();
 
     const teacher = appData.teachers.find(t => t.id === kid.teacherId);
