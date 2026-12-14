@@ -524,14 +524,6 @@
       margin-bottom: 12px;
     }
 
-    .master-banner-card {
-      background: linear-gradient(135deg, #fffbeb 0%, #eef2ff 100%);
-      border: 2px solid #4f46e5;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
     .map-frame { width: 100%; height: 185px; border-radius: 10px; border: 1.5px solid #cbd5e1; margin-top: 8px; }
 
     .modal-bg {
@@ -633,15 +625,6 @@
     🤖 AI ಮುಖ ಗುರುತಿಸುವಿಕೆ ಸಿದ್ಧಗೊಳ್ಳುತ್ತಿದೆ...
   </div>
 
-  <!-- ==================== MASTER PLAN / PERMISSION BANNER ==================== -->
-  <div id="masterBannerSection" class="master-banner-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-      <strong style="color:#312e81; font-size:0.95rem;" data-i18n="masterBannerTitle">👑 ಮಾಸ್ಟರ್ ಪ್ಲಾನ್ — ಪ್ರಾಂಶುಪಾಲರು ID & ಪರ್ಮಿಷನ್</strong>
-      <button type="button" class="pill-btn" style="background:#312e81; color:#fff;" onclick="toggleMasterBannerList()" id="masterBannerToggleBtn">📋 ID ಪಟ್ಟಿ ನೋಡಿ</button>
-    </div>
-    <div id="masterPrincipalsListBox"></div>
-  </div>
-
   <div id="parentAutoAudioCard" class="card hidden" style="background:linear-gradient(135deg,#ecfdf5,#eff6ff); border-color:#16a34a;">
     <h2 style="color:#14532d; border-bottom-color:#bbf7d0;" data-i18n="parentAudioTitle">🔊 ಪೋಷಕರ ಆಡಿಯೋ ಸಂದೇಶ</h2>
     <p id="parentAutoAudioText" style="font-size:0.9rem; font-weight:700; color:#0f172a; line-height:1.5; margin-bottom:10px;"></p>
@@ -716,7 +699,6 @@
     <div id="pNewLoginBox" class="card hidden">
       <h2 data-i18n="newPrincipalTitle">➕ ಹೊಸ ಪ್ರಾಂಶುಪಾಲರು / Principal ಲಾಗಿನ್</h2>
       <form onsubmit="submitNewPrincipalLogin(event)">
-        <!-- Camera options placed first at the top -->
         <div class="camera-box">
           <div id="pAuthRing" class="face-guide-ring" data-i18n="faceRingGuide">👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ</div>
           <p style="font-size:0.78rem; color:#7dd3fc; margin-bottom:6px;" data-i18n="livenessFlowText">
@@ -809,7 +791,6 @@
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button type="button" class="btn btn-amber" onclick="requestNewPermissionForSchool()" data-i18n="reqNewPermBtn">📩 ನ್ಯೂ ಪರ್ಮಿಷನ್ ಕೇಳಿ (Request New Permission)</button>
-        <button type="button" class="btn btn-green" onclick="grantMasterPermissionForSchool()" data-i18n="grantMasterPermBtn">✅ ಮಾಸ್ಟರ್ ಪರ್ಮಿಷನ್ ಕೊಡಿ (Grant Permission)</button>
         <button type="button" class="btn btn-red" onclick="logoutPrincipal()" data-i18n="logoutBtn">🚪 ಲಾಗ್ ಔಟ್</button>
       </div>
     </div>
@@ -1242,9 +1223,10 @@
     <h3 style="color:#312e81; margin-bottom:6px;" data-i18n="officeModalTitle">📞 ಆಫೀಸ್ & ಪ್ಲಾನ್ ಆಯ್ಕೆಗಳು</h3>
     <div style="display:flex; flex-direction:column; gap:8px;">
       <button type="button" class="btn btn-teal" onclick="selectOfficeOption('1 ವಾರ ಡೆಮೋ')" data-i18n="demo1WkBtn">🧪 1 ವಾರ ಡೆಮೋ ಚೆಕ್ ಮಾಡಿ</button>
-      <button type="button" class="btn btn-green" onclick="selectOfficeOption('3 ತಿಂಗಳು')" data-i18n="plan3MoBtn">📅 3 ತಿಂಗಳು — ಕರೆ ಮಾಡಿ</button>
-      <button type="button" class="btn btn-indigo" onclick="selectOfficeOption('6 ತಿಂಗಳು')" data-i18n="plan6MoBtn">📅 6 ತಿಂಗಳು — ಕರೆ ಮಾಡಿ</button>
-      <button type="button" class="btn btn-amber" onclick="selectOfficeOption('1 ವರ್ಷ')" data-i18n="plan1YrBtn">📅 1 ವರ್ಷ — ಕರೆ ಮಾಡಿ</button>
+      <button type="button" class="btn btn-green" onclick="selectOfficeOption('1 ತಿಂಗಳು')" data-i18n="plan1MoBtn">📅 1 ತಿಂಗಳು — ಕರೆ ಮಾಡಿ</button>
+      <button type="button" class="btn btn-indigo" onclick="selectOfficeOption('3 ತಿಂಗಳು')" data-i18n="plan3MoBtn">📅 3 ತಿಂಗಳು — ಕರೆ ಮಾಡಿ</button>
+      <button type="button" class="btn btn-amber" onclick="selectOfficeOption('6 ತಿಂಗಳು')" data-i18n="plan6MoBtn">📅 6 ತಿಂಗಳು — ಕರೆ ಮಾಡಿ</button>
+      <button type="button" class="btn btn-pink" onclick="selectOfficeOption('1 ವರ್ಷ')" data-i18n="plan1YrBtn">📅 1 ವರ್ಷ — ಕರೆ ಮಾಡಿ</button>
     </div>
     <button type="button" class="btn btn-dark" style="width:100%; margin-top:12px;" onclick="closeOfficePlanModal()" data-i18n="closeBtn">ಮುಚ್ಚಿ</button>
   </div>
@@ -1424,14 +1406,6 @@
       welcomeVoice: "ಸ್ವಾಗತ ಸಂದೇಶ",
       welcomeVoiceHear: "ಸ್ವಾಗತ ಸಂದೇಶ ಕೇಳಿ",
       aiLoading: "🤖 AI ಮುಖ ಗುರುತಿಸುವಿಕೆ ಸಿದ್ಧಗೊಳ್ಳುತ್ತಿದೆ...",
-      masterBannerTitle: "👑 ಮಾಸ್ಟರ್ ಪ್ಲಾನ್ — ಪ್ರಾಂಶುಪಾಲರು ID & ಪರ್ಮಿಷನ್",
-      masterShowList: "📋 ID ಪಟ್ಟಿ ನೋಡಿ",
-      masterHideList: "🙈 ID ಪಟ್ಟಿ ಮುಚ್ಚಿ",
-      masterApproveOkBtn: "✅ ಪರ್ಮಿಷನ್ ಕೊಡಿ (OK)",
-      masterApprovedBadge: "✅ ಪರ್ಮಿಷನ್ ನೀಡಲಾಗಿದೆ",
-      masterPendingBadge: "❌ ಪರ್ಮಿಷನ್ ಬಾಕಿ ಇದೆ",
-      masterReqBadge: "📩 ನ್ಯೂ ಪರ್ಮಿಷನ್ ಕೇಳಿದ್ದಾರೆ",
-      masterNoPrincipals: "ಯಾವುದೇ ಪ್ರಾಂಶುಪಾಲರು ಇನ್ನೂ ಲಾಗಿನ್ ಆಗಿಲ್ಲ.",
       parentAudioTitle: "🔊 ಪೋಷಕರ ಆಡಿಯೋ ಸಂದೇಶ",
       replayAudioBtn: "🔊 ಮತ್ತೆ ಆಡಿಯೋದಲ್ಲಿ ಕೇಳಿ",
       homeTitle: "🙏 ಶಿಕ್ಷಕರು ದೇವರು",
@@ -1490,10 +1464,9 @@
       lblSchoolPlain: "ಶಾಲೆ",
       submitGet4Id: "✅ ಸಲ್ಲಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
       permNeededTitle: "🔒 ಮೆಂಬರ್‌ಶಿಪ್ / ನ್ಯೂ ಪರ್ಮಿಷನ್ ಅಗತ್ಯವಿದೆ",
-      redNoPermissionMsg: "ನಿಮಗೆ ಇನ್ನ ಪರ್ಮಿಷನನ್ನು ಕೊಟ್ಟಿಲ್ಲ ಈಗಲೇ ಲಾಗಿನ್ ಆಗಿದ್ದೀರಿ. ಈ ಶಿಕ್ಷಕರು ದೇವರು ಕಂಪನಿಗೆ ನೀವು ಕಾಲ್ ಮಾಡಿ ತಿಳಿಸಿ ಅಥವಾ ಅವರು ಕಾಲ್ ಮಾಡುತ್ತಾರೆ ಅವಾಗ ನಿಮಗೆ ಪರ್ಮಿಷನ್ ಕೊಡುತ್ತಾರೆ.",
+      redNoPermissionMsg: "ನಿಮಗೆ ಇನ್ನ ಪರ್ಮಿಷನನ್ನು ಕೊಟ್ಟಿಲ್ಲ ಈಗಲೇ ಲಾಗಿನ್ ಆಗಿದ್ದೀರಿ (ಅಥವಾ ನಿಮ್ಮ ಅವಧಿ ಮುಗಿದಿದೆ). ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಪರ್ಮಿಷನ್ ಕೊಟ್ಟ ನಂತರವೇ ಮುಂದುವರಿಯುತ್ತದೆ.",
       greenPermissionGrantedMsg: "ನಿಮಗೆ ಪರ್ಮಿಷನ್ ಕೊಟ್ಟಿದ್ದಾರೆ ಈಗ ನೀವು ಎಲ್ಲರಿಗೂ ಸೇರಿಸಿ ವರ್ಕ್ ಅನ್ನು ಮಾಡಿ.",
       reqNewPermBtn: "📩 ನ್ಯೂ ಪರ್ಮಿಷನ್ ಕೇಳಿ (Request New Permission)",
-      grantMasterPermBtn: "✅ ಮಾಸ್ಟರ್ ಪರ್ಮಿಷನ್ ಕೊಡಿ (Grant Permission)",
       logoutBtn: "🚪 ಲಾಗ್ ಔಟ್",
       tabTeachers: "👩‍🏫 ಶಿಕ್ಷಕರು",
       tabDrivers: "🚌 ಚಾಲಕರು",
@@ -1574,6 +1547,7 @@
       closeBtn: "ಮುಚ್ಚಿ",
       officeModalTitle: "📞 ಆಫೀಸ್ & ಪ್ಲಾನ್ ಆಯ್ಕೆಗಳು",
       demo1WkBtn: "🧪 1 ವಾರ ಡೆಮೋ ಚೆಕ್ ಮಾಡಿ",
+      plan1MoBtn: "📅 1 ತಿಂಗಳು — ಕರೆ ಮಾಡಿ",
       plan3MoBtn: "📅 3 ತಿಂಗಳು — ಕರೆ ಮಾಡಿ",
       plan6MoBtn: "📅 6 ತಿಂಗಳು — ಕರೆ ಮಾಡಿ",
       plan1YrBtn: "📅 1 ವರ್ಷ — ಕರೆ ಮಾಡಿ",
@@ -1593,14 +1567,6 @@
       welcomeVoice: "Welcome Voice",
       welcomeVoiceHear: "Listen to Welcome Voice",
       aiLoading: "🤖 AI Face Recognition Loading...",
-      masterBannerTitle: "👑 Master Plan — Principal IDs & Permission",
-      masterShowList: "📋 Show ID List",
-      masterHideList: "🙈 Hide ID List",
-      masterApproveOkBtn: "✅ Grant Permission (OK)",
-      masterApprovedBadge: "✅ Permission Granted",
-      masterPendingBadge: "❌ Permission Pending",
-      masterReqBadge: "📩 New Permission Requested",
-      masterNoPrincipals: "No principal has logged in yet.",
       parentAudioTitle: "🔊 Parent Audio Message",
       replayAudioBtn: "🔊 Listen Again in Audio",
       homeTitle: "🙏 Shikshakaru Devaru",
@@ -1659,10 +1625,9 @@
       lblSchoolPlain: "School",
       submitGet4Id: "✅ Submit & Get 4-Digit ID",
       permNeededTitle: "🔒 Membership / New Permission Required",
-      redNoPermissionMsg: "You have not been given permission yet and just logged in. Please call Shikshakaru Devaru company or they will call you, and then permission will be granted.",
+      redNoPermissionMsg: "Permission has not been granted yet (or your duration expired). It unlocks once granted from the Master Panel.",
       greenPermissionGrantedMsg: "Permission has been granted to you. Now you can add everyone and do the work.",
       reqNewPermBtn: "📩 Request New Permission",
-      grantMasterPermBtn: "✅ Grant Master Permission",
       logoutBtn: "🚪 Logout",
       tabTeachers: "👩‍🏫 Teachers",
       tabDrivers: "🚌 Drivers",
@@ -1743,6 +1708,7 @@
       closeBtn: "Close",
       officeModalTitle: "📞 Office & Plan Options",
       demo1WkBtn: "🧪 Check 1 Week Demo",
+      plan1MoBtn: "📅 1 Month — Call Now",
       plan3MoBtn: "📅 3 Months — Call Now",
       plan6MoBtn: "📅 6 Months — Call Now",
       plan1YrBtn: "📅 1 Year — Call Now",
@@ -1760,7 +1726,6 @@
       lang: "kn",
       lastDayKey: getTodayKey(),
       lastMorning9ResetKey: "",
-      masterListVisible: true,
       session: {
         screen: "home",
         principalId: null,
@@ -1811,6 +1776,35 @@
     return d;
   }
 
+  /* ==================== MASTER PANEL LINK & DURATION EXPIRY CHECK ==================== */
+  function isSchoolPermissionActive(school) {
+    if (!school || !school.membershipApproved) return false;
+    if (!school.permissionExpiresAt) return true;
+    return Date.now() <= Number(school.permissionExpiresAt);
+  }
+
+  function syncMasterPanelState(d) {
+    let changed = false;
+    if (Array.isArray(d.schools)) {
+      d.schools.forEach(s => {
+        if (s.membershipApproved && s.permissionExpiresAt && Date.now() > Number(s.permissionExpiresAt)) {
+          s.membershipApproved = false;
+          changed = true;
+        }
+      });
+    }
+    if (d.session?.principalId && Array.isArray(d.deletedCodes) && d.deletedCodes.includes(d.session.principalId)) {
+      d.session.principalId = null;
+      d.session.principalUnlocked = false;
+      changed = true;
+    }
+    if (d.session?.teacherId && Array.isArray(d.deletedCodes) && d.deletedCodes.includes(d.session.teacherId)) {
+      d.session.teacherId = null;
+      changed = true;
+    }
+    return changed;
+  }
+
   function loadData() {
     try {
       const raw = localStorage.getItem(DB_KEY) || localStorage.getItem("SHIKSHAKARU_DEVARU_V14_SAFE");
@@ -1820,6 +1814,9 @@
         return d;
       }
       const merged = enforceFiveYearRetention({ ...defaultData(), ...JSON.parse(raw) });
+      if (syncMasterPanelState(merged)) {
+        saveData(merged);
+      }
       return merged;
     } catch {
       return defaultData();
@@ -1860,7 +1857,16 @@
   let pendingYearPdfHandler = null;
   let deferredInstallPrompt = null;
 
-  /* ==================== INSTALL BUTTON VISIBILITY (ONLY IF NOT INSTALLED) ==================== */
+  /* Live sync whenever Master Panel updates localStorage */
+  window.addEventListener("storage", (e) => {
+    if (e.key === DB_KEY || e.key === "SHIKSHAKARU_DEVARU_V14_SAFE") {
+      appData = loadData();
+      window.appData = appData;
+      renderScreen(appData.session.screen || "home", false);
+      renderDirectParentHomeworks();
+    }
+  });
+
   function isAppAlreadyInstalled() {
     return (
       window.matchMedia("(display-mode: standalone)").matches ||
@@ -1967,6 +1973,9 @@
     document.getElementById("liveClockDay").textContent = formatDayText(now);
 
     enforceFiveYearRetention(appData);
+    if (syncMasterPanelState(appData)) {
+      saveData(appData);
+    }
 
     if (appData.lastDayKey !== today) {
       appData.lastDayKey = today;
@@ -1976,7 +1985,6 @@
       if (appData.session.principalId && appData.session.principalUnlocked) renderPrincipalDashboard();
       if (appData.session.teacherId) renderTeacherStudentDash();
       renderDirectParentHomeworks();
-      renderMasterPrincipalsBanner();
       showToast(appData.lang === "en" ? "Midnight 12:00 AM Auto Reset Completed!" : "ರಾತ್ರಿ 12:00 ಗಂಟೆಯ ಆಟೋ ರೀಸ್ಟಾರ್ಟ್ ಪೂರ್ಣವಾಗಿದೆ!");
     }
 
@@ -1999,7 +2007,6 @@
     window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
   }
 
-  /* ==================== VOICE FINISHES FIRST THEN WHATSAPP ==================== */
   function speakTextAndThen(msg, onDone = null) {
     if (!("speechSynthesis" in window)) {
       if (onDone) onDone();
@@ -2093,6 +2100,8 @@
   }
 
   function renderScreen(scr, saveSession = true) {
+    appData = loadData();
+    window.appData = appData;
     if (saveSession) {
       appData.session.screen = scr;
       saveData(appData);
@@ -2112,7 +2121,7 @@
         return;
       }
       const school = appData.schools.find(s => s.id === appData.session.principalId);
-      if (school && !school.membershipApproved) {
+      if (school && !isSchoolPermissionActive(school)) {
         renderPrincipalDashboard();
         document.getElementById("view-principalTeachers").classList.add("hidden");
         return;
@@ -2163,7 +2172,6 @@
     toggleGuardianField("drvGender", "drvGuardianLabel", "drvGuardian");
     toggleGuardianField("wrkGender", "wrkGuardianLabel", "wrkGuardian");
     toggleGuardianField("tchGender", "tchGuardianLabel", "tchGuardian");
-    renderMasterPrincipalsBanner();
   }
 
   function toggleLanguage() {
@@ -2176,78 +2184,6 @@
     const msg = appData.lang === "en" ? "English language & voice enabled" : "ಕನ್ನಡ ಭಾಷೆ ಮತ್ತು ಧ್ವನಿ ಸಕ್ರಿಯವಾಗಿದೆ";
     showToast(msg);
     speakTextAndThen(msg);
-  }
-
-  /* ==================== MASTER BANNER: PRINCIPAL IDs & PERMISSION OK ==================== */
-  function toggleMasterBannerList() {
-    appData.masterListVisible = !appData.masterListVisible;
-    saveData(appData);
-    renderMasterPrincipalsBanner();
-  }
-
-  function approvePrincipalFromMaster(schoolId) {
-    const school = appData.schools.find(s => s.id === schoolId);
-    if (!school) return;
-    school.membershipApproved = true;
-    school.permissionRequested = false;
-    saveData(appData);
-    renderMasterPrincipalsBanner();
-    if (appData.session.principalId === schoolId && appData.session.principalUnlocked) {
-      renderPrincipalDashboard();
-    }
-    const doneMsg = appData.lang === "en"
-      ? `Permission granted to ${school.principalName} (ID: ${school.id}). You can now work with everyone.`
-      : `ನಿಮಗೆ ಪರ್ಮಿಷನ್ ಕೊಟ್ಟಿದ್ದಾರೆ ಈಗ ನೀವು ಎಲ್ಲರಿಗೂ ಸೇರಿಸಿ ವರ್ಕ್ ಅನ್ನು ಮಾಡಿ (${school.principalName} • ID: ${school.id}).`;
-    showToast(doneMsg);
-    speakTextAndThen(doneMsg);
-  }
-
-  function renderMasterPrincipalsBanner() {
-    const dict = I18N[appData.lang] || I18N.kn;
-    const toggleBtn = document.getElementById("masterBannerToggleBtn");
-    const box = document.getElementById("masterPrincipalsListBox");
-    if (!box || !toggleBtn) return;
-
-    toggleBtn.textContent = appData.masterListVisible ? dict.masterHideList : dict.masterShowList;
-    if (!appData.masterListVisible) {
-      box.innerHTML = "";
-      return;
-    }
-
-    if (!appData.schools.length) {
-      box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">${dict.masterNoPrincipals}</p>`;
-      return;
-    }
-
-    box.innerHTML = appData.schools.map(s => {
-      const statusBadge = s.membershipApproved
-        ? `<span class="badge badge-ok">${dict.masterApprovedBadge}</span>`
-        : (s.permissionRequested
-          ? `<span class="badge" style="background:#fef3c7; color:#92400e;">${dict.masterReqBadge}</span>`
-          : `<span class="badge badge-err">${dict.masterPendingBadge}</span>`);
-
-      return `
-        <div class="list-row" style="background:#ffffff;">
-          <div style="display:flex; align-items:center; gap:9px;">
-            <img src="${s.photo || ''}" class="avatar-sm" />
-            <div>
-              <span class="id-chip">🆔 ${s.id}</span>
-              <strong style="margin-left:5px;">${s.principalName || "-"}</strong>
-              ${statusBadge}
-              <div style="font-size:0.74rem; color:var(--muted);">
-                ${s.schoolName || "-"} • ${s.village || "-"}, ${s.district || "-"} • 📞 ${s.mobile || "-"}
-              </div>
-            </div>
-          </div>
-          <div>
-            ${s.membershipApproved
-              ? `<span class="badge badge-ok">OK ✔</span>`
-              : `<button type="button" class="btn btn-green" style="padding:7px 12px; font-size:0.76rem;" onclick="approvePrincipalFromMaster('${s.id}')">${dict.masterApproveOkBtn}</button>`
-            }
-          </div>
-        </div>
-      `;
-    }).join("");
   }
 
   function voiceFill(inputId) {
@@ -2578,6 +2514,8 @@
   }
 
   function openPrincipalEntryGate() {
+    appData = loadData();
+    window.appData = appData;
     appData.session.principalUnlocked = false;
     saveData(appData);
     openScreen("principal");
@@ -2603,6 +2541,8 @@
 
   function verifyPrincipalPinGate(e) {
     e.preventDefault();
+    appData = loadData();
+    window.appData = appData;
     const code = document.getElementById("pGateCodeInput").value.trim();
     if (appData.deletedCodes.includes(code)) {
       showToast("❌ ಈ ID ಡಿಲೀಟ್ ಆಗಿದೆ — ವರ್ಕ್ ಆಗುವುದಿಲ್ಲ!");
@@ -2653,13 +2593,14 @@
       photo: authSnapPhoto,
       faceSig: authFaceSig,
       membershipApproved: false,
-      permissionRequested: false
+      permissionRequested: false,
+      permissionMonths: null,
+      permissionExpiresAt: null
     };
     appData.schools.push(school);
     appData.session.principalId = id;
     appData.session.principalUnlocked = true;
     saveData(appData);
-    renderMasterPrincipalsBanner();
     stopActiveCam();
     authSnapPhoto = "";
     authFaceSig = null;
@@ -2671,6 +2612,8 @@
 
   function submitOldPrincipalLogin(e) {
     e.preventDefault();
+    appData = loadData();
+    window.appData = appData;
     const pid = document.getElementById("pOldIdInput").value.trim();
     if (appData.deletedCodes.includes(pid)) {
       showToast("❌ ಈ ID ಡಿಲೀಟ್ ಆಗಿದೆ — ವರ್ಕ್ ಆಗುವುದಿಲ್ಲ!");
@@ -2681,23 +2624,17 @@
     appData.session.principalId = school.id;
     appData.session.principalUnlocked = true;
     saveData(appData);
-    renderMasterPrincipalsBanner();
     renderPrincipalDashboard();
   }
 
   function requestNewPermissionForSchool() {
+    appData = loadData();
+    window.appData = appData;
     const school = appData.schools.find(s => s.id === appData.session.principalId);
     if (!school) return;
     school.permissionRequested = true;
     saveData(appData);
-    renderMasterPrincipalsBanner();
     showToast(`📩 ${school.schoolName} (ID: ${school.id}) ಶಾಲೆಗೆ ನ್ಯೂ ಪರ್ಮಿಷನ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!`);
-  }
-
-  function grantMasterPermissionForSchool() {
-    const school = appData.schools.find(s => s.id === appData.session.principalId);
-    if (!school) return;
-    approvePrincipalFromMaster(school.id);
   }
 
   function logoutPrincipal() {
@@ -2722,7 +2659,19 @@
     });
   }
 
+  function formatDurationLabel(school) {
+    if (!school.permissionMonths) return "";
+    const expStr = school.permissionExpiresAt
+      ? new Date(Number(school.permissionExpiresAt)).toLocaleDateString(appData.lang === "en" ? "en-IN" : "kn-IN")
+      : "";
+    return appData.lang === "en"
+      ? ` (${school.permissionMonths} Mo${expStr ? " • Valid till " + expStr : ""})`
+      : ` (${school.permissionMonths} ತಿಂಗಳು${expStr ? " • " + expStr + " ವರೆಗೆ" : ""})`;
+  }
+
   function renderPrincipalDashboard() {
+    appData = loadData();
+    window.appData = appData;
     const school = appData.schools.find(s => s.id === appData.session.principalId);
     if (!school) {
       appData.session.principalId = null;
@@ -2737,7 +2686,12 @@
     document.getElementById("pNewLoginBox").classList.add("hidden");
     document.getElementById("pOldLoginBox").classList.add("hidden");
 
-    if (!school.membershipApproved) {
+    const activePerm = isSchoolPermissionActive(school);
+    if (!activePerm) {
+      if (school.membershipApproved) {
+        school.membershipApproved = false;
+        saveData(appData);
+      }
       document.getElementById("pDashBox").classList.add("hidden");
       document.getElementById("pMembershipGateBox").classList.remove("hidden");
       document.getElementById("pGateSchoolName").textContent = school.schoolName;
@@ -2755,8 +2709,8 @@
       ? `Principal: ${school.principalName} • ${school.village}, ${school.taluk}, ${school.district}`
       : `ಪ್ರಾಂಶುಪಾಲರು / Principal: ${school.principalName} • ${school.village}, ${school.taluk}, ${school.district}`;
     document.getElementById("pPlanBadgeText").textContent = appData.lang === "en"
-      ? `✅ Master Permission & 4-Digit Code Active`
-      : `✅ ಮಾಸ್ಟರ್ ಪರ್ಮಿಷನ್ & 4-ಡಿಜಿಟ್ ಕೋಡ್ ಸಕ್ರಿಯ`;
+      ? `✅ Master Permission Active${formatDurationLabel(school)}`
+      : `✅ ಮಾಸ್ಟರ್ ಪರ್ಮಿಷನ್ ಸಕ್ರಿಯ${formatDurationLabel(school)}`;
     document.getElementById("pHeadPhoto").src = school.photo || "";
 
     const today = getTodayKey();
@@ -2984,7 +2938,6 @@
     document.getElementById(inputMap[role]).value = "";
   }
 
-  /* Audio completes BEFORE WhatsApp opens */
   function recordStaffAttendance(person, role) {
     const now = new Date();
     const dateStr = getTodayKey();
@@ -3144,6 +3097,8 @@
 
   function loginTeacherPanel(e) {
     e.preventDefault();
+    appData = loadData();
+    window.appData = appData;
     const tid = document.getElementById("tsTeacherIdInput").value.trim();
     if (appData.deletedCodes.includes(tid)) {
       showToast("❌ ಈ ID ಡಿಲೀಟ್ ಆಗಿದೆ — ವರ್ಕ್ ಆಗುವುದಿಲ್ಲ!");
@@ -3440,7 +3395,6 @@
     showFourId(kidId, `${kid.name} — ID ${kidId}`, kid.photo);
   }
 
-  /* Audio completes BEFORE WhatsApp opens */
   function recordKidAttendance(kid, status, customReason = "") {
     if (!kid) return;
     const now = new Date();
@@ -3492,6 +3446,7 @@
   function renderKidsList() {
     const kids = appData.students.filter(s => s.teacherId === appData.session.teacherId && !isMarkedToday(s.id));
     const box = document.getElementById("kidsListBox");
+    if (!box) return;
     if (!kids.length) {
       box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">${appData.lang === "en" ? "All students attendance completed for today." : "ಇಂದಿನ ಎಲ್ಲಾ ಮಕ್ಕಳ IDಗಳ ಹಾಜರಾತಿ ಪೂರ್ಣವಾಗಿದೆ."}</p>`;
       return;
@@ -3516,6 +3471,8 @@
   }
 
   function activateDriverGpsOk() {
+    appData = loadData();
+    window.appData = appData;
     const did = document.getElementById("liveDriverIdInput").value.trim();
     const vehNo = document.getElementById("liveVehicleNoInput").value.trim().toUpperCase();
     if (appData.deletedCodes.includes(did)) {
@@ -3581,6 +3538,8 @@
   }
 
   function openPrincipalVehicleGps() {
+    appData = loadData();
+    window.appData = appData;
     const queryVeh = document.getElementById("pSearchVehicleNo").value.trim().toUpperCase();
     if (!queryVeh) { showToast("❌ ವಾಹನ ನಂಬರ್ ಹಾಕಿ!"); return; }
     const entry = Object.values(appData.driverGps).find(g => (g.vehicleNo || "").toUpperCase() === queryVeh);
@@ -3597,6 +3556,8 @@
   }
 
   function trackVehicleFromKidSide() {
+    appData = loadData();
+    window.appData = appData;
     const queryVeh = document.getElementById("kidTrackVehicleInput").value.trim().toUpperCase();
     if (!queryVeh) { showToast("❌ ವಾಹನ ನಂಬರ್ ಹಾಕಿ!"); return; }
     const entry = Object.values(appData.driverGps).find(g => (g.vehicleNo || "").toUpperCase() === queryVeh);
