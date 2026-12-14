@@ -4,21 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#3730a3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ಶಿಕ್ಷಕರು ದೇವರು" />
   <title>ಶಿಕ್ಷಕರು ದೇವರು | Shikshakaru Devaru — School Attendance, Homework & GPS</title>
   <meta name="description" content="ಶಿಕ್ಷಕರು ದೇವರು (Shikshakaru Devaru) — ಪ್ರಾಂಶುಪಾಲರು, ಶಿಕ್ಷಕರು, ಮಕ್ಕಳು, ಪೋಷಕರು ಮತ್ತು ಚಾಲಕರಿಗಾಗಿ ಡಿಜಿಟಲ್ ಹಾಜರಾತಿ, ಹೋಮ್‌ವರ್ಕ್, PDF ವರದಿ ಮತ್ತು ಲೈವ್ GPS ಆ್ಯಪ್." />
   <meta name="keywords" content="ಶಿಕ್ಷಕರು ದೇವರು, Shikshakaru Devaru, school attendance app, teacher student attendance, kannada school app, homework pdf, live bus gps" />
   <meta name="robots" content="index, follow" />
 
-  <!-- OpenGraph & Chrome Logo Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ಶಿಕ್ಷಕರು ದೇವರು | Shikshakaru Devaru" />
   <meta property="og:description" content="ಶಿಕ್ಷಕರು ದೇವರು ಡಿಜಿಟಲ್ ಸೇವೆ — ಹಾಜರಾತಿ, ಹೋಮ್‌ವರ್ಕ್, PDF ಮತ್ತು ಲೈವ್ GPS." />
-  <meta property="og:image" content="logo.png" />
+  <meta property="og:image" content="./logo.png" />
 
-  <link rel="icon" type="image/png" sizes="512x512" href="logo.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="logo.png" />
-  <link rel="shortcut icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./logo.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./logo.png" />
+  <link rel="shortcut icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
 
   <script type="application/ld+json">
     {
@@ -28,7 +31,7 @@
       "alternateName": ["Shikshakaru Devaru", "ಶಿಕ್ಷಕರು ದೇವರು ಆ್ಯಪ್"],
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "All",
-      "image": "logo.png",
+      "image": "./logo.png",
       "inLanguage": ["kn", "en"]
     }
   </script>
@@ -67,7 +70,6 @@
       padding-bottom: 86px;
     }
 
-    /* 2-Second Splash Logo with Smooth Zoom-In */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -562,9 +564,8 @@
 </head>
 <body>
 
-<!-- 2-SECOND SPLASH LOGO -->
 <div id="splashScreen">
-  <img src="logo.png" alt="ಶಿಕ್ಷಕರು ದೇವರು (Shikshakaru Devaru)" class="splash-logo-img" onerror="this.style.display='none'" />
+  <img src="./logo.png" alt="ಶಿಕ್ಷಕರು ದೇವರು (Shikshakaru Devaru)" class="splash-logo-img" onerror="this.style.display='none'" />
   <div class="splash-title" id="splashTitleText">🌸 ಶಿಕ್ಷಕರು ದೇವರು</div>
   <div style="font-size:0.78rem; opacity:0.9; margin-top:4px;" id="splashSubText">ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ</div>
 </div>
@@ -581,7 +582,7 @@
   <div class="top-row">
     <div class="brand-header-wrap">
       <button id="backBtn" class="pill-btn hidden" onclick="goBackScreen()">⬅️ <span data-i18n="backBtn">ಹಿಂದೆ</span></button>
-      <img src="logo.png" alt="ಶಿಕ್ಷಕರು ದೇವರು ಲೋಗೋ" class="brand-header-logo" onerror="this.style.display='none'" />
+      <img src="./logo.png" alt="ಶಿಕ್ಷಕರು ದೇವರು ಲೋಗೋ" class="brand-header-logo" onerror="this.style.display='none'" />
       <div>
         <div class="brand-title" data-i18n="brandTitle">🌸 ಶಿಕ್ಷಕರು ದೇವರು</div>
         <div style="font-size:0.7rem; opacity:0.94;"><span data-i18n="welcomeStrip">ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ</span> • <span id="liveClockDay"></span></div>
@@ -760,6 +761,21 @@
       </form>
     </div>
 
+    <div id="pMembershipGateBox" class="card hidden" style="background:linear-gradient(135deg,#fffbeb,#fef2f2); border-color:#e11d48;">
+      <h2 style="color:#9f1239; border-bottom-color:#fecdd3;">🔒 ಮೆಂಬರ್‌ಶಿಪ್ / ನ್ಯೂ ಪರ್ಮಿಷನ್ ಅಗತ್ಯವಿದೆ</h2>
+      <p style="font-size:0.86rem; font-weight:800; color:#1e293b; line-height:1.55; margin-bottom:10px;">
+        ನಿಮಗೆ ಯಾವುದೇ ಮೆಂಬರ್‌ಶಿಪ್ ಅನ್ನು ಏನು ಕೊಟ್ಟಿಲ್ಲ. ನಿಮ್ಮ ಶಾಲೆಗೆ ಮೊದಲು ಆ್ಯಪ್ ಕಡೆಯಿಂದ <strong>ನ್ಯೂ ಪರ್ಮಿಷನ್ (New Permission)</strong> ಕೇಳಿ. ಅಲ್ಲಿ ನಾವು ಪರ್ಮಿಷನ್ ಕೊಟ್ಟರೆ ಇಲ್ಲಿ ಎಲ್ಲವನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ನಡೆಯುತ್ತದೆ.
+      </p>
+      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">
+        ಶಾಲೆ: <strong id="pGateSchoolName">-</strong> • ID: <strong id="pGateSchoolId">-</strong>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-amber" onclick="requestNewPermissionForSchool()">📩 ನ್ಯೂ ಪರ್ಮಿಷನ್ ಕೇಳಿ (Request New Permission)</button>
+        <button type="button" class="btn btn-green" onclick="grantMasterPermissionForSchool()">✅ ಮಾಸ್ಟರ್ ಪರ್ಮಿಷನ್ ಕೊಡಿ (Grant Permission)</button>
+        <button type="button" class="btn btn-red" onclick="logoutPrincipal()">🚪 ಲಾಗ್ ಔಟ್</button>
+      </div>
+    </div>
+
     <div id="pDashBox" class="hidden">
       <div class="mini-role-strip">
         <button type="button" class="mini-role-btn" id="btnRoleTeachers" onclick="openPrincipalTeachersPage()">👩‍🏫 ಶಿಕ್ಷಕರು</button>
@@ -796,7 +812,6 @@
         <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="cntDwToday">0</div><div class="stat-lbl">ಇಂದಿನ ಚಾಲಕ/ವರ್ಕರ್ ಹಾಜರಿ</div></div>
       </div>
 
-      <!-- DRIVERS TAB -->
       <div id="pTab-drivers" class="card hidden">
         <h2>🚌 ಚಾಲಕರು — ಹಾಜರಾತಿ & ಸೇರಿಸಲು</h2>
         <div class="two-grid">
@@ -857,7 +872,6 @@
         <div id="pDriversList"></div>
       </div>
 
-      <!-- WORKERS TAB -->
       <div id="pTab-workers" class="card hidden">
         <h2>👷‍♂️ ವರ್ಕರ್ಸ್ — ಹಾಜರಾತಿ & ಸೇರಿಸಲು</h2>
         <div class="two-grid">
@@ -917,7 +931,6 @@
         <div id="pWorkersList"></div>
       </div>
 
-      <!-- KIDS TAB UNDER PRINCIPAL -->
       <div id="pTab-kids" class="card hidden">
         <h2>🧒 ಶಾಲೆಯ ಒಟ್ಟು ಮಕ್ಕಳ ID ಪಟ್ಟಿ (ಫೋಟೋ, ಹೆಸರು, ಊರು, ಜಿಲ್ಲೆ, PDF & ಡಿಲೀಟ್)</h2>
         <div id="pKidsList"></div>
@@ -1110,7 +1123,7 @@
       </div>
 
       <div class="card">
-        <h2>📋 ಮಕ್ಕಳ ID ಪಟ್ಟಿ (ಹಾಜರಾತಿ ಆದವರು ಮಾಯವಾಗುತ್ತಾರೆ), ರಜೆ ಕಾರಣ & ವರ್ಷದ PDF</h2>
+        <h2>📋 ಮಕ್ಕಳ ID ಪಟ್ಟಿ (ಹಾಜರಾತಿ ಆದವರು ಮಾಯವಾಗುತ್ತಾರೆ), ರಜೆ ಕಾರಣ & 5 ವರ್ಷದ PDF</h2>
         <div id="kidsListBox"></div>
       </div>
     </div>
@@ -1170,7 +1183,6 @@
 
 <button type="button" class="wa-corner-share" title="ಲಿಂಕ್ ಶೇರ್ ಮಾಡಿ" onclick="shareAppLink()">💬</button>
 
-<!-- Principal Vehicle GPS Lookup Modal -->
 <div id="vehicleGpsModal" class="modal-bg hidden">
   <div class="modal-card">
     <h3 style="color:#312e81; margin-bottom:6px;">🚗 ವಾಹನ ಲೊಕೇಶನ್ (ಗೂಗಲ್ GPS)</h3>
@@ -1183,7 +1195,6 @@
   </div>
 </div>
 
-<!-- Office Demo & Plans Modal -->
 <div id="officePlanModal" class="modal-bg hidden">
   <div class="modal-card">
     <h3 style="color:#312e81; margin-bottom:6px;">📞 ಆಫೀಸ್ & ಪ್ಲಾನ್ ಆಯ್ಕೆಗಳು</h3>
@@ -1197,16 +1208,15 @@
   </div>
 </div>
 
-<!-- 5-Year PDF Selection Modal -->
 <div id="yearPdfModal" class="modal-bg hidden">
   <div class="modal-card">
-    <h3 style="color:#312e81; margin-bottom:6px;">📅 ವರ್ಷ ಆಯ್ಕೆ ಮಾಡಿ (PDF ಡೌನ್‌ಲೋಡ್)</h3>
+    <h3 style="color:#312e81; margin-bottom:6px;">📅 ಯಾವ ವರ್ಷದ PDF ಬೇಕು ಆಯ್ಕೆ ಮಾಡಿ</h3>
+    <p style="font-size:0.75rem; color:var(--muted); margin-bottom:8px;">5 ವರ್ಷದೊಳಗಿನ ದಾಖಲೆಗಳು ಲಭ್ಯವಿವೆ</p>
     <div id="yearPdfButtonsBox" style="display:flex; flex-direction:column; gap:8px;"></div>
     <button type="button" class="btn btn-dark" style="width:100%; margin-top:12px;" onclick="closeYearPdfModal()">ಮುಚ್ಚಿ</button>
   </div>
 </div>
 
-<!-- Custom In-App Action / Selection Modal -->
 <div id="actionPickerModal" class="modal-bg hidden">
   <div class="modal-card">
     <h3 id="actionPickerTitle" style="color:#312e81; margin-bottom:10px;">ಆಯ್ಕೆ ಮಾಡಿ</h3>
@@ -1215,7 +1225,6 @@
   </div>
 </div>
 
-<!-- 4-Digit ID + Photo Modal -->
 <div id="fourIdModal" class="modal-bg hidden">
   <div class="modal-card">
     <div style="font-size:1.6rem;">🎉</div>
@@ -1357,7 +1366,7 @@
 
 <script>
   const SUPPORT_PHONE = "8105010768";
-  const DB_KEY = "SHIKSHAKARU_DEVARU_V14_SAFE";
+  const DB_KEY = "SHIKSHAKARU_DEVARU_V15_5YR";
 
   const I18N = {
     kn: {
@@ -1476,15 +1485,29 @@
     });
   }
 
+  function enforceFiveYearRetention(d) {
+    const currYear = new Date().getFullYear();
+    const minYear = currYear - 4;
+    if (Array.isArray(d.attendanceLogs)) {
+      d.attendanceLogs = d.attendanceLogs.filter(a => {
+        if (!a || !a.date) return false;
+        const yr = parseInt(String(a.date).slice(0, 4), 10);
+        return !isNaN(yr) && yr >= minYear && yr <= currYear + 1;
+      });
+    }
+    return d;
+  }
+
   function loadData() {
     try {
-      const raw = localStorage.getItem(DB_KEY) || localStorage.getItem("SHIKSHAKARU_DEVARU_V13");
+      const raw = localStorage.getItem(DB_KEY) || localStorage.getItem("SHIKSHAKARU_DEVARU_V14_SAFE");
       if (!raw) {
         const d = defaultData();
         saveData(d);
         return d;
       }
-      return { ...defaultData(), ...JSON.parse(raw) };
+      const merged = enforceFiveYearRetention({ ...defaultData(), ...JSON.parse(raw) });
+      return merged;
     } catch {
       return defaultData();
     }
@@ -1492,12 +1515,12 @@
 
   function saveData(d) {
     try {
-      d.attendanceLogs = (d.attendanceLogs || []).slice(-1200);
+      enforceFiveYearRetention(d);
       d.homeworks = (d.homeworks || []).slice(-20);
       localStorage.setItem(DB_KEY, JSON.stringify(d));
     } catch {
       try {
-        d.attendanceLogs = (d.attendanceLogs || []).slice(-300);
+        enforceFiveYearRetention(d);
         d.homeworks = (d.homeworks || []).slice(-8);
         localStorage.setItem(DB_KEY, JSON.stringify(d));
       } catch {}
@@ -1523,40 +1546,37 @@
   let pendingYearPdfHandler = null;
   let deferredInstallPrompt = null;
 
-  /* PWA Manifest & Install Prompt */
-  (function setupPwaManifest() {
-    try {
-      const manifest = {
-        name: "ಶಿಕ್ಷಕರು ದೇವರು (Shikshakaru Devaru)",
-        short_name: "ಶಿಕ್ಷಕರು ದೇವರು",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#3730a3",
-        theme_color: "#3730a3",
-        icons: [
-          { src: "logo.png", sizes: "512x512", type: "image/png" },
-          { src: "logo.png", sizes: "192x192", type: "image/png" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    } catch {}
-  })();
+  /* ==================== PWA HOME SCREEN INSTALL SETUP ==================== */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    document.getElementById("installAppBtn").classList.remove("hidden");
+    const btn = document.getElementById("installAppBtn");
+    if (btn) btn.classList.remove("hidden");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    const doneMsg = appData.lang === "en"
+      ? "App installed — Added to Home screen!"
+      : "App installed — ಮೊಬೈಲ್ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಆ್ಯಪ್ ಸಿದ್ಧವಾಗಿದೆ!";
+    showToast(doneMsg);
+    speakTextAndThen(doneMsg);
   });
 
   async function triggerInstallPrompt() {
     if (deferredInstallPrompt) {
       deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
+      const choice = await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
+      if (choice && choice.outcome === "accepted") {
+        showToast("📲 Installing ಶಿಕ್ಷಕರು ದೇವರು...");
+      }
     } else {
       showToast(appData.lang === "en"
         ? "Tap Chrome menu (⋮) → Add to Home screen / Install App"
@@ -1564,7 +1584,6 @@
     }
   }
 
-  /* 2-Second Splash Dismissal */
   window.addEventListener("load", () => {
     applyLanguageUi();
     setTimeout(() => {
@@ -1604,11 +1623,12 @@
     window.location.href = `tel:${SUPPORT_PHONE}`;
   }
 
-  /* Midnight 12:00 AM Auto Restart & 9:00 AM HW Clear */
   function checkScheduledResets() {
     const now = new Date();
     const today = getTodayKey();
     document.getElementById("liveClockDay").textContent = formatDayText(now);
+
+    enforceFiveYearRetention(appData);
 
     if (appData.lastDayKey !== today) {
       appData.lastDayKey = today;
@@ -1637,7 +1657,7 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3600);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
   }
 
   function speakTextAndThen(msg, onDone = null) {
@@ -1747,6 +1767,12 @@
       if (!appData.session.principalId || !appData.session.principalUnlocked) {
         setupPrincipalViewState();
         document.getElementById("view-principal").classList.remove("hidden");
+        document.getElementById("view-principalTeachers").classList.add("hidden");
+        return;
+      }
+      const school = appData.schools.find(s => s.id === appData.session.principalId);
+      if (school && !school.membershipApproved) {
+        renderPrincipalDashboard();
         document.getElementById("view-principalTeachers").classList.add("hidden");
         return;
       }
@@ -1990,7 +2016,6 @@
     return true;
   }
 
-  /* ==================== 5-YEAR PDF ==================== */
   function getLastFiveYears() {
     const y = new Date().getFullYear();
     return [y, y - 1, y - 2, y - 3, y - 4];
@@ -2085,7 +2110,7 @@
       ];
       const formattedLogs = logs.length
         ? logs.map(l => `ದಿನಾಂಕ: ${l.date} | ದಿನ: ${l.dayName || "-"} | ಟೈಮಿಂಗ್: ${l.time} | ಸ್ಥಿತಿ: ${l.status === "Present" ? "ಹಾಜರಿ" : "ಗೈರು"}${l.reason ? " (" + l.reason + ")" : ""}`)
-        : [`ದಿನಾಂಕ: ${getTodayKey()} | ದಾಖಲೆ ಸಿದ್ಧವಾಗಿದೆ`];
+        : [`ದಿನಾಂಕ: ${yearStr} | ${yearStr} ನೇ ವರ್ಷದ ದಾಖಲೆ ಸಿದ್ಧವಾಗಿದೆ`];
       const imgData = await createKannadaReportCanvasWithPhoto(`ಶಿಕ್ಷಕರು ದೇವರು — ${roleLabelKn} ವರದಿ (${yearStr})`, headerLines, formattedLogs.slice(0, 22), person.photo || person.selfiePhoto || "");
       doc.addImage(imgData, "JPEG", 0, 0, 210, 297);
       doc.save(`Shikshakaru_Devaru_${person.id}_${selectedYear}.pdf`);
@@ -2125,7 +2150,6 @@
     showToast("📥 ಎಲ್ಲಾ PDFಗಳು ಡೌನ್‌ಲೋಡ್ ಆಗಿವೆ!");
   }
 
-  /* ==================== PRINCIPAL AUTH + 4-DIGIT GATE ==================== */
   function openPrincipalEntryGate() {
     appData.session.principalUnlocked = false;
     saveData(appData);
@@ -2137,6 +2161,7 @@
     document.getElementById("pAuthChoiceBox").classList.add("hidden");
     document.getElementById("pNewLoginBox").classList.add("hidden");
     document.getElementById("pOldLoginBox").classList.add("hidden");
+    document.getElementById("pMembershipGateBox").classList.add("hidden");
     document.getElementById("pDashBox").classList.add("hidden");
 
     if (appData.session.principalId && !appData.session.principalUnlocked) {
@@ -2199,7 +2224,9 @@
       schoolType: document.getElementById("pNewSchoolType").value,
       schoolName: document.getElementById("pNewSchoolName").value.trim(),
       photo: authSnapPhoto,
-      faceSig: authFaceSig
+      faceSig: authFaceSig,
+      membershipApproved: false,
+      permissionRequested: false
     };
     appData.schools.push(school);
     appData.session.principalId = id;
@@ -2211,7 +2238,7 @@
     document.getElementById("pAuthSnapWrap").classList.add("hidden");
     e.target.reset();
     renderPrincipalDashboard();
-    showFourId(id, `${school.principalName} — ${school.schoolName}`, school.photo);
+    showFourId(id, `${school.principalName} — ${school.schoolName} (ನ್ಯೂ ಪರ್ಮಿಷನ್ ಅಗತ್ಯವಿದೆ)`, school.photo);
   }
 
   function submitOldPrincipalLogin(e) {
@@ -2226,6 +2253,24 @@
     appData.session.principalId = school.id;
     appData.session.principalUnlocked = true;
     saveData(appData);
+    renderPrincipalDashboard();
+  }
+
+  function requestNewPermissionForSchool() {
+    const school = appData.schools.find(s => s.id === appData.session.principalId);
+    if (!school) return;
+    school.permissionRequested = true;
+    saveData(appData);
+    showToast(`📩 ${school.schoolName} (ID: ${school.id}) ಶಾಲೆಗೆ ನ್ಯೂ ಪರ್ಮಿಷನ್ ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!`);
+  }
+
+  function grantMasterPermissionForSchool() {
+    const school = appData.schools.find(s => s.id === appData.session.principalId);
+    if (!school) return;
+    school.membershipApproved = true;
+    school.permissionRequested = false;
+    saveData(appData);
+    showToast(`✅ ${school.schoolName} (ID: ${school.id}) ಶಾಲೆಗೆ ಪರ್ಮಿಷನ್ ನೀಡಲಾಗಿದೆ!`);
     renderPrincipalDashboard();
   }
 
@@ -2261,17 +2306,27 @@
       return;
     }
 
-    populateSchoolAutoFields(school);
     document.getElementById("pPinGateBox").classList.add("hidden");
     document.getElementById("pAuthChoiceBox").classList.add("hidden");
     document.getElementById("pNewLoginBox").classList.add("hidden");
     document.getElementById("pOldLoginBox").classList.add("hidden");
+
+    if (!school.membershipApproved) {
+      document.getElementById("pDashBox").classList.add("hidden");
+      document.getElementById("pMembershipGateBox").classList.remove("hidden");
+      document.getElementById("pGateSchoolName").textContent = school.schoolName;
+      document.getElementById("pGateSchoolId").textContent = school.id;
+      return;
+    }
+
+    document.getElementById("pMembershipGateBox").classList.add("hidden");
+    populateSchoolAutoFields(school);
     document.getElementById("pDashBox").classList.remove("hidden");
 
     document.getElementById("pHeadId").textContent = school.id;
     document.getElementById("pHeadSchool").textContent = school.schoolName;
     document.getElementById("pHeadSub").textContent = `ಪ್ರಾಂಶುಪಾಲರು / Principal: ${school.principalName} • ${school.village}, ${school.taluk}, ${school.district}`;
-    document.getElementById("pPlanBadgeText").textContent = `✅ 4-ಡಿಜಿಟ್ ಕೋಡ್ ಸುರಕ್ಷಿತ ಲಾಗಿನ್ ಸಕ್ರಿಯ`;
+    document.getElementById("pPlanBadgeText").textContent = `✅ ಮಾಸ್ಟರ್ ಪರ್ಮಿಷನ್ & 4-ಡಿಜಿಟ್ ಕೋಡ್ ಸಕ್ರಿಯ`;
     document.getElementById("pHeadPhoto").src = school.photo || "";
 
     const today = getTodayKey();
@@ -2322,7 +2377,6 @@
     renderTeachersList();
   }
 
-  /* ==================== STAFF ADD & ATTENDANCE (TEACHER / DRIVER / WORKER) ==================== */
   function openPrincipalStaffForm(role) {
     stopActiveCam();
     staffSnapPhoto = "";
@@ -2651,7 +2705,6 @@
     `).join("");
   }
 
-  /* ==================== TEACHER LOGIN -> STUDENTS & HOMEWORK ==================== */
   function loginTeacherPanel(e) {
     e.preventDefault();
     const tid = document.getElementById("tsTeacherIdInput").value.trim();
@@ -3015,7 +3068,6 @@
     `).join("");
   }
 
-  /* ==================== DRIVER GPS + VEHICLE TRACKING ==================== */
   function activateDriverGpsOk() {
     const did = document.getElementById("liveDriverIdInput").value.trim();
     const vehNo = document.getElementById("liveVehicleNoInput").value.trim().toUpperCase();
