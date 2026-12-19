@@ -827,7 +827,7 @@
 
 <div id="faceConfirmModal" class="modal-bg hidden">
   <div class="modal-card">
-    <h3 style="color:#000080; margin-bottom:6px;" id="faceConfirmTitle">✅ Face Identified</h3>
+    <h3 style="color:#000080; margin-bottom:6px;" id="faceConfirmTitle">✅ Name & ID Matched</h3>
     <img id="faceConfirmPhoto" class="snap-preview-img" style="margin:6px auto; display:block;" />
     <div id="faceConfirmIdBox" class="four-id-box">0000</div>
     <p id="faceConfirmMsg" style="font-size:0.9rem; font-weight:800; color:#0f172a; margin-bottom:12px;"></p>
@@ -1006,7 +1006,7 @@
       checkIdLoginBtn: "🔍 Check ID & Login", faceRingGuide: "👤 Align Face Properly", livenessFlowText: "📷 Turn Right → Turn Left → Look at Camera → Blink & Open Eyes",
       frontCamBtn: "🤳 Front Camera", backCamBtn: "📷 Back Camera", lblName: "Name *", lblMobile: "Mobile Number *", lblGender: "Male / Female *",
       genderMale: "Male", genderFemale: "Female", lblFatherName: "Father's Name *", lblFatherOrHusband: "Father or Husband Name *",
-      lblDistrict: "District Name *", lblDistrictPlain: "District *", lblTaluk: "Taluk Name *", lblTalukPlain: "Talुक *",
+      lblDistrict: "District Name *", lblDistrictPlain: "District *", lblTaluk: "Taluk Name *", lblTalukPlain: "Taluk *",
       lblVillage: "Village Name *", lblVillagePlain: "Village *", lblClass: "Class *", lblRouteClass: "Class / Route *", lblDeptClass: "Class / Section *",
       lblSchoolType: "School Type *", schoolTypePrivate: "Private School", schoolTypeGovt: "Government School", schoolTypeAided: "Aided School", schoolTypeOther: "Residential / Other School",
       lblSchoolName: "School Name *", lblSchoolPlain: "School", submitGet4Id: "✅ Submit & Get 4-Digit ID", permNeededTitle: "🔒 Membership / New Permission Required",
@@ -1162,15 +1162,34 @@
   window.appData = appData;
   let screenHistory = [appData.session.screen || "home"];
   let activeStream = null, autoScanLoopTimer = null;
-  let attendanceCooldownMap = {}, spokenAlreadyMap = {};
+  let attendanceCooldownMap = {}, spokenAlreadyMap = {}, faceHitCounterMap = {};
   let authSnapPhoto = "", authFaceSig = null, staffSnapPhoto = "", staffFaceSig = null, kidRegSnapPhoto = "", kidRegFaceSig = null;
   let gpsWatcher = null, pendingYearPdfHandler = null, deferredInstallPrompt = null;
   let pendingFaceConfirm = null, pendingDeleteTarget = null;
 
+  // ==================== AUTOMATIC AUDIO SOUND (WEB AUDIO API) ====================
+  function playAutoBeepSound(type = "success") {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type === "success" ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(type === "success" ? 880 : 440, ctx.currentTime);
+      gain.gain.setValueAtTime(0.14, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.26);
+    } catch {}
+  }
+
   // ==================== AUTO VOICE NAME RECOGNITION STATE ====================
   let voiceRecInstance = null;
   let voiceSessionActive = false;
-  let activeVoiceContext = null; // { role, statusEl, badgeEl }
+  let activeVoiceContext = null;
   let voiceRestartTimer = null;
 
   function normalizeName(str) {
@@ -1217,29 +1236,25 @@
       pool = appData.workers.filter(p => p.schoolId === appData.session.principalId);
     }
 
-    // 1. Exact or full-substring match
-    for (const p of pool) {
+    // 1. Exact or full-name match only (prevents wrong person ID)
+    const exactMatches = pool.filter(p => {
       const n = normalizeName(p.name);
-      if (n && (spoken === n || spoken.includes(n) || n.includes(spoken))) return p;
+      return n && (spoken === n || spoken.includes(n));
+    });
+    if (exactMatches.length === 1) return exactMatches[0];
+    if (exactMatches.length > 1) {
+      exactMatches.sort((a, b) => normalizeName(b.name).length - normalizeName(a.name).length);
+      return exactMatches[0];
     }
 
-    // 2. Token overlap match (e.g., first + last name)
+    // 2. Full multi-word token match (all name words must appear)
     const spokenTokens = spoken.split(" ").filter(t => t.length >= 2);
-    let best = null, bestScore = 0;
-    for (const p of pool) {
+    const fullTokenMatches = pool.filter(p => {
       const pTokens = normalizeName(p.name).split(" ").filter(t => t.length >= 2);
-      if (!pTokens.length) continue;
-      let hits = 0;
-      for (const pt of pTokens) {
-        if (spokenTokens.some(st => st === pt || st.startsWith(pt) || pt.startsWith(st))) hits++;
-      }
-      const score = hits / pTokens.length;
-      if (score > bestScore && hits >= Math.min(2, pTokens.length)) {
-        bestScore = score;
-        best = p;
-      }
-    }
-    return best;
+      if (!pTokens.length) return false;
+      return pTokens.every(pt => spokenTokens.includes(pt));
+    });
+    return fullTokenMatches.length === 1 ? fullTokenMatches[0] : null;
   }
 
   function startVoiceNameCapture(role, statusEl, badgeEl) {
@@ -1262,7 +1277,7 @@
         rec.maxAlternatives = 3;
 
         rec.onstart = () => {
-          setVoiceBadge(badgeEl, appData.lang === "kn" ? "🎤 ಹೆಸರು ಕೇಳುತ್ತಿದೆ..." : (appData.lang === "hi" ? "🎤 नाम सुन रहा है..." : "🎤 Listening for name..."), true);
+          setVoiceBadge(badgeEl, appData.lang === "kn" ? "🎤 ಹೆಸರು ಕೇಳುತ್ತಿದೆ..." : (appData.lang === "hi" ? "🎤 नाम सुन रहा है..." : "🎤 Listening for full name..."), true);
         };
 
         rec.onresult = (event) => {
@@ -1272,14 +1287,16 @@
 
           const matched = findPersonBySpokenName(transcript, role);
           if (matched) {
+            playAutoBeepSound("success");
             if (isMarkedToday(matched.id)) {
               speakAlreadyMarkedOnce(matched, statusEl);
             } else if (canAutoTriggerPerson(matched.id)) {
-              if (role === "STUDENT") recordKidAttendance(matched, "Present", statusEl);
-              else recordStaffAttendance(matched, role, statusEl);
+              // Show ONLY the ID matching the spoken name, then mark attendance
+              openFaceConfirmModal(matched, role, statusEl, true);
             }
           } else {
-            showToast(appData.lang === "kn" ? `⚠️ "${alts[0]}" ಹೆಸರು ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ` : `⚠️ "${alts[0]}" not found`);
+            playAutoBeepSound("error");
+            showToast(appData.lang === "kn" ? `⚠️ "${alts[0]}" ಪೂರ್ಣ ಹೆಸರು ಹೊಂದಿಲ್ಲ` : `⚠️ Full name "${alts[0]}" not matched`);
           }
         };
 
@@ -1321,12 +1338,11 @@
     return appData.attendanceLogs.some(a => a.personId === personId && a.date === today);
   }
 
-  function playWelcomeVoiceOnly() { speakTextAndThen(getDict().welcomeAudioMsg || I18N.en.welcomeAudioMsg); }
+  function playWelcomeVoiceOnly() { playAutoBeepSound("success"); speakTextAndThen(getDict().welcomeAudioMsg || I18N.en.welcomeAudioMsg); }
   function openOfficePlanModal() { document.getElementById("officePlanModal").classList.remove("hidden"); }
   function closeOfficePlanModal() { document.getElementById("officePlanModal").classList.add("hidden"); }
   function selectOfficeOption(lbl) { closeOfficePlanModal(); showToast(`📞 ${lbl}`); window.location.href = `tel:${SUPPORT_PHONE}`; }
 
-  // 12:00 AM Auto Reset + Daily Attendance Lock Reset
   function checkScheduledResets() {
     const now = new Date();
     const today = getTodayKey();
@@ -1337,6 +1353,7 @@
       appData.homeworks = [];
       attendanceCooldownMap = {};
       spokenAlreadyMap = {};
+      faceHitCounterMap = {};
       saveData(appData);
       if (appData.session.principalId && appData.session.principalUnlocked) renderPrincipalDashboard();
       if (appData.session.teacherId) renderTeacherStudentDash();
@@ -1454,7 +1471,7 @@
     if (appData.session.teacherId) renderTeacherStudentDash();
     const meta = getLangMeta(code);
     const msg = code === "kn" ? "ಕನ್ನಡ ಭಾಷೆ ಮತ್ತು ಆಡಿಯೋ ಸಕ್ರಿಯವಾಗಿದೆ" : (code === "hi" ? "हिंदी भाषा और ऑडियो सक्रिय" : `${meta.name} language & audio active`);
-    showToast(`🌐 ${msg}`); speakTextAndThen(msg);
+    showToast(`🌐 ${msg}`); playAutoBeepSound("success"); speakTextAndThen(msg);
   }
 
   function applyLanguageUi() {
@@ -1508,6 +1525,7 @@
 
   async function openCamOnVideo(videoEl, facingMode = "user") {
     stopActiveCam();
+    faceHitCounterMap = {};
     window.aiFaceHelper?.ensureEngine?.();
     try {
       activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facingMode }, width: { ideal: 480 }, height: { ideal: 360 } }, audio: false });
@@ -1571,6 +1589,7 @@
         if (aiRes.isBlinking) eyeClosedDetected = true;
         else if (eyeClosedDetected) {
           stopActiveCam();
+          playAutoBeepSound("success");
           const sigObj = { aiDescriptor: capturedDescriptor, verifiedLive: true };
           if (targetType === "PRINCIPAL") { authSnapPhoto = capturedPhoto; authFaceSig = sigObj; }
           else if (targetType === "STUDENT") { kidRegSnapPhoto = capturedPhoto; kidRegFaceSig = sigObj; }
@@ -1584,7 +1603,7 @@
     }, 480);
   }
 
-  function findBestAiFaceMatchInPool(candidates, liveAiRes, threshold = 0.88) {
+  function findBestAiFaceMatchInPool(candidates, liveAiRes, threshold = 0.94) {
     if (!liveAiRes?.hasFace || !liveAiRes.descriptor) return null;
     let bestPerson = null, bestScore = -1;
     for (const person of candidates) {
@@ -1593,7 +1612,9 @@
       const score = window.aiFaceHelper.matchAiDescriptors(savedDesc, liveAiRes.descriptor);
       if (score > bestScore) { bestScore = score; bestPerson = person; }
     }
-    return bestScore >= threshold ? bestPerson : null;
+    if (!bestPerson || bestScore < threshold) return null;
+    faceHitCounterMap[bestPerson.id] = (faceHitCounterMap[bestPerson.id] || 0) + 1;
+    return faceHitCounterMap[bestPerson.id] >= 2 ? bestPerson : null;
   }
 
   function canAutoTriggerPerson(personId) {
@@ -1616,16 +1637,19 @@
     speakTextAndThen(msg);
   }
 
-  function openFaceConfirmModal(person, role, statusEl) {
+  function openFaceConfirmModal(person, role, statusEl, fromVoice = false) {
     if (pendingFaceConfirm) return;
     pendingFaceConfirm = { person, role, statusEl };
     document.getElementById("faceConfirmPhoto").src = person.photo || person.selfiePhoto || "";
     document.getElementById("faceConfirmIdBox").textContent = person.id;
-    const msg = appData.lang === "kn" ? `ನಿಮ್ಮ ಹೆಸರು ${person.name}, ಐಡಿ ${person.id}. ಹೌದು ಎಂದರೆ ಹಾಜರಾತಿ ಹಾಕಲಾಗುತ್ತದೆ.`
-      : (appData.lang === "hi" ? `आपका नाम ${person.name}, ID ${person.id}। हाँ दबाने पर हाजिरी लग जाएगी।`
-      : `Your name is ${person.name}, ID ${person.id}. Press Yes to mark attendance.`);
+    const msg = appData.lang === "kn"
+      ? `${fromVoice ? "ಹೆಸರಿನ ಪ್ರಕಾರ ID: " : ""}ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು ${person.name}, ಐಡಿ ${person.id}. ಹೌದು ಎಂದರೆ ಹಾಜರಾತಿ ಹಾಕಲಾಗುತ್ತದೆ.`
+      : (appData.lang === "hi"
+      ? `${fromVoice ? "नाम के अनुसार ID: " : ""}आपका पूरा नाम ${person.name}, ID ${person.id}।`
+      : `${fromVoice ? "Matched Name ID: " : ""}Your full name is ${person.name}, ID ${person.id}. Press Yes to mark attendance.`);
     document.getElementById("faceConfirmMsg").textContent = msg;
     document.getElementById("faceConfirmModal").classList.remove("hidden");
+    playAutoBeepSound("success");
     speakTextAndThen(msg);
   }
 
@@ -1633,6 +1657,7 @@
     if (!pendingFaceConfirm) return;
     const { person, role, statusEl } = pendingFaceConfirm;
     pendingFaceConfirm = null;
+    faceHitCounterMap = {};
     document.getElementById("faceConfirmModal").classList.add("hidden");
     if (role === "STUDENT") recordKidAttendance(person, "Present", statusEl);
     else recordStaffAttendance(person, role, statusEl);
@@ -1640,6 +1665,7 @@
 
   function cancelFaceAttendance() {
     pendingFaceConfirm = null;
+    faceHitCounterMap = {};
     document.getElementById("faceConfirmModal").classList.add("hidden");
     if (activeVoiceContext) startVoiceNameCapture(activeVoiceContext.role, activeVoiceContext.statusEl, activeVoiceContext.badgeEl);
   }
@@ -1853,7 +1879,7 @@
     const v = document.getElementById(cfg.vid), c = document.getElementById(cfg.can), ringEl = document.getElementById(cfg.ring), statusEl = document.getElementById(cfg.status), badgeEl = document.getElementById(cfg.badge);
     await openCamOnVideo(v, facing);
 
-    // Speak "Please tell your full name", then start auto voice capture immediately
+    playAutoBeepSound("success");
     speakTextAndThen(getDict().camSpeakPrompt, () => startVoiceNameCapture(role, statusEl, badgeEl));
 
     autoScanLoopTimer = setInterval(() => {
@@ -1862,10 +1888,10 @@
       const aiRes = window.aiFaceHelper.analyzeFrameWithAi(c);
       if (!aiRes?.hasFace) { ringEl.classList.remove("ok-ring"); return; }
       ringEl.classList.add("ok-ring");
-      const matched = findBestAiFaceMatchInPool(cfg.list.filter(p => p.schoolId === appData.session.principalId), aiRes, 0.88);
+      const matched = findBestAiFaceMatchInPool(cfg.list.filter(p => p.schoolId === appData.session.principalId), aiRes, 0.94);
       if (matched) {
         if (isMarkedToday(matched.id)) { speakAlreadyMarkedOnce(matched, statusEl); return; }
-        if (canAutoTriggerPerson(matched.id)) openFaceConfirmModal(matched, role, statusEl);
+        if (canAutoTriggerPerson(matched.id)) openFaceConfirmModal(matched, role, statusEl, false);
       }
     }, 450);
   }
@@ -1889,6 +1915,7 @@
     appData.attendanceLogs.push({ personId: person.id, schoolId: person.schoolId, role, date: dateStr, dayName, time: timeStr, status: "Present" });
     saveData(appData);
 
+    playAutoBeepSound("success");
     const fatherVal = person.fatherName || person.guardianName || "";
     const voiceMsg = appData.lang === "kn" ? `${person.name}, ${fatherVal ? "ತಂದೆ " + fatherVal + ", " : ""}ಐಡಿ ${person.id}, ಇವತ್ತು ಹಾಜರಾತಿ ಆಗಿದೆ.`
       : (appData.lang === "hi" ? `${person.name}, ${fatherVal ? "पिता " + fatherVal + ", " : ""}ID ${person.id}, आज की हाजिरी हो गई है।`
@@ -2023,7 +2050,7 @@
     if (!v || !c) return;
     await openCamOnVideo(v, facing);
 
-    // Speak "Please tell your full name", then start auto voice capture immediately
+    playAutoBeepSound("success");
     speakTextAndThen(getDict().camSpeakPrompt, () => startVoiceNameCapture("STUDENT", statusEl, badgeEl));
 
     autoScanLoopTimer = setInterval(() => {
@@ -2032,10 +2059,10 @@
       const aiRes = window.aiFaceHelper.analyzeFrameWithAi(c);
       if (!aiRes?.hasFace) { ringEl.classList.remove("ok-ring"); return; }
       ringEl.classList.add("ok-ring");
-      const matched = findBestAiFaceMatchInPool(appData.students.filter(s => s.teacherId === appData.session.teacherId), aiRes, 0.88);
+      const matched = findBestAiFaceMatchInPool(appData.students.filter(s => s.teacherId === appData.session.teacherId), aiRes, 0.94);
       if (matched) {
         if (isMarkedToday(matched.id)) { speakAlreadyMarkedOnce(matched, statusEl); return; }
-        if (canAutoTriggerPerson(matched.id)) openFaceConfirmModal(matched, "STUDENT", statusEl);
+        if (canAutoTriggerPerson(matched.id)) openFaceConfirmModal(matched, "STUDENT", statusEl, false);
       }
     }, 450);
   }
@@ -2092,6 +2119,7 @@
     saveData(appData); refreshTeacherKidsCounts(kid.teacherId); renderKidsList(); renderTeacherAttendanceKidsList();
 
     if (status === "Present") {
+      playAutoBeepSound("success");
       const voiceMsg = appData.lang === "kn" ? `${kid.name}, ತಂದೆ ${kid.fatherName || ""}, ಐಡಿ ${kid.id}, ಇವತ್ತು ಹಾಜರಾತಿ ಆಗಿದೆ.`
         : (appData.lang === "hi" ? `${kid.name}, पिता ${kid.fatherName || ""}, ID ${kid.id}, आज की हाजिरी हो गई है।`
         : `${kid.name}, father ${kid.fatherName || ""}, ID ${kid.id}, attendance marked successfully.`);
