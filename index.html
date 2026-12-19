@@ -416,6 +416,17 @@
       min-height: 22px;
     }
 
+    .voice-live-pill {
+      display: inline-block;
+      margin-top: 6px;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
     video, canvas {
       width: 100%;
       max-width: 280px;
@@ -424,7 +435,6 @@
       border: 2px solid #38bdf8;
     }
 
-    /* Indian Tricolor Flag Theme for All ID Chips & Rows */
     .id-chip {
       background: linear-gradient(180deg, #FF9933 0%, #FF9933 32%, #FFFFFF 32%, #FFFFFF 68%, #138808 68%, #138808 100%);
       border: 1.5px solid #000080;
@@ -487,6 +497,7 @@
     .badge { padding: 3px 8px; border-radius: 20px; font-size: 0.72rem; font-weight: 800; }
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-err { background: #fee2e2; color: #991b1b; }
+    .badge-reason { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
 
     .red-alert-banner {
       background: #fef2f2;
@@ -537,7 +548,6 @@
       overflow-y: auto;
     }
 
-    /* Tricolor ID Popup Box */
     .four-id-box {
       font-family: 'Courier New', monospace;
       font-size: 1.7rem;
@@ -552,7 +562,6 @@
       letter-spacing: 3px;
     }
 
-    /* Language List Grid in Modal */
     .lang-list-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -638,7 +647,7 @@
 
 <div class="container">
   <div id="aiEngineStatusStrip" style="background:#eef2ff; border:1px solid #c7d2fe; color:#312e81; padding:7px 12px; border-radius:12px; font-size:0.76rem; font-weight:800; margin-bottom:10px; text-align:center;" data-i18n="aiLoading">
-    🤖 AI Face Recognition Loading...
+    🤖 AI Face Recognition + Auto Voice Attendance Ready...
   </div>
 
   <!-- ==================== HOME SCREEN ==================== -->
@@ -837,6 +846,7 @@
         <div class="stat-card"><div class="stat-num" style="color:var(--success);" id="cntDwToday">0</div><div class="stat-lbl" data-i18n="statDwToday">Today's Driver/Worker Att.</div></div>
       </div>
 
+      <!-- DRIVERS TAB -->
       <div id="pTab-drivers" class="card hidden">
         <h2 data-i18n="driversHeading">🚌 Drivers — Attendance & Add</h2>
         <div class="two-grid">
@@ -849,6 +859,7 @@
           <video id="driverAttVideo" autoplay playsinline muted></video>
           <canvas id="driverAttCanvas" class="hidden"></canvas>
           <div id="driverAttStatus" class="face-scan-status"></div>
+          <div id="driverVoiceBadge" class="voice-live-pill hidden">🎙️ Listening...</div>
           <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
             <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startStaffAttCam('DRIVER', 'environment')" data-i18n="backCamBtn">📷 Back Camera</button>
             <button type="button" class="btn btn-indigo" style="padding:7px 11px; font-size:0.74rem;" onclick="startStaffAttCam('DRIVER', 'user')" data-i18n="frontCamBtn">🤳 Front Camera</button>
@@ -897,6 +908,7 @@
         <div id="pDriversList"></div>
       </div>
 
+      <!-- WORKERS TAB -->
       <div id="pTab-workers" class="card hidden">
         <h2 data-i18n="workersHeading">👷‍♂️ Workers — Attendance & Add</h2>
         <div class="two-grid">
@@ -909,6 +921,7 @@
           <video id="workerAttVideo" autoplay playsinline muted></video>
           <canvas id="workerAttCanvas" class="hidden"></canvas>
           <div id="workerAttStatus" class="face-scan-status"></div>
+          <div id="workerVoiceBadge" class="voice-live-pill hidden">🎙️ Listening...</div>
           <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
             <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startStaffAttCam('WORKER', 'environment')" data-i18n="backCamBtn">📷 Back Camera</button>
             <button type="button" class="btn btn-indigo" style="padding:7px 11px; font-size:0.74rem;" onclick="startStaffAttCam('WORKER', 'user')" data-i18n="frontCamBtn">🤳 Front Camera</button>
@@ -956,6 +969,7 @@
         <div id="pWorkersList"></div>
       </div>
 
+      <!-- PRINCIPAL KIDS TAB -->
       <div id="pTab-kids" class="card hidden">
         <h2 data-i18n="pKidsHeading">🧒 All Students ID List (Photo, Name, Village, Taluk, District, PDF & Delete)</h2>
         <div id="pKidsList"></div>
@@ -977,6 +991,7 @@
         <video id="teacherAttVideo" autoplay playsinline muted></video>
         <canvas id="teacherAttCanvas" class="hidden"></canvas>
         <div id="teacherAttStatus" class="face-scan-status"></div>
+        <div id="teacherVoiceBadge" class="voice-live-pill hidden">🎙️ Listening...</div>
         <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
           <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startStaffAttCam('TEACHER', 'environment')" data-i18n="backCamBtn">📷 Back Camera</button>
           <button type="button" class="btn btn-indigo" style="padding:7px 11px; font-size:0.74rem;" onclick="startStaffAttCam('TEACHER', 'user')" data-i18n="frontCamBtn">🤳 Front Camera</button>
@@ -1070,6 +1085,7 @@
           <video id="kidAttVideo" autoplay playsinline muted></video>
           <canvas id="kidAttCanvas" class="hidden"></canvas>
           <div id="kidAttStatus" class="face-scan-status"></div>
+          <div id="kidVoiceBadge" class="voice-live-pill hidden">🎙️ Listening for Name...</div>
           <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
             <button type="button" class="btn btn-indigo" style="padding:7px 11px; font-size:0.74rem;" onclick="startKidAttCam('environment')" data-i18n="backCamBtn">📷 Back Camera</button>
             <button type="button" class="btn btn-teal" style="padding:7px 11px; font-size:0.74rem;" onclick="startKidAttCam('user')" data-i18n="frontCamBtn">🤳 Front Camera</button>
@@ -1092,7 +1108,7 @@
       </div>
 
       <div id="teacherHomeworkCard" class="card hidden" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#f59e0b;">
-        <h2 style="color:#92400e; border-bottom-color:#fcd34d;" data-i18n="hwSendHeading">📚 Send Homework (Max 10 Photos — Auto Reset 12:00 AM)</h2>
+        <h2 style="color:#92400e; border-bottom-color:#fcd34d;" data-i18n="hwSendHeading">📚 Send Homework (Max 10 Photos — Auto Delete 8:00 AM)</h2>
         <div class="form-grid">
           <div class="form-group">
             <div class="label-row"><label data-i18n="hwSubjectLbl">Subject / Note *</label><button type="button" class="mic-mini" onclick="voiceFill('hwTitleInput')">🎤</button></div>
@@ -1131,7 +1147,7 @@
             <div class="form-group"><label data-i18n="lblFatherName">Father's Name *</label><input type="text" id="kFather" required /></div>
             <div class="form-group"><label data-i18n="fatherMobileLbl">Father's Mobile Number *</label><input type="tel" id="kMobile" pattern="[0-9]{10}" required /></div>
             <div class="form-group"><label data-i18n="motherNameLbl">Mother's Name *</label><input type="text" id="kMother" required /></div>
-            <div class="form-group"><label data-i18n="kidPinAutoLbl">Student PIN Code (Auto Field)</label><input type="text" id="kAutoPinField" readonly /></div>
+            <div class="form-group"><label data-i18n="kidPinAutoLbl">Student PIN Code (After OK)</label><input type="text" id="kAutoPinField" readonly placeholder="Generated after OK" /></div>
             <div class="form-group"><label data-i18n="teacherSchoolInfoLbl">Teacher Taluk / District / Village / Class</label><input type="text" id="kAutoSchoolInfo" readonly /></div>
           </div>
           <br />
@@ -1200,7 +1216,7 @@
 
 <button type="button" class="wa-corner-share" title="Share Link" onclick="shareAppLink()">💬</button>
 
-<!-- ==================== LANGUAGE SELECTION MODAL (22+ INDIAN LANGUAGES) ==================== -->
+<!-- MODALS -->
 <div id="languageModal" class="modal-bg hidden">
   <div class="modal-card">
     <h3 style="color:#312e81; margin-bottom:4px;">🌐 Select Language / ಭಾಷೆ ಆಯ್ಕೆ</h3>
@@ -1210,7 +1226,6 @@
   </div>
 </div>
 
-<!-- ==================== FACE VOICE CONFIRMATION POPUP ==================== -->
 <div id="faceConfirmModal" class="modal-bg hidden">
   <div class="modal-card">
     <h3 style="color:#000080; margin-bottom:6px;" id="faceConfirmTitle">✅ Face Identified</h3>
@@ -1224,7 +1239,6 @@
   </div>
 </div>
 
-<!-- ==================== DELETE CONFIRMATION MODAL (OK / CANCEL) ==================== -->
 <div id="deleteConfirmModal" class="modal-bg hidden">
   <div class="modal-card">
     <div style="font-size:2rem;">⚠️</div>
@@ -1324,7 +1338,7 @@
       strip.style.borderColor = "#86efac";
       strip.style.color = "#14532d";
       const l = window.appData?.lang || "en";
-      strip.textContent = l === "kn" ? "✅ AI ಮುಖ ಗುರುತಿಸುವಿಕೆ ಸಕ್ರಿಯವಾಗಿದೆ!" : (l === "hi" ? "✅ AI चेहरा पहचान सक्रिय है!" : "✅ AI Face Recognition Active!");
+      strip.textContent = l === "kn" ? "✅ AI ಮುಖ + ಆಟೋ ಧ್ವನಿ ಹಾಜರಾತಿ ಸಕ್ರಿಯ!" : (l === "hi" ? "✅ AI चेहरा + ऑटो वॉइस हाजिरी सक्रिय!" : "✅ AI Face + Auto Voice Attendance Active!");
     } catch {
       aiReady = false;
     }
@@ -1418,7 +1432,6 @@
   const SUPPORT_PHONE = "8105010768";
   const DB_KEY = "DIGITAL_NAMMA_SHALE_V16";
 
-  // All 22+ Indian Scheduled Languages + English
   const INDIAN_LANGUAGES = [
     { code: "en", name: "English", native: "English", speech: "en-IN" },
     { code: "kn", name: "Kannada", native: "ಕನ್ನಡ", speech: "kn-IN" },
@@ -1447,442 +1460,211 @@
 
   const I18N = {
     en: {
-      installBtn: "Install App",
-      callBtn: "Call Now",
-      backBtn: "Back",
-      brandTitle: "🌸 Digital Namma Shale",
-      welcomeStrip: "Welcome to Our Digital Service",
-      welcomeVoice: "Welcome Voice",
-      welcomeVoiceHear: "Listen to Welcome Voice",
-      aiLoading: "🤖 AI Face Recognition Loading...",
-      homeTitle: "🙏 Digital Namma Shale",
-      homeDesc: "Welcome to Our Digital Service — Greetings to Digital Namma Shale App",
-      rolePrincipal: "👨‍💼 Principal Login",
-      roleTeacherKid: "👩‍🏫 Teacher / Students Login",
-      roleDriver: "🚌 Driver Login & GPS",
-      roleParent: "👨‍👩‍👧 Parents (Homework & Leave)",
-      pinGateTitle: "🔐 Enter Principal PIN / 4-Digit Code",
-      fourDigitCode: "PIN / 4-Digit Code *",
-      fourDigitCodePh: "4-Digit Code",
-      fourDigitIdPh: "4-Digit ID",
-      verifyCodeBtn: "🔓 Verify Code & Continue",
-      newOrOtherIdBtn: "➕ New Login / Other ID",
-      newLoginBtn: "➕ New Login",
-      oldLoginBtn: "🔑 Old Login ID",
-      newPrincipalTitle: "➕ New Principal Login",
-      oldLoginTitle: "🔑 Login with Old ID / PIN",
-      oldPrincipalIdLbl: "4-Digit Principal ID / PIN *",
-      checkIdLoginBtn: "🔍 Check ID & Login",
-      faceRingGuide: "👤 Align Face Properly",
-      livenessFlowText: "📷 Turn Right → Turn Left → Look at Camera → Blink & Open Eyes",
-      frontCamBtn: "🤳 Front Camera",
-      backCamBtn: "📷 Back Camera",
-      lblName: "Name *",
-      lblMobile: "Mobile Number *",
-      lblGender: "Male / Female *",
-      genderMale: "Male",
-      genderFemale: "Female",
-      lblFatherName: "Father's Name *",
-      lblFatherOrHusband: "Father or Husband Name *",
-      lblDistrict: "District Name *",
-      lblDistrictPlain: "District *",
-      lblTaluk: "Taluk Name *",
-      lblTalukPlain: "Taluk *",
-      lblVillage: "Village Name *",
-      lblVillagePlain: "Village *",
-      lblClass: "Class *",
-      lblRouteClass: "Class / Route *",
-      lblDeptClass: "Class / Section *",
-      lblSchoolType: "School Type *",
-      schoolTypePrivate: "Private School",
-      schoolTypeGovt: "Government School",
-      schoolTypeAided: "Aided School",
-      schoolTypeOther: "Residential / Other School",
-      lblSchoolName: "School Name *",
-      lblSchoolPlain: "School",
-      submitGet4Id: "✅ Submit & Get 4-Digit ID",
-      permNeededTitle: "🔒 Membership / New Permission Required",
-      redNoPermissionMsg: "Permission has not been granted yet.",
+      installBtn: "Install App", callBtn: "Call Now", backBtn: "Back",
+      brandTitle: "🌸 Digital Namma Shale", welcomeStrip: "Welcome to Our Digital Service",
+      welcomeVoice: "Welcome Voice", welcomeVoiceHear: "Listen to Welcome Voice",
+      aiLoading: "🤖 AI Face Recognition + Auto Voice Attendance Ready...",
+      homeTitle: "🙏 Digital Namma Shale", homeDesc: "Welcome to Our Digital Service — Greetings to Digital Namma Shale App",
+      rolePrincipal: "👨‍💼 Principal Login", roleTeacherKid: "👩‍🏫 Teacher / Students Login",
+      roleDriver: "🚌 Driver Login & GPS", roleParent: "👨‍👩‍👧 Parents (Homework & Leave)",
+      pinGateTitle: "🔐 Enter Principal PIN / 4-Digit Code", fourDigitCode: "PIN / 4-Digit Code *",
+      fourDigitCodePh: "4-Digit Code", fourDigitIdPh: "4-Digit ID",
+      verifyCodeBtn: "🔓 Verify Code & Continue", newOrOtherIdBtn: "➕ New Login / Other ID",
+      newLoginBtn: "➕ New Login", oldLoginBtn: "🔑 Old Login ID",
+      newPrincipalTitle: "➕ New Principal Login", oldLoginTitle: "🔑 Login with Old ID / PIN",
+      oldPrincipalIdLbl: "4-Digit Principal ID / PIN *", checkIdLoginBtn: "🔍 Check ID & Login",
+      faceRingGuide: "👤 Align Face Properly", livenessFlowText: "📷 Turn Right → Turn Left → Look at Camera → Blink & Open Eyes",
+      frontCamBtn: "🤳 Front Camera", backCamBtn: "📷 Back Camera",
+      lblName: "Name *", lblMobile: "Mobile Number *", lblGender: "Male / Female *",
+      genderMale: "Male", genderFemale: "Female", lblFatherName: "Father's Name *",
+      lblFatherOrHusband: "Father or Husband Name *", lblDistrict: "District Name *",
+      lblDistrictPlain: "District *", lblTaluk: "Taluk Name *", lblTalukPlain: "Taluk *",
+      lblVillage: "Village Name *", lblVillagePlain: "Village *", lblClass: "Class *",
+      lblRouteClass: "Class / Route *", lblDeptClass: "Class / Section *",
+      lblSchoolType: "School Type *", schoolTypePrivate: "Private School",
+      schoolTypeGovt: "Government School", schoolTypeAided: "Aided School",
+      schoolTypeOther: "Residential / Other School", lblSchoolName: "School Name *",
+      lblSchoolPlain: "School", submitGet4Id: "✅ Submit & Get 4-Digit ID",
+      permNeededTitle: "🔒 Membership / New Permission Required", redNoPermissionMsg: "Permission has not been granted yet.",
       greenPermissionGrantedMsg: "Permission has been granted. You can add everyone and work.",
-      reqNewPermBtn: "📩 Request New Permission",
-      logoutBtn: "🚪 Logout",
-      tabTeachers: "👩‍🏫 Teachers",
-      tabDrivers: "🚌 Drivers",
-      tabWorkers: "👷‍♂️ Workers",
-      tabKids: "🧒 Students",
-      vehicleBtn: "🚗 Vehicle",
-      allPdfBtn: "📥 Download All PDFs",
-      statTeachersTotal: "Total Teachers",
-      statTeachersToday: "Today's Teachers Att.",
-      statKidsTotal: "Total Students",
-      statKidsToday: "Today's Students Att.",
-      statDwTotal: "Drivers & Workers",
-      statDwToday: "Today's Driver/Worker Att.",
-      statTodayPresent: "Today Present",
-      statTodayAbsent: "Today Absent",
-      driversHeading: "🚌 Drivers — Attendance & Add",
-      attDriversBtn: "📸 Mark Attendance (Drivers)",
-      addDriverBtn: "➕ Add Driver",
-      driverFaceRing: "👤 Align Driver Face",
-      driver4IdPh: "Driver 4-Digit PIN / ID",
-      drvNameLbl: "Driver Name *",
-      lblVehicleNo: "Vehicle Number *",
-      saveDriverGetId: "✅ Add Driver & Get 4-Digit ID",
-      workersHeading: "👷‍♂️ Workers — Attendance & Add",
-      attWorkersBtn: "📸 Mark Attendance (Workers)",
-      addWorkerBtn: "➕ Add Worker",
-      workerFaceRing: "👤 Align Worker Face",
-      worker4IdPh: "Worker 4-Digit PIN / ID",
-      wrkNameLbl: "Worker Name *",
-      saveWorkerGetId: "✅ Add Worker & Get 4-Digit ID",
+      reqNewPermBtn: "📩 Request New Permission", logoutBtn: "🚪 Logout",
+      tabTeachers: "👩‍🏫 Teachers", tabDrivers: "🚌 Drivers", tabWorkers: "👷‍♂️ Workers", tabKids: "🧒 Students",
+      vehicleBtn: "🚗 Vehicle", allPdfBtn: "📥 Download All PDFs",
+      statTeachersTotal: "Total Teachers", statTeachersToday: "Today's Teachers Att.",
+      statKidsTotal: "Total Students", statKidsToday: "Today's Students Att.",
+      statDwTotal: "Drivers & Workers", statDwToday: "Today's Driver/Worker Att.",
+      statTodayPresent: "Today Present", statTodayAbsent: "Today Absent",
+      driversHeading: "🚌 Drivers — Attendance & Add", attDriversBtn: "📸 Mark Attendance (Drivers)",
+      addDriverBtn: "➕ Add Driver", driverFaceRing: "👤 Align Driver Face", driver4IdPh: "Driver 4-Digit PIN / ID",
+      drvNameLbl: "Driver Name *", lblVehicleNo: "Vehicle Number *", saveDriverGetId: "✅ Add Driver & Get 4-Digit ID",
+      workersHeading: "👷‍♂️ Workers — Attendance & Add", attWorkersBtn: "📸 Mark Attendance (Workers)",
+      addWorkerBtn: "➕ Add Worker", workerFaceRing: "👤 Align Worker Face", worker4IdPh: "Worker 4-Digit PIN / ID",
+      wrkNameLbl: "Worker Name *", saveWorkerGetId: "✅ Add Worker & Get 4-Digit ID",
       pKidsHeading: "🧒 All Students ID List (Photo, Name, Village, Taluk, District, PDF & Delete)",
-      teachersSectionHeading: "👩‍🏫 Teachers Section — Attendance & Add",
-      attTeachersBtn: "📸 Mark Attendance (Teachers)",
-      addTeacherBtn: "➕ Add Teacher",
-      teacherFaceRing: "👤 Align Teacher Face",
-      teacher4IdPh: "Teacher 4-Digit PIN / ID",
-      tchNameLbl: "Teacher Name *",
-      saveTeacherGetId: "✅ Add Teacher & Get 4-Digit ID",
-      teacherLoginTitle: "👩‍🏫 Teacher Login (PIN / 4-Digit ID)",
-      teacher4IdLbl: "Teacher PIN / 4-Digit ID *",
-      loginBtn: "🔓 Login",
-      teacherChoicesTitle: "👩‍🏫 Teacher Actions",
-      markAttBtn: "📸 Mark Attendance",
-      addKidsBtn: "➕ Add Students",
-      sendHwBtn: "📚 Send Homework",
-      kidsAttTitle: "📸 Students Attendance",
-      kidFaceRing: "👤 Align Student Face",
-      absentBtn: "❌ Absent",
-      hwSendHeading: "📚 Send Homework (Max 10 Photos — Auto Reset 12:00 AM)",
-      hwSubjectLbl: "Subject / Note *",
-      hwSelectPhotosLbl: "Select Photos (Max 10) *",
-      sendHwToKidsBtn: "📤 Send Homework to Student IDs",
-      addKidHeading: "➕ Add Students",
-      kidNameLbl: "Student Name *",
-      fatherMobileLbl: "Father's Mobile Number *",
-      motherNameLbl: "Mother's Name *",
-      kidPinAutoLbl: "Student PIN Code (Auto Field)",
-      teacherSchoolInfoLbl: "Teacher Taluk / District / Village / Class",
-      saveKidGetId: "✅ Add Student & Get 4-Digit ID",
-      kidsListHeading: "📋 Students ID List, Leave Reason & 5-Yr PDF",
+      teachersSectionHeading: "👩‍🏫 Teachers Section — Attendance & Add", attTeachersBtn: "📸 Mark Attendance (Teachers)",
+      addTeacherBtn: "➕ Add Teacher", teacherFaceRing: "👤 Align Teacher Face", teacher4IdPh: "Teacher 4-Digit PIN / ID",
+      tchNameLbl: "Teacher Name *", saveTeacherGetId: "✅ Add Teacher & Get 4-Digit ID",
+      teacherLoginTitle: "👩‍🏫 Teacher Login (PIN / 4-Digit ID)", teacher4IdLbl: "Teacher PIN / 4-Digit ID *",
+      loginBtn: "🔓 Login", teacherChoicesTitle: "👩‍🏫 Teacher Actions", markAttBtn: "📸 Mark Attendance",
+      addKidsBtn: "➕ Add Students", sendHwBtn: "📚 Send Homework", kidsAttTitle: "📸 Students Attendance",
+      kidFaceRing: "👤 Align Student Face", absentBtn: "❌ Absent",
+      hwSendHeading: "📚 Send Homework (Max 10 Photos — Auto Delete 8:00 AM)",
+      hwSubjectLbl: "Subject / Note *", hwSelectPhotosLbl: "Select Photos (Max 10) *",
+      sendHwToKidsBtn: "📤 Send Homework to Student IDs", addKidHeading: "➕ Add Students",
+      kidNameLbl: "Student Name *", fatherMobileLbl: "Father's Mobile Number *", motherNameLbl: "Mother's Name *",
+      kidPinAutoLbl: "Student PIN Code (After OK)", teacherSchoolInfoLbl: "Teacher Taluk / District / Village / Class",
+      saveKidGetId: "✅ Add Student & Get 4-Digit ID", kidsListHeading: "📋 Students ID List, Leave Reason & 5-Yr PDF",
       driverGpsHeading: "🚌 Driver Login — 4-Digit PIN / ID, Vehicle No & Google GPS",
-      driver4IdLbl: "Driver 4-Digit PIN / ID *",
-      turnOnGpsBtn: "🛰️ Turn ON Google GPS",
-      parentHwHeading: "📚 Student ID — Direct Homework File & PDF",
-      parentBusHeading: "🚌 Live Vehicle Location",
-      trackVehicleBtn: "📍 See Where Vehicle Is",
-      parentLeaveHeading: "👨‍👩‍👧 Parents — Send Leave Reason",
-      kidIdLbl: "Student ID *",
-      leaveReasonLbl: "Why is child absent today? *",
-      sendLeaveReasonBtn: "📨 Send to Teacher & Student ID",
-      vehModalTitle: "🚗 Vehicle Location (Google GPS)",
-      openGoogleGpsBtn: "🛰️ Open Google GPS",
-      closeBtn: "Close",
-      cancelBtn: "Cancel",
-      officeModalTitle: "📞 Office & Plan Options",
-      demo1WkBtn: "🧪 1 Week Demo",
-      plan1MoBtn: "📅 1 Month",
-      plan3MoBtn: "📅 3 Months",
-      plan6MoBtn: "📅 6 Months",
-      plan1YrBtn: "📅 1 Year",
-      yearPdfTitle: "📅 Select PDF Language & Year",
-      pdfLangLbl: "PDF Language",
-      addedSuccessTitle: "Added!",
-      okBtn: "✅ OK",
+      driver4IdLbl: "Driver 4-Digit PIN / ID *", turnOnGpsBtn: "🛰️ Turn ON Google GPS",
+      parentHwHeading: "📚 Student ID — Direct Homework File & PDF", parentBusHeading: "🚌 Live Vehicle Location",
+      trackVehicleBtn: "📍 See Where Vehicle Is", parentLeaveHeading: "👨‍👩‍👧 Parents — Send Leave Reason",
+      kidIdLbl: "Student ID *", leaveReasonLbl: "Why is child absent today? *",
+      sendLeaveReasonBtn: "📨 Send to Teacher & Student ID", vehModalTitle: "🚗 Vehicle Location (Google GPS)",
+      openGoogleGpsBtn: "🛰️ Open Google GPS", closeBtn: "Close", cancelBtn: "Cancel",
+      officeModalTitle: "📞 Office & Plan Options", demo1WkBtn: "🧪 1 Week Demo", plan1MoBtn: "📅 1 Month",
+      plan3MoBtn: "📅 3 Months", plan6MoBtn: "📅 6 Months", plan1YrBtn: "📅 1 Year",
+      yearPdfTitle: "📅 Select PDF Language & Year", pdfLangLbl: "PDF Language",
+      addedSuccessTitle: "Added!", okBtn: "✅ OK",
       welcomeAudioMsg: "Welcome to Digital Namma Shale app. Namaskara.",
       camSpeakPrompt: "Please tell your full name."
     },
     kn: {
-      installBtn: "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
-      callBtn: "ಕರೆ ಮಾಡಿ",
-      backBtn: "ಹಿಂದೆ",
-      brandTitle: "🌸 ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ",
-      welcomeStrip: "ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ",
-      welcomeVoice: "ಸ್ವಾಗತ ಸಂದೇಶ",
-      welcomeVoiceHear: "ಸ್ವಾಗತ ಸಂದೇಶ ಕೇಳಿ",
-      aiLoading: "🤖 AI ಮುಖ ಗುರುತಿಸುವಿಕೆ ಸಿದ್ಧಗೊಳ್ಳುತ್ತಿದೆ...",
-      homeTitle: "🙏 ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ",
-      homeDesc: "ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ — ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ ಆ್ಯಪ್‌ಗೆ ನಮಸ್ಕಾರಗಳು",
-      rolePrincipal: "👨‍💼 ಪ್ರಿನ್ಸಿಪಾಲ್ / Principal ಲಾಗಿನ್",
-      roleTeacherKid: "👩‍🏫 ಶಿಕ್ಷಕರು / ಮಕ್ಕಳು ಲಾಗಿನ್",
-      roleDriver: "🚌 ಚಾಲಕರು ಲಾಗಿನ್ & GPS",
-      roleParent: "👨‍👩‍👧 ಪೋಷಕರು (ಹೋಮ್‌ವರ್ಕ್ & ರಜೆ ಕಾರಣ)",
-      pinGateTitle: "🔐 ಪ್ರಿನ್ಸಿಪಾಲ್ ಪಿನ್ / 4-ಡಿಜಿಟ್ ಕೋಡ್ ಹಾಕಿ",
-      fourDigitCode: "ಪಿನ್ ಕೋಡ್ / 4-ಡಿಜಿಟ್ ಕೋಡ್ *",
-      fourDigitCodePh: "4-ಡಿಜಿಟ್ ಕೋಡ್",
-      fourDigitIdPh: "4-ಡಿಜಿಟ್ ID",
-      verifyCodeBtn: "🔓 ಕೋಡ್ ದೃಢೀಕರಿಸಿ & ಮುಂದುವರಿಯಿರಿ",
-      newOrOtherIdBtn: "➕ ಹೊಸ ಲಾಗಿನ್ / ಬೇರೆ ID",
-      newLoginBtn: "➕ ಹೊಸ ಲಾಗಿನ್ ಆಗೋಕೆ",
-      oldLoginBtn: "🔑 ಹಳೆಯ ಲಾಗಿನ್ ID ಹಾಕಿ",
-      newPrincipalTitle: "➕ ಹೊಸ ಪ್ರಿನ್ಸಿಪಾಲ್ / Principal ಲಾಗಿನ್",
-      oldLoginTitle: "🔑 ಹಳೆಯ ಲಾಗಿನ್ ID / ಪಿನ್ ಕೋಡ್ ಹಾಕಿ ಲಾಗಿನ್",
-      oldPrincipalIdLbl: "4-ಡಿಜಿಟ್ ಪ್ರಿನ್ಸಿಪಾಲ್ ID / ಪಿನ್ ಕೋಡ್ *",
-      checkIdLoginBtn: "🔍 ID ಚೆಕ್ ಮಾಡಿ ಲಾಗಿನ್ ಆಗಿ",
-      faceRingGuide: "👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ",
-      livenessFlowText: "📷 ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ → ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ → ಕ್ಯಾಮೆರಾ ನೋಡಿ → ಕಣ್ಣು ಮುಚ್ಚಿ ತೆಗೆಯಿರಿ",
-      frontCamBtn: "🤳 ಫ್ರಂಟ್ ಕ್ಯಾಮೆರಾ",
-      backCamBtn: "📷 ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ",
-      lblName: "ಹೆಸರು *",
-      lblMobile: "ಮೊಬೈಲ್ ನಂಬರ್ *",
-      lblGender: "ಗಂಡು / ಹೆಣ್ಣು *",
-      genderMale: "ಗಂಡು",
-      genderFemale: "ಹೆಣ್ಣು",
-      lblFatherName: "ತಂದೆಯ ಹೆಸರು *",
-      lblFatherOrHusband: "ತಂದೆ ಅಥವಾ ಗಂಡನ ಹೆಸರು *",
-      lblDistrict: "ಜಿಲ್ಲೆಯ ಹೆಸರು *",
-      lblDistrictPlain: "ಜಿಲ್ಲೆ *",
-      lblTaluk: "ತಾಲೂಕು ಹೆಸರು *",
-      lblTalukPlain: "ತಾಲೂಕು *",
-      lblVillage: "ಊರು ಹೆಸರು *",
-      lblVillagePlain: "ಊರು *",
-      lblClass: "ತರಗತಿ *",
-      lblRouteClass: "ತರಗತಿ / ಮಾರ್ಗ *",
-      lblDeptClass: "ತರಗತಿ / ವಿಭಾಗ *",
-      lblSchoolType: "ಶಾಲೆ ಯಾವುದು? *",
-      schoolTypePrivate: "ಖಾಸಗಿ ಶಾಲೆ",
-      schoolTypeGovt: "ಸರ್ಕಾರಿ ಶಾಲೆ",
-      schoolTypeAided: "ಅನುದಾನಿತ ಶಾಲೆ",
-      schoolTypeOther: "ವಸತಿ / ಇತರೆ ಶಾಲೆ",
-      lblSchoolName: "ಶಾಲೆಯ ಹೆಸರು *",
-      lblSchoolPlain: "ಶಾಲೆ",
-      submitGet4Id: "✅ ಸಲ್ಲಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
-      permNeededTitle: "🔒 ಮೆಂಬರ್‌ಶಿಪ್ / ನ್ಯೂ ಪರ್ಮಿಷನ್ ಅಗತ್ಯವಿದೆ",
-      redNoPermissionMsg: "ನಿಮಗೆ ಇನ್ನ ಪರ್ಮಿಷನನ್ನು ಕೊಟ್ಟಿಲ್ಲ ಈಗಲೇ ಲಾಗಿನ್ ಆಗಿದ್ದೀರಿ.",
+      installBtn: "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", callBtn: "ಕರೆ ಮಾಡಿ", backBtn: "ಹಿಂದೆ",
+      brandTitle: "🌸 ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ", welcomeStrip: "ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ",
+      welcomeVoice: "ಸ್ವಾಗತ ಸಂದೇಶ", welcomeVoiceHear: "ಸ್ವಾಗತ ಸಂದೇಶ ಕೇಳಿ",
+      aiLoading: "🤖 AI ಮುಖ + ಆಟೋ ಧ್ವನಿ ಹಾಜರಾತಿ ಸಿದ್ಧವಾಗಿದೆ...",
+      homeTitle: "🙏 ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ", homeDesc: "ನಮ್ಮ ಡಿಜಿಟಲ್ ಸೇವೆಯಲ್ಲಿ ಸ್ವಾಗತ — ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ ಆ್ಯಪ್‌ಗೆ ನಮಸ್ಕಾರಗಳು",
+      rolePrincipal: "👨‍💼 ಪ್ರಿನ್ಸಿಪಾಲ್ / Principal ಲಾಗಿನ್", roleTeacherKid: "👩‍🏫 ಶಿಕ್ಷಕರು / ಮಕ್ಕಳು ಲಾಗಿನ್",
+      roleDriver: "🚌 ಚಾಲಕರು ಲಾಗಿನ್ & GPS", roleParent: "👨‍👩‍👧 ಪೋಷಕರು (ಹೋಮ್‌ವರ್ಕ್ & ರಜೆ ಕಾರಣ)",
+      pinGateTitle: "🔐 ಪ್ರಿನ್ಸಿಪಾಲ್ ಪಿನ್ / 4-ಡಿಜಿಟ್ ಕೋಡ್ ಹಾಕಿ", fourDigitCode: "ಪಿನ್ ಕೋಡ್ / 4-ಡಿಜಿಟ್ ಕೋಡ್ *",
+      fourDigitCodePh: "4-ಡಿಜಿಟ್ ಕೋಡ್", fourDigitIdPh: "4-ಡಿಜಿಟ್ ID",
+      verifyCodeBtn: "🔓 ಕೋಡ್ ದೃಢೀಕರಿಸಿ & ಮುಂದುವರಿಯಿರಿ", newOrOtherIdBtn: "➕ ಹೊಸ ಲಾಗಿನ್ / ಬೇರೆ ID",
+      newLoginBtn: "➕ ಹೊಸ ಲಾಗಿನ್ ಆಗೋಕೆ", oldLoginBtn: "🔑 ಹಳೆಯ ಲಾಗಿನ್ ID ಹಾಕಿ",
+      newPrincipalTitle: "➕ ಹೊಸ ಪ್ರಿನ್ಸಿಪಾಲ್ / Principal ಲಾಗಿನ್", oldLoginTitle: "🔑 ಹಳೆಯ ಲಾಗಿನ್ ID / ಪಿನ್ ಕೋಡ್ ಹಾಕಿ ಲಾಗಿನ್",
+      oldPrincipalIdLbl: "4-ಡಿಜಿಟ್ ಪ್ರಿನ್ಸಿಪಾಲ್ ID / ಪಿನ್ ಕೋಡ್ *", checkIdLoginBtn: "🔍 ID ಚೆಕ್ ಮಾಡಿ ಲಾಗಿನ್ ಆಗಿ",
+      faceRingGuide: "👤 ಮುಖವನ್ನು ಕರೆಕ್ಟಾಗಿ ಇಡಿ", livenessFlowText: "📷 ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ → ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ → ಕ್ಯಾಮೆರಾ ನೋಡಿ → ಕಣ್ಣು ಮುಚ್ಚಿ ತೆಗೆಯಿರಿ",
+      frontCamBtn: "🤳 ಫ್ರಂಟ್ ಕ್ಯಾಮೆರಾ", backCamBtn: "📷 ಬ್ಯಾಕ್ ಕ್ಯಾಮೆರಾ",
+      lblName: "ಹೆಸರು *", lblMobile: "ಮೊಬೈಲ್ ನಂಬರ್ *", lblGender: "ಗಂಡು / ಹೆಣ್ಣು *",
+      genderMale: "ಗಂಡು", genderFemale: "ಹೆಣ್ಣು", lblFatherName: "ತಂದೆಯ ಹೆಸರು *",
+      lblFatherOrHusband: "ತಂದೆ ಅಥವಾ ಗಂಡನ ಹೆಸರು *", lblDistrict: "ಜಿಲ್ಲೆಯ ಹೆಸರು *",
+      lblDistrictPlain: "ಜಿಲ್ಲೆ *", lblTaluk: "ತಾಲೂಕು ಹೆಸರು *", lblTalukPlain: "ತಾಲೂಕು *",
+      lblVillage: "ಊರು ಹೆಸರು *", lblVillagePlain: "ಊರು *", lblClass: "ತರಗತಿ *",
+      lblRouteClass: "ತರಗತಿ / ಮಾರ್ಗ *", lblDeptClass: "ತರಗತಿ / ವಿಭಾಗ *",
+      lblSchoolType: "ಶಾಲೆ ಯಾವುದು? *", schoolTypePrivate: "ಖಾಸಗಿ ಶಾಲೆ",
+      schoolTypeGovt: "ಸರ್ಕಾರಿ ಶಾಲೆ", schoolTypeAided: "ಅನುದಾನಿತ ಶಾಲೆ",
+      schoolTypeOther: "ವಸತಿ / ಇತರೆ ಶಾಲೆ", lblSchoolName: "ಶಾಲೆಯ ಹೆಸರು *",
+      lblSchoolPlain: "ಶಾಲೆ", submitGet4Id: "✅ ಸಲ್ಲಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
+      permNeededTitle: "🔒 ಮೆಂಬರ್‌ಶಿಪ್ / ನ್ಯೂ ಪರ್ಮಿಷನ್ ಅಗತ್ಯವಿದೆ", redNoPermissionMsg: "ನಿಮಗೆ ಇನ್ನ ಪರ್ಮಿಷನನ್ನು ಕೊಟ್ಟಿಲ್ಲ ಈಗಲೇ ಲಾಗಿನ್ ಆಗಿದ್ದೀರಿ.",
       greenPermissionGrantedMsg: "ನಿಮಗೆ ಪರ್ಮಿಷನ್ ಕೊಟ್ಟಿದ್ದಾರೆ ಈಗ ನೀವು ಎಲ್ಲರಿಗೂ ಸೇರಿಸಿ ವರ್ಕ್ ಅನ್ನು ಮಾಡಿ.",
-      reqNewPermBtn: "📩 ನ್ಯೂ ಪರ್ಮಿಷನ್ ಕೇಳಿ",
-      logoutBtn: "🚪 ಲಾಗ್ ಔಟ್",
-      tabTeachers: "👩‍🏫 ಶಿಕ್ಷಕರು",
-      tabDrivers: "🚌 ಚಾಲಕರು",
-      tabWorkers: "👷‍♂️ ವರ್ಕರ್ಸ್",
-      tabKids: "🧒 ಮಕ್ಕಳು",
-      vehicleBtn: "🚗 ವಾಹನ",
-      allPdfBtn: "📥 ಎಲ್ಲಾ PDF ಡೌನ್‌ಲೋಡ್",
-      statTeachersTotal: "ಒಟ್ಟು ಶಿಕ್ಷಕರು",
-      statTeachersToday: "ಇಂದಿನ ಶಿಕ್ಷಕರ ಹಾಜರಿ",
-      statKidsTotal: "ಒಟ್ಟು ಮಕ್ಕಳು",
-      statKidsToday: "ಇಂದಿನ ಮಕ್ಕಳ ಹಾಜರಿ",
-      statDwTotal: "ಚಾಲಕರು & ವರ್ಕರ್ಸ್",
-      statDwToday: "ಇಂದಿನ ಚಾಲಕ/ವರ್ಕರ್ ಹಾಜರಿ",
-      statTodayPresent: "ಇವತ್ತು ಹಾಜರಾತಿ",
-      statTodayAbsent: "ಇವತ್ತು ಆಬ್ಸೆಂಟ್",
-      driversHeading: "🚌 ಚಾಲಕರು — ಹಾಜರಾತಿ & ಸೇರಿಸಲು",
-      attDriversBtn: "📸 ಹಾಜರಾತಿ ಹಾಕಲು (ಚಾಲಕರು)",
-      addDriverBtn: "➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಿ",
-      driverFaceRing: "👤 ಚಾಲಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ",
-      driver4IdPh: "ಚಾಲಕರ 4-ಡಿಜಿಟ್ ಪಿನ್ / ID",
-      drvNameLbl: "ಚಾಲಕರ ಹೆಸರು *",
-      lblVehicleNo: "ವಾಹನ ನಂಬರ್ *",
-      saveDriverGetId: "✅ ಚಾಲಕರನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
-      workersHeading: "👷‍♂️ ವರ್ಕರ್ಸ್ — ಹಾಜರಾತಿ & ಸೇರಿಸಲು",
-      attWorkersBtn: "📸 ಹಾಜರಾತಿ ಹಾಕಲು (ವರ್ಕರ್ಸ್)",
-      addWorkerBtn: "➕ ವರ್ಕರ್ಸ್ ಸೇರಿಸಿ",
-      workerFaceRing: "👤 ವರ್ಕರ್ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ",
-      worker4IdPh: "ವರ್ಕರ್ 4-ಡಿಜಿಟ್ ಪಿನ್ / ID",
-      wrkNameLbl: "ವರ್ಕರ್ ಹೆಸರು *",
-      saveWorkerGetId: "✅ ವರ್ಕರ್ ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
+      reqNewPermBtn: "📩 ನ್ಯೂ ಪರ್ಮಿಷನ್ ಕೇಳಿ", logoutBtn: "🚪 ಲಾಗ್ ಔಟ್",
+      tabTeachers: "👩‍🏫 ಶಿಕ್ಷಕರು", tabDrivers: "🚌 ಚಾಲಕರು", tabWorkers: "👷‍♂️ ವರ್ಕರ್ಸ್", tabKids: "🧒 ಮಕ್ಕಳು",
+      vehicleBtn: "🚗 ವಾಹನ", allPdfBtn: "📥 ಎಲ್ಲಾ PDF ಡೌನ್‌ಲೋಡ್",
+      statTeachersTotal: "ಒಟ್ಟು ಶಿಕ್ಷಕರು", statTeachersToday: "ಇಂದಿನ ಶಿಕ್ಷಕರ ಹಾಜರಿ",
+      statKidsTotal: "ಒಟ್ಟು ಮಕ್ಕಳು", statKidsToday: "ಇಂದಿನ ಮಕ್ಕಳ ಹಾಜರಿ",
+      statDwTotal: "ಚಾಲಕರು & ವರ್ಕರ್ಸ್", statDwToday: "ಇಂದಿನ ಚಾಲಕ/ವರ್ಕರ್ ಹಾಜರಿ",
+      statTodayPresent: "ಇವತ್ತು ಹಾಜರಾತಿ", statTodayAbsent: "ಇವತ್ತು ಆಬ್ಸೆಂಟ್",
+      driversHeading: "🚌 ಚಾಲಕರು — ಹಾಜರಾತಿ & ಸೇರಿಸಲು", attDriversBtn: "📸 ಹಾಜರಾತಿ ಹಾಕಲು (ಚಾಲಕರು)",
+      addDriverBtn: "➕ ಚಾಲಕರನ್ನು ಸೇರಿಸಿ", driverFaceRing: "👤 ಚಾಲಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ", driver4IdPh: "ಚಾಲಕರ 4-ಡಿಜಿಟ್ ಪಿನ್ / ID",
+      drvNameLbl: "ಚಾಲಕರ ಹೆಸರು *", lblVehicleNo: "ವಾಹನ ನಂಬರ್ *", saveDriverGetId: "✅ ಚಾಲಕರನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
+      workersHeading: "👷‍♂️ ವರ್ಕರ್ಸ್ — ಹಾಜರಾತಿ & ಸೇರಿಸಲು", attWorkersBtn: "📸 ಹಾಜರಾತಿ ಹಾಕಲು (ವರ್ಕರ್ಸ್)",
+      addWorkerBtn: "➕ ವರ್ಕರ್ಸ್ ಸೇರಿಸಿ", workerFaceRing: "👤 ವರ್ಕರ್ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ", worker4IdPh: "ವರ್ಕರ್ 4-ಡಿಜಿಟ್ ಪಿನ್ / ID",
+      wrkNameLbl: "ವರ್ಕರ್ ಹೆಸರು *", saveWorkerGetId: "✅ ವರ್ಕರ್ ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
       pKidsHeading: "🧒 ಶಾಲೆಯ ಒಟ್ಟು ಮಕ್ಕಳ ID ಪಟ್ಟಿ (ಫೋಟೋ, ಹೆಸರು, ಊರು, ತಾಲೂಕು, ಜಿಲ್ಲೆ, PDF & ಡಿಲೀಟ್)",
-      teachersSectionHeading: "👩‍🏫 ಶಿಕ್ಷಕರ ವಿಭಾಗ — ಹಾಜರಾತಿ & ಸೇರಿಸಲು",
-      attTeachersBtn: "📸 ಹಾಜರಾತಿ ಹಾಕಲು (ಶಿಕ್ಷಕರು)",
-      addTeacherBtn: "➕ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ",
-      teacherFaceRing: "👤 ಶಿಕ್ಷಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ",
-      teacher4IdPh: "ಶಿಕ್ಷಕರ 4-ಡಿಜಿಟ್ ಪಿನ್ / ID",
-      tchNameLbl: "ಶಿಕ್ಷಕರ ಹೆಸರು *",
-      saveTeacherGetId: "✅ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
-      teacherLoginTitle: "👩‍🏫 ಶಿಕ್ಷಕರ ಲಾಗಿನ್ (ಪಿನ್ ಕೋಡ್ / 4-ಡಿಜಿಟ್ ID ಹಾಕಿ)",
-      teacher4IdLbl: "ಶಿಕ್ಷಕರ ಪಿನ್ ಕೋಡ್ / 4-ಡಿಜಿಟ್ ID *",
-      loginBtn: "🔓 ಲಾಗಿನ್ ಆಗಿ",
-      teacherChoicesTitle: "👩‍🏫 ಶಿಕ್ಷಕರ ಆಯ್ಕೆ ಬಟನ್‌ಗಳು",
-      markAttBtn: "📸 ಹಾಜರಾತಿ ಹಾಕಲು",
-      addKidsBtn: "➕ ಮಕ್ಕಳು ಸೇರಿಸಿ",
-      sendHwBtn: "📚 ಹೋಮ್‌ವರ್ಕ್ ಕಳಸಿ",
-      kidsAttTitle: "📸 ಮಕ್ಕಳ ಹಾಜರಾತಿ (ಮಕ್ಕಳ ID ಪಟ್ಟಿ)",
-      kidFaceRing: "👤 ಮಗುವಿನ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ",
-      absentBtn: "❌ ಆಬ್ಸೆಂಟ್",
-      hwSendHeading: "📚 ಹೋಮ್‌ವರ್ಕ್ ಕಳುಹಿಸಿ (ಗರಿಷ್ಠ 10 ಫೋಟೋ — ರಾತ್ರಿ 12:00 ಕ್ಕೆ ರೀಸ್ಟಾರ್ಟ್)",
-      hwSubjectLbl: "ವಿಷಯ / ಸೂಚನೆ *",
-      hwSelectPhotosLbl: "ಫೋಟೋಗಳು ಆಯ್ಕೆ ಮಾಡಿ (ಗರಿಷ್ಠ 10) *",
-      sendHwToKidsBtn: "📤 ಮಕ್ಕಳ IDಗೆ ಹೋಮ್‌ವರ್ಕ್ ಕಳುಹಿಸಿ",
-      addKidHeading: "➕ ಮಕ್ಕಳನ್ನು ಸೇರಿಸಿ",
-      kidNameLbl: "ಮಗುವಿನ ಹೆಸರು *",
-      fatherMobileLbl: "ತಂದೆಯ ಮೊಬೈಲ್ ನಂಬರ್ *",
-      motherNameLbl: "ತಾಯಿಯ ಹೆಸರು *",
-      kidPinAutoLbl: "ಮಗುವಿನ ಪಿನ್ ಕೋಡ್ (ಆಟೋ ಫೀಲ್ಡ್)",
-      teacherSchoolInfoLbl: "ಶಿಕ್ಷಕರ ತಾಲೂಕು / ಜಿಲ್ಲೆ / ಊರು / ತರಗತಿ",
-      saveKidGetId: "✅ ಮಗುವನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
-      kidsListHeading: "📋 ಮಕ್ಕಳ ID ಪಟ್ಟಿ, ರಜೆ ಕಾರಣ & 5 ವರ್ಷದ PDF",
+      teachersSectionHeading: "👩‍🏫 ಶಿಕ್ಷಕರ ವಿಭಾಗ — ಹಾಜರಾತಿ & ಸೇರಿಸಲು", attTeachersBtn: "📸 ಹಾಜರಾತಿ ಹಾಕಲು (ಶಿಕ್ಷಕರು)",
+      addTeacherBtn: "➕ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ", teacherFaceRing: "👤 ಶಿಕ್ಷಕರ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ", teacher4IdPh: "ಶಿಕ್ಷಕರ 4-ಡಿಜಿಟ್ ಪಿನ್ / ID",
+      tchNameLbl: "ಶಿಕ್ಷಕರ ಹೆಸರು *", saveTeacherGetId: "✅ ಶಿಕ್ಷಕರನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ",
+      teacherLoginTitle: "👩‍🏫 ಶಿಕ್ಷಕರ ಲಾಗಿನ್ (ಪಿನ್ ಕೋಡ್ / 4-ಡಿಜಿಟ್ ID ಹಾಕಿ)", teacher4IdLbl: "ಶಿಕ್ಷಕರ ಪಿನ್ ಕೋಡ್ / 4-ಡಿಜಿಟ್ ID *",
+      loginBtn: "🔓 ಲಾಗಿನ್ ಆಗಿ", teacherChoicesTitle: "👩‍🏫 ಶಿಕ್ಷಕರ ಆಯ್ಕೆ ಬಟನ್‌ಗಳು", markAttBtn: "📸 ಹಾಜರಾತಿ ಹಾಕಲು",
+      addKidsBtn: "➕ ಮಕ್ಕಳು ಸೇರಿಸಿ", sendHwBtn: "📚 ಹೋಮ್‌ವರ್ಕ್ ಕಳಸಿ", kidsAttTitle: "📸 ಮಕ್ಕಳ ಹಾಜರಾತಿ (ಮಕ್ಕಳ ID ಪಟ್ಟಿ)",
+      kidFaceRing: "👤 ಮಗುವಿನ ಮುಖ ಕರೆಕ್ಟಾಗಿ ಇಡಿ", absentBtn: "❌ ಆಬ್ಸೆಂಟ್",
+      hwSendHeading: "📚 ಹೋಮ್‌ವರ್ಕ್ ಕಳುಹಿಸಿ (ಗರಿಷ್ಠ 10 ಫೋಟೋ — ಬೆಳಿಗ್ಗೆ 8:00 ಕ್ಕೆ ಆಟೋ ಡಿಲೀಟ್)",
+      hwSubjectLbl: "ವಿಷಯ / ಸೂಚನೆ *", hwSelectPhotosLbl: "ಫೋಟೋಗಳು ಆಯ್ಕೆ ಮಾಡಿ (ಗರಿಷ್ಠ 10) *",
+      sendHwToKidsBtn: "📤 ಮಕ್ಕಳ IDಗೆ ಹೋಮ್‌ವರ್ಕ್ ಕಳುಹಿಸಿ", addKidHeading: "➕ ಮಕ್ಕಳನ್ನು ಸೇರಿಸಿ",
+      kidNameLbl: "ಮಗುವಿನ ಹೆಸರು *", fatherMobileLbl: "ತಂದೆಯ ಮೊಬೈಲ್ ನಂಬರ್ *", motherNameLbl: "ತಾಯಿಯ ಹೆಸರು *",
+      kidPinAutoLbl: "ಮಗುವಿನ ಪಿನ್ ಕೋಡ್ (ಓಕೆ ನಂತರ ಬರುತ್ತದೆ)", teacherSchoolInfoLbl: "ಶಿಕ್ಷಕರ ತಾಲೂಕು / ಜಿಲ್ಲೆ / ಊರು / ತರಗತಿ",
+      saveKidGetId: "✅ ಮಗುವನ್ನು ಸೇರಿಸಿ & 4-ಡಿಜಿಟ್ ID ಪಡೆಯಿರಿ", kidsListHeading: "📋 ಮಕ್ಕಳ ID ಪಟ್ಟಿ, ರಜೆ ಕಾರಣ & 5 ವರ್ಷದ PDF",
       driverGpsHeading: "🚌 ಚಾಲಕರು ಲಾಗಿನ್ — 4-ಡಿಜಿಟ್ ಪಿನ್ / ID, ವಾಹನ ನಂಬರ್ & ಗೂಗಲ್ GPS",
-      driver4IdLbl: "ಚಾಲಕರ 4-ಡಿಜಿಟ್ ಪಿನ್ / ID *",
-      turnOnGpsBtn: "🛰️ ಗೂಗಲ್ GPS ಬಟನ್ ಆನ್ ಮಾಡಿ",
-      parentHwHeading: "📚 ಮಕ್ಕಳ ಐಡಿ — ನೇರ ಹೋಮ್‌ವರ್ಕ್ ಫೈಲ್ & PDF",
-      parentBusHeading: "🚌 ವಾಹನ ಲೈವ್ ಲೊಕೇಶನ್ (ಮಕ್ಕಳ ಐಡಿಯಲ್ಲಿ)",
-      trackVehicleBtn: "📍 ವಾಹನ ಎಲ್ಲಿ ಇದೆ ನೋಡಿ",
-      parentLeaveHeading: "👨‍👩‍👧 ಪೋಷಕರು — ಮಗು ಶಾಲೆಗೆ ಬಾರದ ಕಾರಣ ಕಳುಹಿಸಿ",
-      kidIdLbl: "ಮಗುವಿನ ID *",
-      leaveReasonLbl: "ಇವತ್ತು ಯಾಕೆ ಶಾಲೆಗೆ ಬರುವುದಿಲ್ಲ? *",
-      sendLeaveReasonBtn: "📨 ಶಿಕ್ಷಕರು & ಮಗುವಿನ ID ಗೆ ಕಳುಹಿಸಿ",
-      vehModalTitle: "🚗 ವಾಹನ ಲೊಕೇಶನ್ (ಗೂಗಲ್ GPS)",
-      openGoogleGpsBtn: "🛰️ ಗೂಗಲ್ GPS ಓಪನ್ ಮಾಡಿ",
-      closeBtn: "ಮುಚ್ಚಿ",
-      cancelBtn: "ಕ್ಯಾನ್ಸಲ್",
-      officeModalTitle: "📞 ಆಫೀಸ್ & ಪ್ಲಾನ್ ಆಯ್ಕೆಗಳು",
-      demo1WkBtn: "🧪 1 ವಾರ ಡೆಮೋ",
-      plan1MoBtn: "📅 1 ತಿಂಗಳು",
-      plan3MoBtn: "📅 3 ತಿಂಗಳು",
-      plan6MoBtn: "📅 6 ತಿಂಗಳು",
-      plan1YrBtn: "📅 1 ವರ್ಷ",
-      yearPdfTitle: "📅 PDF ಭಾಷೆ ಮತ್ತು ವರ್ಷ ಆಯ್ಕೆ ಮಾಡಿ",
-      pdfLangLbl: "PDF ಭಾಷೆ ಆಯ್ಕೆ",
-      addedSuccessTitle: "ಸೇರ್ಪಡೆಯಾಗಿದೆ!",
-      okBtn: "✅ ಸರಿ",
+      driver4IdLbl: "ಚಾಲಕರ 4-ಡಿಜಿಟ್ ಪಿನ್ / ID *", turnOnGpsBtn: "🛰️ ಗೂಗಲ್ GPS ಬಟನ್ ಆನ್ ಮಾಡಿ",
+      parentHwHeading: "📚 ಮಕ್ಕಳ ಐಡಿ — ನೇರ ಹೋಮ್‌ವರ್ಕ್ ಫೈಲ್ & PDF", parentBusHeading: "🚌 ವಾಹನ ಲೈವ್ ಲೊಕೇಶನ್ (ಮಕ್ಕಳ ಐಡಿಯಲ್ಲಿ)",
+      trackVehicleBtn: "📍 ವಾಹನ ಎಲ್ಲಿ ಇದೆ ನೋಡಿ", parentLeaveHeading: "👨‍👩‍👧 ಪೋಷಕರು — ಮಗು ಶಾಲೆಗೆ ಬಾರದ ಕಾರಣ ಕಳುಹಿಸಿ",
+      kidIdLbl: "ಮಗುವಿನ ID *", leaveReasonLbl: "ಇವತ್ತು ಯಾಕೆ ಶಾಲೆಗೆ ಬರುವುದಿಲ್ಲ? *",
+      sendLeaveReasonBtn: "📨 ಶಿಕ್ಷಕರು & ಮಗುವಿನ ID ಗೆ ಕಳುಹಿಸಿ", vehModalTitle: "🚗 ವಾಹನ ಲೊಕೇಶನ್ (ಗೂಗಲ್ GPS)",
+      openGoogleGpsBtn: "🛰️ ಗೂಗಲ್ GPS ಓಪನ್ ಮಾಡಿ", closeBtn: "ಮುಚ್ಚಿ", cancelBtn: "ಕ್ಯಾನ್ಸಲ್",
+      officeModalTitle: "📞 ಆಫೀಸ್ & ಪ್ಲಾನ್ ಆಯ್ಕೆಗಳು", demo1WkBtn: "🧪 1 ವಾರ ಡೆಮೋ", plan1MoBtn: "📅 1 ತಿಂಗಳು",
+      plan3MoBtn: "📅 3 ತಿಂಗಳು", plan6MoBtn: "📅 6 ತಿಂಗಳು", plan1YrBtn: "📅 1 ವರ್ಷ",
+      yearPdfTitle: "📅 PDF ಭಾಷೆ ಮತ್ತು ವರ್ಷ ಆಯ್ಕೆ ಮಾಡಿ", pdfLangLbl: "PDF ಭಾಷೆ ಆಯ್ಕೆ",
+      addedSuccessTitle: "ಸೇರ್ಪಡೆಯಾಗಿದೆ!", okBtn: "✅ ಸರಿ",
       welcomeAudioMsg: "ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ ಆ್ಯಪ್‌ಗೆ ಸ್ವಾಗತ. ನಮಸ್ಕಾರಗಳು.",
-      camSpeakPrompt: "ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಹೆಸರನ್ನು ತಿಳಿಸಿ."
+      camSpeakPrompt: "ನಿಮ್ಮ ಹೆಸರನ್ನು ತಿಳಿಸಿ."
     },
     hi: {
-      installBtn: "ऐप इंस्टॉल करें",
-      callBtn: "कॉल करें",
-      backBtn: "पीछे",
-      brandTitle: "🌸 डिजिटल हमारा स्कूल",
-      welcomeStrip: "हमारी डिजिटल सेवा में स्वागत है",
-      welcomeVoice: "स्वागत संदेश",
-      welcomeVoiceHear: "स्वागत संदेश सुनें",
-      aiLoading: "🤖 AI चेहरा पहचान तैयार हो रही है...",
-      homeTitle: "🙏 डिजिटल हमारा स्कूल",
-      homeDesc: "हमारी डिजिटल सेवा में स्वागत है — डिजिटल हमारा स्कूल ऐप को नमस्कार",
-      rolePrincipal: "👨‍💼 प्रिंसिपल / Principal लॉगिन",
-      roleTeacherKid: "👩‍🏫 शिक्षक / बच्चे लॉगिन",
-      roleDriver: "🚌 चालक लॉगिन और GPS",
-      roleParent: "👨‍👩‍👧 अभिभावक (होमवर्क और छुट्टी)",
-      pinGateTitle: "🔐 प्रिंसिपल पिन / 4-अंक कोड डालें",
-      fourDigitCode: "पिन कोड / 4-अंक कोड *",
-      fourDigitCodePh: "4-अंक कोड",
-      fourDigitIdPh: "4-अंक ID",
-      verifyCodeBtn: "🔓 कोड सत्यापित करें और आगे बढ़ें",
-      newOrOtherIdBtn: "➕ नया लॉगिन / अन्य ID",
-      newLoginBtn: "➕ नया लॉगिन",
-      oldLoginBtn: "🔑 पुरानी ID डालें",
-      newPrincipalTitle: "➕ नया प्रिंसिपल लॉगिन",
-      oldLoginTitle: "🔑 पुरानी ID / पिन से लॉगिन करें",
-      oldPrincipalIdLbl: "4-अंक प्रिंसिपल ID / पिन *",
-      checkIdLoginBtn: "🔍 ID जांचें और लॉगिन करें",
-      faceRingGuide: "👤 चेहरा सही से रखें",
-      livenessFlowText: "📷 दाएं घुमाएं → बाएं घुमाएं → कैमरा देखें → पलक झपकाएं",
-      frontCamBtn: "🤳 फ्रंट कैमरा",
-      backCamBtn: "📷 बैक कैमरा",
-      lblName: "नाम *",
-      lblMobile: "मोबाइल नंबर *",
-      lblGender: "पुरुष / महिला *",
-      genderMale: "पुरुष",
-      genderFemale: "महिला",
-      lblFatherName: "पिता का नाम *",
-      lblFatherOrHusband: "पिता या पति का नाम *",
-      lblDistrict: "जिला *",
-      lblDistrictPlain: "जिला *",
-      lblTaluk: "तालुक / तहसील *",
-      lblTalukPlain: "तालुक *",
-      lblVillage: "गांव *",
-      lblVillagePlain: "गांव *",
-      lblClass: "कक्षा *",
-      lblRouteClass: "कक्षा / मार्ग *",
-      lblDeptClass: "कक्षा / विभाग *",
-      lblSchoolType: "स्कूल प्रकार *",
-      schoolTypePrivate: "निजी स्कूल",
-      schoolTypeGovt: "सरकारी स्कूल",
-      schoolTypeAided: "सहायता प्राप्त स्कूल",
-      schoolTypeOther: "आवासीय / अन्य स्कूल",
-      lblSchoolName: "स्कूल का नाम *",
-      lblSchoolPlain: "स्कूल",
-      submitGet4Id: "✅ जमा करें और 4-अंक ID पाएं",
-      permNeededTitle: "🔒 अनुमति आवश्यक है",
-      redNoPermissionMsg: "अभी तक अनुमति नहीं दी गई है।",
+      installBtn: "ऐप इंस्टॉल करें", callBtn: "कॉल करें", backBtn: "पीछे",
+      brandTitle: "🌸 डिजिटल हमारा स्कूल", welcomeStrip: "हमारी डिजिटल सेवा में स्वागत है",
+      welcomeVoice: "स्वागत संदेश", welcomeVoiceHear: "स्वागत संदेश सुनें",
+      aiLoading: "🤖 AI चेहरा + ऑटो वॉइस हाजिरी तैयार...",
+      homeTitle: "🙏 डिजिटल हमारा स्कूल", homeDesc: "हमारी डिजिटल सेवा में स्वागत है — डिजिटल हमारा स्कूल ऐप को नमस्कार",
+      rolePrincipal: "👨‍💼 प्रिंसिपल / Principal लॉगिन", roleTeacherKid: "👩‍🏫 शिक्षक / बच्चे लॉगिन",
+      roleDriver: "🚌 चालक लॉगिन और GPS", roleParent: "👨‍👩‍👧 अभिभावक (होमवर्क और छुट्टी)",
+      pinGateTitle: "🔐 प्रिंसिपल पिन / 4-अंक कोड डालें", fourDigitCode: "पिन कोड / 4-अंक कोड *",
+      fourDigitCodePh: "4-अंक कोड", fourDigitIdPh: "4-अंक ID",
+      verifyCodeBtn: "🔓 कोड सत्यापित करें और आगे बढ़ें", newOrOtherIdBtn: "➕ नया लॉगिन / अन्य ID",
+      newLoginBtn: "➕ नया लॉगिन", oldLoginBtn: "🔑 पुरानी ID डालें",
+      newPrincipalTitle: "➕ नया प्रिंसिपल लॉगिन", oldLoginTitle: "🔑 पुरानी ID / पिन से लॉगिन करें",
+      oldPrincipalIdLbl: "4-अंक प्रिंसिपल ID / पिन *", checkIdLoginBtn: "🔍 ID जांचें और लॉगिन करें",
+      faceRingGuide: "👤 चेहरा सही से रखें", livenessFlowText: "📷 दाएं घुमाएं → बाएं घुमाएं → कैमरा देखें → पलक झपकाएं",
+      frontCamBtn: "🤳 फ्रंट कैमरा", backCamBtn: "📷 बैक कैमरा",
+      lblName: "नाम *", lblMobile: "मोबाइल नंबर *", lblGender: "पुरुष / महिला *",
+      genderMale: "पुरुष", genderFemale: "महिला", lblFatherName: "पिता का नाम *",
+      lblFatherOrHusband: "पिता या पति का नाम *", lblDistrict: "जिला *",
+      lblDistrictPlain: "जिला *", lblTaluk: "तालुक / तहसील *", lblTalukPlain: "तालुक *",
+      lblVillage: "गांव *", lblVillagePlain: "गांव *", lblClass: "कक्षा *",
+      lblRouteClass: "कक्षा / मार्ग *", lblDeptClass: "कक्षा / विभाग *",
+      lblSchoolType: "स्कूल प्रकार *", schoolTypePrivate: "निजी स्कूल",
+      schoolTypeGovt: "सरकारी स्कूल", schoolTypeAided: "सहायता प्राप्त स्कूल",
+      schoolTypeOther: "आवासीय / अन्य स्कूल", lblSchoolName: "स्कूल का नाम *",
+      lblSchoolPlain: "स्कूल", submitGet4Id: "✅ जमा करें और 4-अंक ID पाएं",
+      permNeededTitle: "🔒 अनुमति आवश्यक है", redNoPermissionMsg: "अभी तक अनुमति नहीं दी गई है।",
       greenPermissionGrantedMsg: "आपको अनुमति मिल गई है, अब आप सभी को जोड़कर कार्य करें।",
-      reqNewPermBtn: "📩 नई अनुमति मांगें",
-      logoutBtn: "🚪 लॉगआउट",
-      tabTeachers: "👩‍🏫 शिक्षक",
-      tabDrivers: "🚌 चालक",
-      tabWorkers: "👷‍♂️ वर्कर",
-      tabKids: "🧒 बच्चे",
-      vehicleBtn: "🚗 वाहन",
-      allPdfBtn: "📥 सभी PDF डाउनलोड",
-      statTeachersTotal: "कुल शिक्षक",
-      statTeachersToday: "आज शिक्षक हाजिरी",
-      statKidsTotal: "कुल बच्चे",
-      statKidsToday: "आज बच्चे हाजिरी",
-      statDwTotal: "चालक और वर्कर",
-      statDwToday: "आज चालक/वर्कर हाजिरी",
-      statTodayPresent: "आज उपस्थित",
-      statTodayAbsent: "आज अनुपस्थित",
-      driversHeading: "🚌 चालक — हाजिरी और जोड़ें",
-      attDriversBtn: "📸 हाजिरी लगाएं (चालक)",
-      addDriverBtn: "➕ चालक जोड़ें",
-      driverFaceRing: "👤 चालक का चेहरा रखें",
-      driver4IdPh: "चालक 4-अंक पिन / ID",
-      drvNameLbl: "चालक का नाम *",
-      lblVehicleNo: "वाहन नंबर *",
-      saveDriverGetId: "✅ चालक जोड़ें और 4-अंक ID पाएं",
-      workersHeading: "👷‍♂️ वर्कर — हाजिरी और जोड़ें",
-      attWorkersBtn: "📸 हाजिरी लगाएं (वर्कर)",
-      addWorkerBtn: "➕ वर्कर जोड़ें",
-      workerFaceRing: "👤 वर्कर का चेहरा रखें",
-      worker4IdPh: "वर्कर 4-अंक पिन / ID",
-      wrkNameLbl: "वर्कर का नाम *",
-      saveWorkerGetId: "✅ वर्कर जोड़ें और 4-अंक ID पाएं",
+      reqNewPermBtn: "📩 नई अनुमति मांगें", logoutBtn: "🚪 लॉगआउट",
+      tabTeachers: "👩‍🏫 शिक्षक", tabDrivers: "🚌 चालक", tabWorkers: "👷‍♂️ वर्कर", tabKids: "🧒 बच्चे",
+      vehicleBtn: "🚗 वाहन", allPdfBtn: "📥 सभी PDF डाउनलोड",
+      statTeachersTotal: "कुल शिक्षक", statTeachersToday: "आज शिक्षक हाजिरी",
+      statKidsTotal: "कुल बच्चे", statKidsToday: "आज बच्चे हाजिरी",
+      statDwTotal: "चालक और वर्कर", statDwToday: "आज चालक/वर्कर हाजिरी",
+      statTodayPresent: "आज उपस्थित", statTodayAbsent: "आज अनुपस्थित",
+      driversHeading: "🚌 चालक — हाजिरी और जोड़ें", attDriversBtn: "📸 हाजिरी लगाएं (चालक)",
+      addDriverBtn: "➕ चालक जोड़ें", driverFaceRing: "👤 चालक का चेहरा रखें", driver4IdPh: "चालक 4-अंक पिन / ID",
+      drvNameLbl: "चालक का नाम *", lblVehicleNo: "वाहन नंबर *", saveDriverGetId: "✅ चालक जोड़ें और 4-अंक ID पाएं",
+      workersHeading: "👷‍♂️ वर्कर — हाजिरी और जोड़ें", attWorkersBtn: "📸 हाजिरी लगाएं (वर्कर)",
+      addWorkerBtn: "➕ वर्कर जोड़ें", workerFaceRing: "👤 वर्कर का चेहरा रखें", worker4IdPh: "वर्कर 4-अंक पिन / ID",
+      wrkNameLbl: "वर्कर का नाम *", saveWorkerGetId: "✅ वर्कर जोड़ें और 4-अंक ID पाएं",
       pKidsHeading: "🧒 स्कूल के सभी बच्चों की ID सूची (फोटो, नाम, गांव, तालुक, जिला, PDF और हटाएं)",
-      teachersSectionHeading: "👩‍🏫 शिक्षक विभाग — हाजिरी और जोड़ें",
-      attTeachersBtn: "📸 हाजिरी लगाएं (शिक्षक)",
-      addTeacherBtn: "➕ शिक्षक जोड़ें",
-      teacherFaceRing: "👤 शिक्षक का चेहरा रखें",
-      teacher4IdPh: "शिक्षक 4-अंक पिन / ID",
-      tchNameLbl: "शिक्षक का नाम *",
-      saveTeacherGetId: "✅ शिक्षक जोड़ें और 4-अंक ID पाएं",
-      teacherLoginTitle: "👩‍🏫 शिक्षक लॉगिन (पिन / 4-अंक ID डालें)",
-      teacher4IdLbl: "शिक्षक पिन / 4-अंक ID *",
-      loginBtn: "🔓 लॉगिन करें",
-      teacherChoicesTitle: "👩‍🏫 शिक्षक विकल्प",
-      markAttBtn: "📸 हाजिरी लगाएं",
-      addKidsBtn: "➕ बच्चे जोड़ें",
-      sendHwBtn: "📚 होमवर्क भेजें",
-      kidsAttTitle: "📸 बच्चों की हाजिरी",
-      kidFaceRing: "👤 बच्चे का चेहरा रखें",
-      absentBtn: "❌ अनुपस्थित",
-      hwSendHeading: "📚 होमवर्क भेजें (अधिकतम 10 फोटो — रात 12:00 बजे रीसेट)",
-      hwSubjectLbl: "विषय / सूचना *",
-      hwSelectPhotosLbl: "फोटो चुनें (अधिकतम 10) *",
-      sendHwToKidsBtn: "📤 बच्चों की ID पर होमवर्क भेजें",
-      addKidHeading: "➕ बच्चे जोड़ें",
-      kidNameLbl: "बच्चे का नाम *",
-      fatherMobileLbl: "पिता का मोबाइल नंबर *",
-      motherNameLbl: "माता का नाम *",
-      kidPinAutoLbl: "बच्चे का पिन कोड (ऑटो)",
-      teacherSchoolInfoLbl: "शिक्षक तालुक / जिला / गांव / कक्षा",
-      saveKidGetId: "✅ बच्चा जोड़ें और 4-अंक ID पाएं",
-      kidsListHeading: "📋 बच्चों की ID सूची, छुट्टी कारण और 5 वर्ष PDF",
+      teachersSectionHeading: "👩‍🏫 शिक्षक विभाग — हाजिरी और जोड़ें", attTeachersBtn: "📸 हाजिरी लगाएं (शिक्षक)",
+      addTeacherBtn: "➕ शिक्षक जोड़ें", teacherFaceRing: "👤 शिक्षक का चेहरा रखें", teacher4IdPh: "शिक्षक 4-अंक पिन / ID",
+      tchNameLbl: "शिक्षक का नाम *", saveTeacherGetId: "✅ शिक्षक जोड़ें और 4-अंक ID पाएं",
+      teacherLoginTitle: "👩‍🏫 शिक्षक लॉगिन (पिन / 4-अंक ID डालें)", teacher4IdLbl: "शिक्षक पिन / 4-अंक ID *",
+      loginBtn: "🔓 लॉगिन करें", teacherChoicesTitle: "👩‍🏫 शिक्षक विकल्प", markAttBtn: "📸 हाजिरी लगाएं",
+      addKidsBtn: "➕ बच्चे जोड़ें", sendHwBtn: "📚 होमवर्क भेजें", kidsAttTitle: "📸 बच्चों की हाजिरी",
+      kidFaceRing: "👤 बच्चे का चेहरा रखें", absentBtn: "❌ अनुपस्थित",
+      hwSendHeading: "📚 होमवर्क भेजें (अधिकतम 10 फोटो — सुबह 8:00 बजे ऑटो डिलीट)",
+      hwSubjectLbl: "विषय / सूचना *", hwSelectPhotosLbl: "फोटो चुनें (अधिकतम 10) *",
+      sendHwToKidsBtn: "📤 बच्चों की ID पर होमवर्क भेजें", addKidHeading: "➕ बच्चे जोड़ें",
+      kidNameLbl: "बच्चे का नाम *", fatherMobileLbl: "पिता का मोबाइल नंबर *", motherNameLbl: "माता का नाम *",
+      kidPinAutoLbl: "बच्चे का पिन कोड (OK के बाद)", teacherSchoolInfoLbl: "शिक्षक तालुक / जिला / गांव / कक्षा",
+      saveKidGetId: "✅ बच्चा जोड़ें और 4-अंक ID पाएं", kidsListHeading: "📋 बच्चों की ID सूची, छुट्टी कारण और 5 वर्ष PDF",
       driverGpsHeading: "🚌 चालक लॉगिन — 4-अंक पिन / ID, वाहन नंबर और Google GPS",
-      driver4IdLbl: "चालक 4-अंक पिन / ID *",
-      turnOnGpsBtn: "🛰️ Google GPS चालू करें",
-      parentHwHeading: "📚 बच्चे की ID — सीधा होमवर्क फाइल और PDF",
-      parentBusHeading: "🚌 लाइव वाहन लोकेशन",
-      trackVehicleBtn: "📍 वाहन कहां है देखें",
-      parentLeaveHeading: "👨‍👩‍👧 अभिभावक — छुट्टी का कारण भेजें",
-      kidIdLbl: "बच्चे की ID *",
-      leaveReasonLbl: "आज स्कूल क्यों नहीं आ रहे? *",
-      sendLeaveReasonBtn: "📨 शिक्षक और बच्चे की ID पर भेजें",
-      vehModalTitle: "🚗 वाहन लोकेशन (Google GPS)",
-      openGoogleGpsBtn: "🛰️ Google GPS खोलें",
-      closeBtn: "बंद करें",
-      cancelBtn: "रद्द करें",
-      officeModalTitle: "📞 ऑफिस और प्लान विकल्प",
-      demo1WkBtn: "🧪 1 सप्ताह डेमो",
-      plan1MoBtn: "📅 1 महीना",
-      plan3MoBtn: "📅 3 महीने",
-      plan6MoBtn: "📅 6 महीने",
-      plan1YrBtn: "📅 1 वर्ष",
-      yearPdfTitle: "📅 PDF भाषा और वर्ष चुनें",
-      pdfLangLbl: "PDF भाषा चुनें",
-      addedSuccessTitle: "जोड़ा गया!",
-      okBtn: "✅ ठीक है",
+      driver4IdLbl: "चालक 4-अंक पिन / ID *", turnOnGpsBtn: "🛰️ Google GPS चालू करें",
+      parentHwHeading: "📚 बच्चे की ID — सीधा होमवर्क फाइल और PDF", parentBusHeading: "🚌 लाइव वाहन लोकेशन",
+      trackVehicleBtn: "📍 वाहन कहां है देखें", parentLeaveHeading: "👨‍👩‍👧 अभिभावक — छुट्टी का कारण भेजें",
+      kidIdLbl: "बच्चे की ID *", leaveReasonLbl: "आज स्कूल क्यों नहीं आ रहे? *",
+      sendLeaveReasonBtn: "📨 शिक्षक और बच्चे की ID पर भेजें", vehModalTitle: "🚗 वाहन लोकेशन (Google GPS)",
+      openGoogleGpsBtn: "🛰️ Google GPS खोलें", closeBtn: "बंद करें", cancelBtn: "रद्द करें",
+      officeModalTitle: "📞 ऑफिस और प्लान विकल्प", demo1WkBtn: "🧪 1 सप्ताह डेमो", plan1MoBtn: "📅 1 महीना",
+      plan3MoBtn: "📅 3 महीने", plan6MoBtn: "📅 6 महीने", plan1YrBtn: "📅 1 वर्ष",
+      yearPdfTitle: "📅 PDF भाषा और वर्ष चुनें", pdfLangLbl: "PDF भाषा चुनें",
+      addedSuccessTitle: "जोड़ा गया!", okBtn: "✅ ठीक है",
       welcomeAudioMsg: "डिजिटल हमारा स्कूल ऐप में आपका स्वागत है। नमस्कार।",
-      camSpeakPrompt: "कृपया अपना पूरा नाम बताएं।"
+      camSpeakPrompt: "कृपया अपना नाम बताएं।"
     }
   };
 
@@ -1907,8 +1689,9 @@
 
   function defaultData() {
     return {
-      lang: "en", // Default English as requested
+      lang: "en",
       lastDayKey: getTodayKey(),
+      lastHwCleanupDay: "",
       session: { screen: "home", principalId: null, principalUnlocked: false, principalTab: "drivers", teacherId: null },
       deletedCodes: [],
       schools: [],
@@ -1918,6 +1701,7 @@
       students: [],
       attendanceLogs: [],
       homeworks: [],
+      leaveReasons: [],
       driverGps: {}
     };
   }
@@ -1932,6 +1716,7 @@
       }
       const parsed = { ...defaultData(), ...JSON.parse(raw) };
       if (!parsed.lang) parsed.lang = "en";
+      if (!Array.isArray(parsed.leaveReasons)) parsed.leaveReasons = [];
       return parsed;
     } catch {
       return defaultData();
@@ -1950,6 +1735,12 @@
   let screenHistory = [appData.session.screen || "home"];
   let activeStream = null;
   let autoScanLoopTimer = null;
+  let voiceAttendanceRec = null;
+  let voiceAttendanceActive = false;
+  let voiceAttendanceRole = null;
+  let voiceAttendanceStatusEl = null;
+  let voiceAttendanceBadgeId = null;
+
   let attendanceCooldownMap = {};
   let spokenAlreadyMap = {};
 
@@ -1960,7 +1751,6 @@
   let pendingYearPdfHandler = null;
   let deferredInstallPrompt = null;
 
-  // Pending state for Face Confirmation Modal & Delete Confirmation Modal
   let pendingFaceConfirm = null;
   let pendingDeleteTarget = null;
 
@@ -2008,6 +1798,14 @@
     return appData.attendanceLogs.some(a => a.personId === personId && a.date === today);
   }
 
+  function getTodayLeaveReason(kidId) {
+    const today = getTodayKey();
+    const found = (appData.leaveReasons || []).find(r => r.kidId === kidId && r.date === today);
+    if (found) return found.reason;
+    const log = appData.attendanceLogs.find(a => a.personId === kidId && a.date === today && a.reason);
+    return log ? log.reason : "";
+  }
+
   function playWelcomeVoiceOnly() {
     const msg = getDict().welcomeAudioMsg || I18N.en.welcomeAudioMsg;
     speakTextAndThen(msg);
@@ -2017,21 +1815,36 @@
   function closeOfficePlanModal() { document.getElementById("officePlanModal").classList.add("hidden"); }
   function selectOfficeOption(lbl) { closeOfficePlanModal(); showToast(`📞 ${lbl}`); window.location.href = `tel:${SUPPORT_PHONE}`; }
 
+  // Auto-delete homework after 8:00 AM daily + midnight reset
   function checkScheduledResets() {
     const now = new Date();
     const today = getTodayKey();
     document.getElementById("liveClockDay").textContent = formatDayText(now);
 
+    let changed = false;
     if (appData.lastDayKey !== today) {
       appData.lastDayKey = today;
-      appData.homeworks = [];
       attendanceCooldownMap = {};
       spokenAlreadyMap = {};
+      changed = true;
+    }
+
+    const after8Am = now.getHours() >= 8;
+    if (after8Am && appData.homeworks && appData.homeworks.length) {
+      const oldHomeworks = appData.homeworks.filter(h => h.date !== today || now.getHours() >= 8);
+      if (oldHomeworks.length && appData.lastHwCleanupDay !== today) {
+        appData.homeworks = [];
+        appData.lastHwCleanupDay = today;
+        changed = true;
+        showToast(appData.lang === "kn" ? "ಬೆಳಗ್ಗೆ 8:00 ಗಂಟೆಯ ನಂತರ ಹೋಮ್‌ವರ್ಕ್ ಆಟೋ ಡಿಲೀಟ್ ಆಗಿದೆ!" : "Homework auto-deleted at 8:00 AM!");
+      }
+    }
+
+    if (changed) {
       saveData(appData);
       if (appData.session.principalId && appData.session.principalUnlocked) renderPrincipalDashboard();
       if (appData.session.teacherId) renderTeacherStudentDash();
       renderDirectParentHomeworks();
-      showToast(appData.lang === "kn" ? "ರಾತ್ರಿ 12:00 ಗಂಟೆಯ ಆಟೋ ರೀಸ್ಟಾರ್ಟ್ ಪೂರ್ಣವಾಗಿದೆ!" : (appData.lang === "hi" ? "रात 12:00 बजे ऑटो रीसेट पूर्ण!" : "12:00 AM Auto Restart Completed!"));
     }
   }
   setInterval(checkScheduledResets, 30000);
@@ -2065,7 +1878,7 @@
       u.onend = finish;
       u.onerror = finish;
       window.speechSynthesis.speak(u);
-      setTimeout(finish, Math.max(3500, Math.min(12000, msg.length * 120 + 1200)));
+      setTimeout(finish, Math.max(3000, Math.min(10000, msg.length * 110 + 1000)));
     } catch {
       if (onDone) onDone();
     }
@@ -2151,7 +1964,6 @@
     if (inp) inp.placeholder = g === "FEMALE" ? dict.lblFatherOrHusband : dict.lblFatherName;
   }
 
-  // ==================== LANGUAGE MODAL (ALL INDIAN LANGUAGES) ====================
   function openLanguageModal() {
     const grid = document.getElementById("languageListGrid");
     grid.innerHTML = INDIAN_LANGUAGES.map(l => `
@@ -2163,9 +1975,7 @@
     document.getElementById("languageModal").classList.remove("hidden");
   }
 
-  function closeLanguageModal() {
-    document.getElementById("languageModal").classList.add("hidden");
-  }
+  function closeLanguageModal() { document.getElementById("languageModal").classList.add("hidden"); }
 
   function populatePdfLanguageSelect() {
     const sel = document.getElementById("pdfDownloadLangSelect");
@@ -2183,9 +1993,7 @@
     if (appData.session.principalId && appData.session.principalUnlocked) renderPrincipalDashboard();
     if (appData.session.teacherId) renderTeacherStudentDash();
     const meta = getLangMeta(code);
-    const msg = code === "kn"
-      ? "ಕನ್ನಡ ಭಾಷೆ ಮತ್ತು ಆಡಿಯೋ ಸಕ್ರಿಯವಾಗಿದೆ"
-      : (code === "hi" ? "हिंदी भाषा और ऑडियो सक्रिय" : `${meta.name} language & audio active`);
+    const msg = code === "kn" ? "ಕನ್ನಡ ಭಾಷೆ ಮತ್ತು ಆಡಿಯೋ ಸಕ್ರಿಯವಾಗಿದೆ" : (code === "hi" ? "हिंदी भाषा और ऑडियो सक्रिय" : `${meta.name} language & audio active`);
     showToast(`🌐 ${msg}`);
     speakTextAndThen(msg);
   }
@@ -2224,6 +2032,135 @@
     rec.lang = getLangMeta(appData.lang).speech || "en-IN";
     rec.onresult = (ev) => { document.getElementById(inputId).value = ev.results[0][0].transcript; };
     rec.start();
+  }
+
+  // ==================== AUTO VOICE ATTENDANCE (NO BUTTON CLICK) ====================
+  function normalizeSpokenName(str) {
+    return (str || "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function findPersonBySpokenName(candidates, spokenText) {
+    const spokenNorm = normalizeSpokenName(spokenText);
+    if (!spokenNorm || spokenNorm.length < 2) return null;
+
+    // 1. Exact or full match first
+    for (const p of candidates) {
+      const pNorm = normalizeSpokenName(p.name);
+      if (pNorm && (spokenNorm === pNorm || spokenNorm.includes(pNorm))) return p;
+    }
+
+    // 2. Token match (every word of person's name present in spoken text)
+    const spokenTokens = spokenNorm.split(" ");
+    let best = null;
+    let bestScore = 0;
+    for (const p of candidates) {
+      const pTokens = normalizeSpokenName(p.name).split(" ").filter(Boolean);
+      if (!pTokens.length) continue;
+      const matchedCount = pTokens.filter(t => spokenTokens.includes(t)).length;
+      const score = matchedCount / pTokens.length;
+      if (matchedCount === pTokens.length && score > bestScore) {
+        best = p;
+        bestScore = score;
+      }
+    }
+    return best;
+  }
+
+  function startAutoVoiceAttendanceListener(role, statusEl, badgeId) {
+    stopVoiceAttendanceListener();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    voiceAttendanceRole = role;
+    voiceAttendanceStatusEl = statusEl;
+    voiceAttendanceBadgeId = badgeId;
+    voiceAttendanceActive = true;
+
+    const badge = document.getElementById(badgeId);
+    if (badge) {
+      badge.classList.remove("hidden");
+      badge.textContent = appData.lang === "kn" ? "🎙️ ನಿಮ್ಮ ಹೆಸರು ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದೆ..." : "🎙️ Listening for your name...";
+    }
+
+    const promptText = getDict().camSpeakPrompt;
+    if (statusEl) statusEl.textContent = `🔊 ${promptText}`;
+
+    speakTextAndThen(promptText, () => {
+      if (!voiceAttendanceActive || !SR) return;
+      const listenLoop = () => {
+        if (!voiceAttendanceActive) return;
+        try {
+          const rec = new SR();
+          voiceAttendanceRec = rec;
+          rec.lang = getLangMeta(appData.lang).speech || "kn-IN";
+          rec.interimResults = false;
+          rec.maxAlternatives = 3;
+
+          rec.onresult = (ev) => {
+            if (!voiceAttendanceActive) return;
+            const transcript = Array.from(ev.results[0]).map(r => r.transcript).join(" ");
+            if (statusEl) statusEl.textContent = `🎙️ "${transcript}"`;
+
+            let candidates = [];
+            if (role === "STUDENT") {
+              candidates = appData.session.teacherId
+                ? appData.students.filter(s => s.teacherId === appData.session.teacherId)
+                : appData.students;
+            } else if (role === "TEACHER") {
+              candidates = appData.teachers.filter(t => t.schoolId === appData.session.principalId);
+            } else if (role === "DRIVER") {
+              candidates = appData.drivers.filter(d => d.schoolId === appData.session.principalId);
+            } else if (role === "WORKER") {
+              candidates = appData.workers.filter(w => w.schoolId === appData.session.principalId);
+            }
+
+            const matched = findPersonBySpokenName(candidates, transcript);
+            if (!matched) {
+              const errMsg = appData.lang === "kn"
+                ? "ಹೆಸರು ಹೊಂದಾಣಿಕೆಯಾಗಿಲ್ಲ, ಮತ್ತೆ ಸ್ಪಷ್ಟವಾಗಿ ಹೆಸರು ಹೇಳಿ."
+                : "Name did not match, please say your name clearly.";
+              if (statusEl) statusEl.textContent = `❌ ${errMsg}`;
+              speakTextAndThen(errMsg);
+              return;
+            }
+
+            if (isMarkedToday(matched.id)) {
+              speakAlreadyMarkedOnce(matched, statusEl);
+              return;
+            }
+
+            if (canAutoTriggerPerson(matched.id)) {
+              stopVoiceAttendanceListener();
+              stopActiveCam();
+              if (role === "STUDENT") recordKidAttendance(matched, "Present", statusEl);
+              else recordStaffAttendance(matched, role, statusEl);
+            }
+          };
+
+          rec.onerror = () => {
+            if (voiceAttendanceActive) setTimeout(listenLoop, 800);
+          };
+          rec.onend = () => {
+            if (voiceAttendanceActive) setTimeout(listenLoop, 350);
+          };
+          rec.start();
+        } catch {
+          if (voiceAttendanceActive) setTimeout(listenLoop, 1200);
+        }
+      };
+      listenLoop();
+    });
+  }
+
+  function stopVoiceAttendanceListener() {
+    voiceAttendanceActive = false;
+    try { voiceAttendanceRec?.stop?.(); } catch {}
+    voiceAttendanceRec = null;
+    if (voiceAttendanceBadgeId) {
+      document.getElementById(voiceAttendanceBadgeId)?.classList.add("hidden");
+    }
   }
 
   function genUnique4Digit() {
@@ -2290,6 +2227,7 @@
   }
 
   function stopActiveCam() {
+    stopVoiceAttendanceListener();
     if (autoScanLoopTimer) { clearInterval(autoScanLoopTimer); autoScanLoopTimer = null; }
     if (activeStream) { activeStream.getTracks().forEach(t => { try { t.stop(); } catch {} }); activeStream = null; }
   }
@@ -2381,18 +2319,6 @@
     }, 480);
   }
 
-  function findBestAiFaceMatchInPool(candidates, liveAiRes, threshold = 0.88) {
-    if (!liveAiRes?.hasFace || !liveAiRes.descriptor) return null;
-    let bestPerson = null, bestScore = -1;
-    for (const person of candidates) {
-      const savedDesc = person.faceSig?.aiDescriptor;
-      if (!savedDesc) continue;
-      const score = window.aiFaceHelper.matchAiDescriptors(savedDesc, liveAiRes.descriptor);
-      if (score > bestScore) { bestScore = score; bestPerson = person; }
-    }
-    return bestScore >= threshold ? bestPerson : null;
-  }
-
   function canAutoTriggerPerson(personId) {
     const now = Date.now();
     if (now - (attendanceCooldownMap[personId] || 0) < 9000) return false;
@@ -2415,27 +2341,15 @@
     speakTextAndThen(msg);
   }
 
-  // ==================== FACE CONFIRMATION POPUP + AUDIO ====================
   function openFaceConfirmModal(person, role, statusEl) {
     if (pendingFaceConfirm) return;
     pendingFaceConfirm = { person, role, statusEl };
     document.getElementById("faceConfirmPhoto").src = person.photo || person.selfiePhoto || "";
     document.getElementById("faceConfirmIdBox").textContent = person.id;
-
     const msg = appData.lang === "kn"
       ? `ನಿಮ್ಮ ಹೆಸರು ${person.name}, ಐಡಿ ${person.id}. ಹೌದು ಎಂದರೆ ಹಾಜರಾತಿ ಹಾಕಲಾಗುತ್ತದೆ.`
-      : (appData.lang === "hi"
-          ? `आपका नाम ${person.name}, ID ${person.id}। हाँ दबाने पर हाजिरी लग जाएगी।`
-          : `Your name is ${person.name}, ID ${person.id}. Press Yes to mark attendance.`);
-
+      : `Your name is ${person.name}, ID ${person.id}. Press Yes to mark attendance.`;
     document.getElementById("faceConfirmMsg").textContent = msg;
-    document.getElementById("faceConfirmTitle").textContent = appData.lang === "kn"
-      ? "👤 ಮುಖ ಗುರುತಿಸಲಾಗಿದೆ"
-      : (appData.lang === "hi" ? "👤 चेहरा पहचाना गया" : "👤 Face Identified");
-    document.getElementById("faceConfirmYesBtn").textContent = appData.lang === "kn"
-      ? "✅ ಹೌದು (ಹಾಜರಾತಿ)"
-      : (appData.lang === "hi" ? "✅ हाँ (हाजिरी)" : "✅ Yes, Mark Attendance");
-
     document.getElementById("faceConfirmModal").classList.remove("hidden");
     speakTextAndThen(msg);
   }
@@ -2452,10 +2366,8 @@
   function cancelFaceAttendance() {
     pendingFaceConfirm = null;
     document.getElementById("faceConfirmModal").classList.add("hidden");
-    showToast(appData.lang === "kn" ? "ಮುಂದಿನ ವ್ಯಕ್ತಿಗೆ ಸಿದ್ಧವಾಗಿದೆ" : "Ready for next person");
   }
 
-  // ==================== PDF HELPERS ====================
   function getLastFiveYears() {
     const y = new Date().getFullYear();
     return [y, y - 1, y - 2, y - 3, y - 4];
@@ -2465,18 +2377,12 @@
     pendingYearPdfHandler = onYearPicked;
     populatePdfLanguageSelect();
     document.getElementById("yearPdfButtonsBox").innerHTML = getLastFiveYears().map(yr => `
-      <button type="button" class="btn btn-indigo" style="padding:11px;" onclick="choosePdfYear(${yr})">
-        📅 ${yr} PDF
-      </button>
+      <button type="button" class="btn btn-indigo" style="padding:11px;" onclick="choosePdfYear(${yr})">📅 ${yr} PDF</button>
     `).join("");
     document.getElementById("yearPdfModal").classList.remove("hidden");
   }
 
-  function closeYearPdfModal() {
-    document.getElementById("yearPdfModal").classList.add("hidden");
-    pendingYearPdfHandler = null;
-  }
-
+  function closeYearPdfModal() { document.getElementById("yearPdfModal").classList.add("hidden"); pendingYearPdfHandler = null; }
   function choosePdfYear(yr) {
     const chosenLang = document.getElementById("pdfDownloadLangSelect")?.value || appData.lang || "en";
     const cb = pendingYearPdfHandler;
@@ -2490,38 +2396,25 @@
       const canvas = document.createElement("canvas");
       canvas.width = cw; canvas.height = ch;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.fillStyle = "#312e81";
-      ctx.fillRect(40, 36, cw - 80, 74);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 30px 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif";
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = "#312e81"; ctx.fillRect(40, 36, cw - 80, 74);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif";
       ctx.fillText(titleText, 64, 84);
 
       const drawBody = (imgObj = null) => {
         if (imgObj) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(cw - 145, 215, 76, 0, Math.PI * 2);
-          ctx.closePath();
-          ctx.clip();
-          ctx.drawImage(imgObj, cw - 221, 139, 152, 152);
-          ctx.restore();
+          ctx.save(); ctx.beginPath(); ctx.arc(cw - 145, 215, 76, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+          ctx.drawImage(imgObj, cw - 221, 139, 152, 152); ctx.restore();
         }
-        let y = 158;
-        ctx.fillStyle = "#0f172a";
+        let y = 158; ctx.fillStyle = "#0f172a";
         headerLines.forEach((line, i) => {
           ctx.font = i === 0 ? "bold 25px 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif" : "22px 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif";
-          ctx.fillText(line, 56, y);
-          y += 42;
+          ctx.fillText(line, 56, y); y += 42;
         });
         y = Math.max(y + 18, 315);
         logLines.forEach((lText, idx) => {
-          y += 48;
-          ctx.strokeStyle = "#4f46e5";
-          ctx.strokeRect(56, y - 33, cw - 112, 40);
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "20px 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif";
+          y += 48; ctx.strokeStyle = "#4f46e5"; ctx.strokeRect(56, y - 33, cw - 112, 40);
+          ctx.fillStyle = "#0f172a"; ctx.font = "20px 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif";
           ctx.fillText(`${idx + 1}. ${lText}`, 68, y - 6);
         });
         resolve(canvas.toDataURL("image/jpeg", 0.85));
@@ -2550,42 +2443,20 @@
       const tVal = person.taluk || "-";
       const dVal = person.district || "-";
 
-      let titleTxt = `Digital Namma Shale — Report (${yearStr})`;
-      let headerLines = [
+      const titleTxt = pdfLang === "kn" ? `ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ — ${roleLabel} (${yearStr})` : `Digital Namma Shale — Report (${yearStr})`;
+      const headerLines = [
         `ID: ${person.id} | Name: ${person.name} | Father: ${fatherVal}`,
         `Village: ${vVal} | Taluk: ${tVal} | District: ${dVal} | Mobile: ${person.mobile || "-"}`,
         `Present: ${pCount} days | Absent: ${aCount} days`
       ];
-      let formattedLogs = logs.length
+      const formattedLogs = logs.length
         ? logs.map(l => `Date: ${l.date} | Time: ${l.time} | Status: ${l.status}${l.reason ? " (" + l.reason + ")" : ""}`)
         : [`Record for year ${yearStr}`];
-
-      if (pdfLang === "kn") {
-        titleTxt = `ಡಿಜಿಟಲ್ ನಮ್ಮ ಶಾಲೆ — ${roleLabel} (${yearStr})`;
-        headerLines = [
-          `ಐಡಿ: ${person.id} | ಹೆಸರು: ${person.name} | ತಂದೆ: ${fatherVal}`,
-          `ಊರು: ${vVal} | ತಾಲೂಕು: ${tVal} | ಜಿಲ್ಲೆ: ${dVal} | ಮೊಬೈಲ್: ${person.mobile || "-"}`,
-          `ಹಾಜರಿ: ${pCount} ದಿನ | ಗೈರು: ${aCount} ದಿನ`
-        ];
-        formattedLogs = logs.length
-          ? logs.map(l => `ದಿನಾಂಕ: ${l.date} (${l.dayName || ""}) | ಸಮಯ: ${l.time} | ಸ್ಥಿತಿ: ${l.status === "Present" ? "ಹಾಜರಿ" : "ಗೈರು"}${l.reason ? " - " + l.reason : ""}`)
-          : [`${yearStr} ನೇ ವರ್ಷದ ದಾಖಲೆ`];
-      } else if (pdfLang === "hi") {
-        titleTxt = `डिजिटल हमारा स्कूल — रिपोर्ट (${yearStr})`;
-        headerLines = [
-          `ID: ${person.id} | नाम: ${person.name} | पिता: ${fatherVal}`,
-          `गांव: ${vVal} | तालुक: ${tVal} | जिला: ${dVal} | मोबाइल: ${person.mobile || "-"}`,
-          `उपस्थित: ${pCount} दिन | अनुपस्थित: ${aCount} दिन`
-        ];
-        formattedLogs = logs.length
-          ? logs.map(l => `दिनांक: ${l.date} | समय: ${l.time} | स्थिति: ${l.status === "Present" ? "उपस्थित" : "अनुपस्थित"}${l.reason ? " (" + l.reason + ")" : ""}`)
-          : [`वर्ष ${yearStr} का रिकॉर्ड`];
-      }
 
       const imgData = await createReportCanvasWithPhoto(titleTxt, headerLines, formattedLogs.slice(0, 22), person.photo || person.selfiePhoto || "");
       doc.addImage(imgData, "JPEG", 0, 0, 210, 297);
       doc.save(`Digital_Namma_Shale_${person.id}_${selectedYear}_${pdfLang}.pdf`);
-      showToast(`📄 ${selectedYear} PDF (${pdfLang.toUpperCase()}) Downloaded!`);
+      showToast(`📄 ${selectedYear} PDF Downloaded!`);
     });
   }
 
@@ -2611,9 +2482,7 @@
         `ID: ${p.id} | ${label}: ${p.name} | Father: ${p.fatherName || p.guardianName || "-"}`,
         `Village: ${p.village || school.village || "-"} | Taluk: ${p.taluk || school.taluk || "-"} | District: ${p.district || school.district || "-"}`
       ];
-      const formattedLogs = logs.length
-        ? logs.slice(0, 20).map(l => `Date: ${l.date} | Time: ${l.time} | Status: ${l.status}`)
-        : [`Date: ${getTodayKey()} | Record Ready`];
+      const formattedLogs = logs.length ? logs.slice(0, 20).map(l => `Date: ${l.date} | Time: ${l.time} | Status: ${l.status}`) : [`Date: ${getTodayKey()} | Record Ready`];
       const imgData = await createReportCanvasWithPhoto(`${getDict().brandTitle} — ${school.schoolName}`, headerLines, formattedLogs, p.photo || p.selfiePhoto || "");
       doc.addImage(imgData, "JPEG", 0, 0, 210, 297);
     }
@@ -2622,50 +2491,34 @@
   }
 
   function openPrincipalEntryGate() {
-    appData = loadData();
-    window.appData = appData;
-    appData.session.principalUnlocked = false;
-    saveData(appData);
+    appData = loadData(); window.appData = appData;
+    appData.session.principalUnlocked = false; saveData(appData);
     openScreen("principal");
   }
 
   function setupPrincipalViewState() {
-    ["pPinGateBox", "pAuthChoiceBox", "pNewLoginBox", "pOldLoginBox", "pMembershipGateBox", "pDashBox"].forEach(id => {
-      document.getElementById(id).classList.add("hidden");
-    });
+    ["pPinGateBox", "pAuthChoiceBox", "pNewLoginBox", "pOldLoginBox", "pMembershipGateBox", "pDashBox"].forEach(id => document.getElementById(id).classList.add("hidden"));
     if (appData.session.principalId && !appData.session.principalUnlocked) {
       document.getElementById("pGateCodeInput").value = "";
       document.getElementById("pPinGateBox").classList.remove("hidden");
-    } else if (appData.session.principalId && appData.session.principalUnlocked) {
-      renderPrincipalDashboard();
-    } else {
-      document.getElementById("pAuthChoiceBox").classList.remove("hidden");
-    }
+    } else if (appData.session.principalId && appData.session.principalUnlocked) renderPrincipalDashboard();
+    else document.getElementById("pAuthChoiceBox").classList.remove("hidden");
   }
 
   function verifyPrincipalPinGate(e) {
     e.preventDefault();
     const code = document.getElementById("pGateCodeInput").value.trim();
     if (appData.deletedCodes.includes(code)) { showToast("❌ This ID is deleted!"); return; }
-    if (code === appData.session.principalId) {
-      appData.session.principalUnlocked = true;
-      saveData(appData);
-      renderPrincipalDashboard();
-    } else showToast("❌ Wrong PIN / 4-Digit Code!");
+    if (code === appData.session.principalId) { appData.session.principalUnlocked = true; saveData(appData); renderPrincipalDashboard(); }
+    else showToast("❌ Wrong PIN / 4-Digit Code!");
   }
 
-  function openPrincipalAuthChoice() {
-    appData.session.principalId = null;
-    appData.session.principalUnlocked = false;
-    saveData(appData);
-    setupPrincipalViewState();
-  }
+  function openPrincipalAuthChoice() { appData.session.principalId = null; appData.session.principalUnlocked = false; saveData(appData); setupPrincipalViewState(); }
 
   function showPrincipalMode(mode) {
     document.getElementById("pNewLoginBox").classList.toggle("hidden", mode !== "new");
     document.getElementById("pOldLoginBox").classList.toggle("hidden", mode !== "old");
-    if (mode === "new") startRegLiveness("PRINCIPAL", "user");
-    else stopActiveCam();
+    if (mode === "new") startRegLiveness("PRINCIPAL", "user"); else stopActiveCam();
   }
 
   function submitNewPrincipalLogin(e) {
@@ -2673,30 +2526,15 @@
     if (!authSnapPhoto) { showToast("⚠️ Please capture face in front of camera!"); return; }
     const id = genUnique4Digit();
     const school = {
-      id,
-      district: document.getElementById("pNewDistrict").value.trim(),
-      taluk: document.getElementById("pNewTaluk").value.trim(),
-      village: document.getElementById("pNewVillage").value.trim(),
-      mobile: document.getElementById("pNewMobile").value.trim(),
-      gender: document.getElementById("pNewGender").value,
-      guardianName: document.getElementById("pNewGuardian").value.trim(),
-      principalName: document.getElementById("pNewName").value.trim(),
-      schoolType: document.getElementById("pNewSchoolType").value,
-      schoolName: document.getElementById("pNewSchoolName").value.trim(),
-      photo: authSnapPhoto,
-      faceSig: authFaceSig,
-      membershipApproved: true
+      id, district: document.getElementById("pNewDistrict").value.trim(), taluk: document.getElementById("pNewTaluk").value.trim(),
+      village: document.getElementById("pNewVillage").value.trim(), mobile: document.getElementById("pNewMobile").value.trim(),
+      gender: document.getElementById("pNewGender").value, guardianName: document.getElementById("pNewGuardian").value.trim(),
+      principalName: document.getElementById("pNewName").value.trim(), schoolType: document.getElementById("pNewSchoolType").value,
+      schoolName: document.getElementById("pNewSchoolName").value.trim(), photo: authSnapPhoto, faceSig: authFaceSig, membershipApproved: true
     };
-    appData.schools.push(school);
-    appData.session.principalId = id;
-    appData.session.principalUnlocked = true;
-    saveData(appData);
-    stopActiveCam();
-    authSnapPhoto = ""; authFaceSig = null;
-    document.getElementById("pAuthSnapWrap").classList.add("hidden");
-    e.target.reset();
-    renderPrincipalDashboard();
-    showFourId(id, `${school.principalName} — ${school.schoolName}`, school.photo);
+    appData.schools.push(school); appData.session.principalId = id; appData.session.principalUnlocked = true; saveData(appData);
+    stopActiveCam(); authSnapPhoto = ""; authFaceSig = null; document.getElementById("pAuthSnapWrap").classList.add("hidden"); e.target.reset();
+    renderPrincipalDashboard(); showFourId(id, `${school.principalName} — ${school.schoolName}`, school.photo);
   }
 
   function submitOldPrincipalLogin(e) {
@@ -2705,28 +2543,15 @@
     if (appData.deletedCodes.includes(pid)) { showToast("❌ This ID is deleted!"); return; }
     const school = appData.schools.find(s => s.id === pid);
     if (!school) { showToast("❌ ID not found!"); return; }
-    appData.session.principalId = school.id;
-    appData.session.principalUnlocked = true;
-    saveData(appData);
-    renderPrincipalDashboard();
+    appData.session.principalId = school.id; appData.session.principalUnlocked = true; saveData(appData); renderPrincipalDashboard();
   }
 
   function requestNewPermissionForSchool() {
     const school = appData.schools.find(s => s.id === appData.session.principalId);
-    if (!school) return;
-    school.membershipApproved = true;
-    saveData(appData);
-    renderPrincipalDashboard();
-    showToast("✅ Permission active!");
+    if (!school) return; school.membershipApproved = true; saveData(appData); renderPrincipalDashboard(); showToast("✅ Permission active!");
   }
 
-  function logoutPrincipal() {
-    stopActiveCam();
-    appData.session.principalId = null;
-    appData.session.principalUnlocked = false;
-    saveData(appData);
-    renderScreen("principal");
-  }
+  function logoutPrincipal() { stopActiveCam(); appData.session.principalId = null; appData.session.principalUnlocked = false; saveData(appData); renderScreen("principal"); }
 
   function populateSchoolAutoFields(school) {
     if (!school) return;
@@ -2743,8 +2568,7 @@
   }
 
   function renderPrincipalDashboard() {
-    appData = loadData();
-    window.appData = appData;
+    appData = loadData(); window.appData = appData;
     const school = appData.schools.find(s => s.id === appData.session.principalId);
     if (!school) { setupPrincipalViewState(); return; }
     ["pPinGateBox", "pAuthChoiceBox", "pNewLoginBox", "pOldLoginBox", "pMembershipGateBox"].forEach(id => document.getElementById(id).classList.add("hidden"));
@@ -2765,14 +2589,12 @@
     const dwToday = appData.attendanceLogs.filter(a => a.schoolId === school.id && (a.role === "DRIVER" || a.role === "WORKER") && a.date === today && a.status === "Present").length;
     document.getElementById("cntDwTotal").textContent = dwTotal;
     document.getElementById("cntDwToday").textContent = dwToday;
-
     switchPrincipalTab(appData.session.principalTab || "drivers");
   }
 
   function switchPrincipalTab(tab) {
     stopActiveCam();
-    appData.session.principalTab = tab;
-    saveData(appData);
+    appData.session.principalTab = tab; saveData(appData);
     ["teachers", "drivers", "workers", "kids"].forEach(t => {
       const btn = document.getElementById("btnRole" + t.charAt(0).toUpperCase() + t.slice(1));
       if (btn) btn.classList.toggle("active", t === tab);
@@ -2786,31 +2608,18 @@
   }
 
   function openPrincipalTeachersPage() {
-    stopActiveCam();
-    openScreen("principalTeachers");
+    stopActiveCam(); openScreen("principalTeachers");
     const school = appData.schools.find(s => s.id === appData.session.principalId);
-    populateSchoolAutoFields(school);
-    renderTeachersList();
+    populateSchoolAutoFields(school); renderTeachersList();
   }
 
   function openPrincipalStaffForm(role) {
-    stopActiveCam();
-    staffSnapPhoto = ""; staffFaceSig = null;
+    stopActiveCam(); staffSnapPhoto = ""; staffFaceSig = null;
     const school = appData.schools.find(s => s.id === appData.session.principalId);
     populateSchoolAutoFields(school);
-    if (role === "TEACHER") {
-      document.getElementById("teacherAttCamBox").classList.add("hidden");
-      document.getElementById("teacherAddFormBox").classList.remove("hidden");
-      startRegLiveness("TEACHER", "user");
-    } else if (role === "DRIVER") {
-      document.getElementById("driverAttCamBox").classList.add("hidden");
-      document.getElementById("driverAddFormBox").classList.remove("hidden");
-      startRegLiveness("DRIVER", "user");
-    } else if (role === "WORKER") {
-      document.getElementById("workerAttCamBox").classList.add("hidden");
-      document.getElementById("workerAddFormBox").classList.remove("hidden");
-      startRegLiveness("WORKER", "user");
-    }
+    if (role === "TEACHER") { document.getElementById("teacherAttCamBox").classList.add("hidden"); document.getElementById("teacherAddFormBox").classList.remove("hidden"); startRegLiveness("TEACHER", "user"); }
+    else if (role === "DRIVER") { document.getElementById("driverAttCamBox").classList.add("hidden"); document.getElementById("driverAddFormBox").classList.remove("hidden"); startRegLiveness("DRIVER", "user"); }
+    else if (role === "WORKER") { document.getElementById("workerAttCamBox").classList.add("hidden"); document.getElementById("workerAddFormBox").classList.remove("hidden"); startRegLiveness("WORKER", "user"); }
   }
 
   function addStaffMember(e, role) {
@@ -2821,122 +2630,43 @@
     const id = genUnique4Digit();
 
     if (role === "TEACHER") {
-      const obj = {
-        id, schoolId: school.id, schoolName: school.schoolName,
-        name: document.getElementById("tchName").value.trim(),
-        mobile: document.getElementById("tchMobile").value.trim(),
-        gender: document.getElementById("tchGender").value,
-        guardianName: document.getElementById("tchGuardian").value.trim(),
-        fatherName: document.getElementById("tchGuardian").value.trim(),
-        village: document.getElementById("tchVillage").value.trim(),
-        taluk: document.getElementById("tchTaluk").value.trim(),
-        district: document.getElementById("tchDistrict").value.trim(),
-        className: document.getElementById("tchClass").value.trim(),
-        photo: staffSnapPhoto, faceSig: staffFaceSig
-      };
-      appData.teachers.push(obj);
-      saveData(appData);
-      stopActiveCam(); e.target.reset(); populateSchoolAutoFields(school);
-      document.getElementById("teacherAddFormBox").classList.add("hidden");
-      document.getElementById("teacherSnapWrap").classList.add("hidden");
-      renderTeachersList();
-      showFourId(id, `${obj.name} — ID ${id}`, obj.photo);
+      const obj = { id, schoolId: school.id, schoolName: school.schoolName, name: document.getElementById("tchName").value.trim(), mobile: document.getElementById("tchMobile").value.trim(), gender: document.getElementById("tchGender").value, guardianName: document.getElementById("tchGuardian").value.trim(), fatherName: document.getElementById("tchGuardian").value.trim(), village: document.getElementById("tchVillage").value.trim(), taluk: document.getElementById("tchTaluk").value.trim(), district: document.getElementById("tchDistrict").value.trim(), className: document.getElementById("tchClass").value.trim(), photo: staffSnapPhoto, faceSig: staffFaceSig };
+      appData.teachers.push(obj); saveData(appData); stopActiveCam(); e.target.reset(); populateSchoolAutoFields(school);
+      document.getElementById("teacherAddFormBox").classList.add("hidden"); document.getElementById("teacherSnapWrap").classList.add("hidden");
+      renderTeachersList(); showFourId(id, `${obj.name} — ID ${id}`, obj.photo);
     } else if (role === "DRIVER") {
-      const obj = {
-        id, schoolId: school.id, schoolName: school.schoolName,
-        name: document.getElementById("drvName").value.trim(),
-        mobile: document.getElementById("drvMobile").value.trim(),
-        gender: document.getElementById("drvGender").value,
-        guardianName: document.getElementById("drvGuardian").value.trim(),
-        fatherName: document.getElementById("drvGuardian").value.trim(),
-        village: document.getElementById("drvVillage").value.trim(),
-        taluk: document.getElementById("drvTaluk").value.trim(),
-        district: document.getElementById("drvDistrict").value.trim(),
-        className: document.getElementById("drvClass").value.trim(),
-        vehicleNo: document.getElementById("drvVehicleNo").value.trim().toUpperCase(),
-        photo: staffSnapPhoto, selfiePhoto: staffSnapPhoto, faceSig: staffFaceSig
-      };
-      appData.drivers.push(obj);
-      saveData(appData);
-      stopActiveCam(); e.target.reset(); populateSchoolAutoFields(school);
-      document.getElementById("driverAddFormBox").classList.add("hidden");
-      document.getElementById("driverSnapWrap").classList.add("hidden");
-      renderPrincipalDashboard();
-      showFourId(id, `${obj.name} — ID ${id}`, obj.photo);
+      const obj = { id, schoolId: school.id, schoolName: school.schoolName, name: document.getElementById("drvName").value.trim(), mobile: document.getElementById("drvMobile").value.trim(), gender: document.getElementById("drvGender").value, guardianName: document.getElementById("drvGuardian").value.trim(), fatherName: document.getElementById("drvGuardian").value.trim(), village: document.getElementById("drvVillage").value.trim(), taluk: document.getElementById("drvTaluk").value.trim(), district: document.getElementById("drvDistrict").value.trim(), className: document.getElementById("drvClass").value.trim(), vehicleNo: document.getElementById("drvVehicleNo").value.trim().toUpperCase(), photo: staffSnapPhoto, selfiePhoto: staffSnapPhoto, faceSig: staffFaceSig };
+      appData.drivers.push(obj); saveData(appData); stopActiveCam(); e.target.reset(); populateSchoolAutoFields(school);
+      document.getElementById("driverAddFormBox").classList.add("hidden"); document.getElementById("driverSnapWrap").classList.add("hidden");
+      renderPrincipalDashboard(); showFourId(id, `${obj.name} — ID ${id}`, obj.photo);
     } else if (role === "WORKER") {
-      const obj = {
-        id, schoolId: school.id, schoolName: school.schoolName,
-        name: document.getElementById("wrkName").value.trim(),
-        mobile: document.getElementById("wrkMobile").value.trim(),
-        gender: document.getElementById("wrkGender").value,
-        guardianName: document.getElementById("wrkGuardian").value.trim(),
-        fatherName: document.getElementById("wrkGuardian").value.trim(),
-        village: document.getElementById("wrkVillage").value.trim(),
-        taluk: document.getElementById("wrkTaluk").value.trim(),
-        district: document.getElementById("wrkDistrict").value.trim(),
-        className: document.getElementById("wrkClass").value.trim(),
-        photo: staffSnapPhoto, faceSig: staffFaceSig
-      };
-      appData.workers.push(obj);
-      saveData(appData);
-      stopActiveCam(); e.target.reset(); populateSchoolAutoFields(school);
-      document.getElementById("workerAddFormBox").classList.add("hidden");
-      document.getElementById("workerSnapWrap").classList.add("hidden");
-      renderPrincipalDashboard();
-      showFourId(id, `${obj.name} — ID ${id}`, obj.photo);
+      const obj = { id, schoolId: school.id, schoolName: school.schoolName, name: document.getElementById("wrkName").value.trim(), mobile: document.getElementById("wrkMobile").value.trim(), gender: document.getElementById("wrkGender").value, guardianName: document.getElementById("wrkGuardian").value.trim(), fatherName: document.getElementById("wrkGuardian").value.trim(), village: document.getElementById("wrkVillage").value.trim(), taluk: document.getElementById("wrkTaluk").value.trim(), district: document.getElementById("wrkDistrict").value.trim(), className: document.getElementById("wrkClass").value.trim(), photo: staffSnapPhoto, faceSig: staffFaceSig };
+      appData.workers.push(obj); saveData(appData); stopActiveCam(); e.target.reset(); populateSchoolAutoFields(school);
+      document.getElementById("workerAddFormBox").classList.add("hidden"); document.getElementById("workerSnapWrap").classList.add("hidden");
+      renderPrincipalDashboard(); showFourId(id, `${obj.name} — ID ${id}`, obj.photo);
     }
     staffSnapPhoto = ""; staffFaceSig = null;
   }
 
   function startPrincipalStaffAttendance(role) {
-    if (role === "TEACHER") {
-      document.getElementById("teacherAddFormBox").classList.add("hidden");
-      document.getElementById("teacherAttCamBox").classList.remove("hidden");
-      startStaffAttCam("TEACHER", "environment");
-    } else if (role === "DRIVER") {
-      document.getElementById("driverAddFormBox").classList.add("hidden");
-      document.getElementById("driverAttCamBox").classList.remove("hidden");
-      startStaffAttCam("DRIVER", "environment");
-    } else if (role === "WORKER") {
-      document.getElementById("workerAddFormBox").classList.add("hidden");
-      document.getElementById("workerAttCamBox").classList.remove("hidden");
-      startStaffAttCam("WORKER", "environment");
-    }
+    if (role === "TEACHER") { document.getElementById("teacherAddFormBox").classList.add("hidden"); document.getElementById("teacherAttCamBox").classList.remove("hidden"); startStaffAttCam("TEACHER", "environment"); }
+    else if (role === "DRIVER") { document.getElementById("driverAddFormBox").classList.add("hidden"); document.getElementById("driverAttCamBox").classList.remove("hidden"); startStaffAttCam("DRIVER", "environment"); }
+    else if (role === "WORKER") { document.getElementById("workerAddFormBox").classList.add("hidden"); document.getElementById("workerAttCamBox").classList.remove("hidden"); startStaffAttCam("WORKER", "environment"); }
   }
 
   async function startStaffAttCam(role, facing = "environment") {
     const cfgMap = {
-      TEACHER: { vid: "teacherAttVideo", can: "teacherAttCanvas", ring: "teacherAttRing", status: "teacherAttStatus", list: appData.teachers },
-      DRIVER: { vid: "driverAttVideo", can: "driverAttCanvas", ring: "driverAttRing", status: "driverAttStatus", list: appData.drivers },
-      WORKER: { vid: "workerAttVideo", can: "workerAttCanvas", ring: "workerAttRing", status: "workerAttStatus", list: appData.workers }
+      TEACHER: { vid: "teacherAttVideo", can: "teacherAttCanvas", ring: "teacherAttRing", status: "teacherAttStatus", badge: "teacherVoiceBadge" },
+      DRIVER: { vid: "driverAttVideo", can: "driverAttCanvas", ring: "driverAttRing", status: "driverAttStatus", badge: "driverVoiceBadge" },
+      WORKER: { vid: "workerAttVideo", can: "workerAttCanvas", ring: "workerAttRing", status: "workerAttStatus", badge: "workerVoiceBadge" }
     };
     const cfg = cfgMap[role];
     if (!cfg) return;
     const v = document.getElementById(cfg.vid);
     const c = document.getElementById(cfg.can);
-    const ringEl = document.getElementById(cfg.ring);
     const statusEl = document.getElementById(cfg.status);
     await openCamOnVideo(v, facing);
-
-    // Speak "Please tell your full name" when camera opens
-    speakTextAndThen(getDict().camSpeakPrompt);
-
-    autoScanLoopTimer = setInterval(() => {
-      if (!activeStream || !v.videoWidth || !window.aiFaceHelper?.isReady()) return;
-      if (pendingFaceConfirm) return;
-      window.aiFaceHelper.drawNormalizedVideoToCanvas(v, c);
-      const aiRes = window.aiFaceHelper.analyzeFrameWithAi(c);
-      if (!aiRes?.hasFace) { ringEl.classList.remove("ok-ring"); return; }
-      ringEl.classList.add("ok-ring");
-      const candidates = cfg.list.filter(p => p.schoolId === appData.session.principalId);
-      const matched = findBestAiFaceMatchInPool(candidates, aiRes, 0.88);
-      if (matched) {
-        if (isMarkedToday(matched.id)) { speakAlreadyMarkedOnce(matched, statusEl); return; }
-        if (canAutoTriggerPerson(matched.id)) {
-          openFaceConfirmModal(matched, role, statusEl);
-        }
-      }
-    }, 450);
+    startAutoVoiceAttendanceListener(role, statusEl, cfg.badge);
   }
 
   function submitManualStaffFallback(role) {
@@ -2963,30 +2693,20 @@
     const fatherVal = person.fatherName || person.guardianName || "";
     const voiceMsg = appData.lang === "kn"
       ? `${person.name}, ${fatherVal ? "ತಂದೆ " + fatherVal + ", " : ""}ಐಡಿ ${person.id}, ಇವತ್ತು ಹಾಜರಾತಿ ಆಗಿದೆ.`
-      : (appData.lang === "hi"
-          ? `${person.name}, ${fatherVal ? "पिता " + fatherVal + ", " : ""}ID ${person.id}, आज की हाजिरी हो गई है।`
-          : `${person.name}, ${fatherVal ? "father " + fatherVal + ", " : ""}ID ${person.id}, attendance marked successfully.`);
+      : `${person.name}, ${fatherVal ? "father " + fatherVal + ", " : ""}ID ${person.id}, attendance marked successfully.`;
 
     if (statusEl) statusEl.textContent = `✅ ${voiceMsg}`;
     showToast(`✅ ${voiceMsg}`);
-    if (role === "TEACHER") renderTeachersList();
-    else renderPrincipalDashboard();
+    if (role === "TEACHER") renderTeachersList(); else renderPrincipalDashboard();
 
     const waMsg = `${getDict().brandTitle}\nID: *${person.id}* | Name: *${person.name}*${fatherVal ? ` | Father: *${fatherVal}*` : ""}\nAttendance Successful (${dateStr} • ${timeStr})\n${getAppClickPromptText()}`;
     speakTextAndThen(voiceMsg, () => openCleanWhatsAppMessage(person.mobile, waMsg));
   }
 
-  // ==================== DELETE WITH OK / CANCEL CONFIRMATION MODAL ====================
   function deleteRecord(type, id) {
     pendingDeleteTarget = { type, id };
-    document.getElementById("delConfirmTitle").textContent = appData.lang === "kn"
-      ? "ಡಿಲೀಟ್ ದೃಢೀಕರಣ"
-      : (appData.lang === "hi" ? "हटाने की पुष्टि" : "Delete Confirmation");
-    document.getElementById("delConfirmMsg").textContent = appData.lang === "kn"
-      ? `ಐಡಿ ${id} ಅನ್ನು ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ? ಓಕೆ ಒತ್ತಿದರೆ ಡಿಲೀಟ್ ಆಗುತ್ತದೆ.`
-      : (appData.lang === "hi"
-          ? `क्या आप ID ${id} को हटाना चाहते हैं?`
-          : `Are you sure you want to delete ID ${id}?`);
+    document.getElementById("delConfirmTitle").textContent = appData.lang === "kn" ? "ಡಿಲೀಟ್ ದೃಢೀಕರಣ" : "Delete Confirmation";
+    document.getElementById("delConfirmMsg").textContent = appData.lang === "kn" ? `ಐಡಿ ${id} ಅನ್ನು ಡಿಲೀಟ್ ಮಾಡಬೇಕೇ?` : `Are you sure you want to delete ID ${id}?`;
     document.getElementById("deleteConfirmModal").classList.remove("hidden");
   }
 
@@ -3009,16 +2729,26 @@
     if (appData.session.screen === "teacherStudent") { renderKidsList(); renderTeacherAttendanceKidsList(); if (appData.session.teacherId) refreshTeacherKidsCounts(appData.session.teacherId); }
   }
 
-  function cancelDeleteRecord() {
-    pendingDeleteTarget = null;
-    document.getElementById("deleteConfirmModal").classList.add("hidden");
-  }
+  function cancelDeleteRecord() { pendingDeleteTarget = null; document.getElementById("deleteConfirmModal").classList.add("hidden"); }
 
-  function renderPersonRowHtml(p, roleLabel, deleteType) {
+  function renderPersonRowHtml(p, roleLabel, deleteType, options = {}) {
+    const showAdminActions = options.showAdminActions !== false; // Principal sees PDF & Delete; Teacher does NOT see them on kids
     const marked = isMarkedToday(p.id);
+    const leaveReason = deleteType === "student" ? getTodayLeaveReason(p.id) : "";
     const statusBadge = marked
-      ? `<span class="badge badge-ok">${appData.lang === "kn" ? "ಇವತ್ತು ಹಾಜರಾತಿ ಆಗಿದೆ" : (appData.lang === "hi" ? "आज हाजिरी हो गई" : "Today Present")}</span>`
+      ? `<span class="badge badge-ok">${appData.lang === "kn" ? "ಇವತ್ತು ಹಾಜರಾತಿ ಆಗಿದೆ" : "Today Present"}</span>`
       : "";
+    const reasonHtml = leaveReason
+      ? `<div style="margin-top:4px;"><span class="badge badge-reason">📝 ${appData.lang === "kn" ? "ರಜೆ ಕಾರಣ" : "Leave"}: ${leaveReason}</span></div>`
+      : "";
+
+    const actionButtons = showAdminActions ? `
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-indigo" style="padding:6px 10px; font-size:0.74rem;" onclick="downloadPersonPdfWithYearPrompt(appData.${deleteType === 'student' ? 'students' : (deleteType === 'teacher' ? 'teachers' : (deleteType === 'driver' ? 'drivers' : 'workers'))}.find(x=>x.id==='${p.id}'), '${roleLabel}')">📥 PDF</button>
+        <button type="button" class="btn btn-red" style="padding:6px 10px; font-size:0.74rem;" onclick="deleteRecord('${deleteType}', '${p.id}')">🗑️ ${appData.lang === "kn" ? "ಡಿಲೀಟ್" : "Delete"}</button>
+      </div>
+    ` : "";
+
     return `
       <div class="list-row">
         <div style="display:flex; align-items:center; gap:9px;">
@@ -3030,34 +2760,32 @@
             <div style="font-size:0.74rem; color:var(--muted);">
               ${p.village || "-"} • ${p.taluk || "-"} • ${p.district || "-"}
             </div>
+            ${reasonHtml}
           </div>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-indigo" style="padding:6px 10px; font-size:0.74rem;" onclick="downloadPersonPdfWithYearPrompt(appData.${deleteType === 'student' ? 'students' : (deleteType === 'teacher' ? 'teachers' : (deleteType === 'driver' ? 'drivers' : 'workers'))}.find(x=>x.id==='${p.id}'), '${roleLabel}')">📥 PDF</button>
-          <button type="button" class="btn btn-red" style="padding:6px 10px; font-size:0.74rem;" onclick="deleteRecord('${deleteType}', '${p.id}')">🗑️ ${appData.lang === "kn" ? "ಡಿಲೀಟ್" : (appData.lang === "hi" ? "हटाएं" : "Delete")}</button>
-        </div>
+        ${actionButtons}
       </div>
     `;
   }
 
   function renderTeachersList() {
     const list = appData.session.principalId ? appData.teachers.filter(t => t.schoolId === appData.session.principalId) : appData.teachers;
-    document.getElementById("pTeachersList").innerHTML = list.length ? list.map(t => renderPersonRowHtml(t, "Teacher", "teacher")).join("") : `<p style="font-size:0.8rem; color:var(--muted);">Teacher IDs appear here.</p>`;
+    document.getElementById("pTeachersList").innerHTML = list.length ? list.map(t => renderPersonRowHtml(t, "Teacher", "teacher", { showAdminActions: true })).join("") : `<p style="font-size:0.8rem; color:var(--muted);">Teacher IDs appear here.</p>`;
   }
 
   function renderDriversList() {
     const list = appData.drivers.filter(d => d.schoolId === appData.session.principalId);
-    document.getElementById("pDriversList").innerHTML = list.length ? list.map(d => renderPersonRowHtml(d, "Driver", "driver")).join("") : `<p style="font-size:0.8rem; color:var(--muted);">Driver IDs appear here.</p>`;
+    document.getElementById("pDriversList").innerHTML = list.length ? list.map(d => renderPersonRowHtml(d, "Driver", "driver", { showAdminActions: true })).join("") : `<p style="font-size:0.8rem; color:var(--muted);">Driver IDs appear here.</p>`;
   }
 
   function renderWorkersList() {
     const list = appData.workers.filter(w => w.schoolId === appData.session.principalId);
-    document.getElementById("pWorkersList").innerHTML = list.length ? list.map(w => renderPersonRowHtml(w, "Worker", "worker")).join("") : `<p style="font-size:0.8rem; color:var(--muted);">Worker IDs appear here.</p>`;
+    document.getElementById("pWorkersList").innerHTML = list.length ? list.map(w => renderPersonRowHtml(w, "Worker", "worker", { showAdminActions: true })).join("") : `<p style="font-size:0.8rem; color:var(--muted);">Worker IDs appear here.</p>`;
   }
 
   function renderPrincipalKidsList() {
     const list = appData.students.filter(s => s.schoolId === appData.session.principalId);
-    document.getElementById("pKidsList").innerHTML = list.length ? list.map(k => renderPersonRowHtml(k, "Student", "student")).join("") : `<p style="font-size:0.8rem; color:var(--muted);">Student IDs appear here.</p>`;
+    document.getElementById("pKidsList").innerHTML = list.length ? list.map(k => renderPersonRowHtml(k, "Student", "student", { showAdminActions: true })).join("") : `<p style="font-size:0.8rem; color:var(--muted);">Student IDs appear here.</p>`;
   }
 
   function loginTeacherPanel(e) {
@@ -3066,17 +2794,10 @@
     if (appData.deletedCodes.includes(tid)) { showToast("❌ This ID is deleted!"); return; }
     const t = appData.teachers.find(x => x.id === tid);
     if (!t) { showToast("❌ Wrong Teacher PIN / 4-Digit ID!"); return; }
-    appData.session.teacherId = t.id;
-    saveData(appData);
-    renderTeacherStudentDash();
+    appData.session.teacherId = t.id; saveData(appData); renderTeacherStudentDash();
   }
 
-  function logoutTeacherPanel() {
-    stopActiveCam();
-    appData.session.teacherId = null;
-    saveData(appData);
-    renderScreen("teacherStudent");
-  }
+  function logoutTeacherPanel() { stopActiveCam(); appData.session.teacherId = null; saveData(appData); renderScreen("teacherStudent"); }
 
   function uploadTeacherHomeworkAuto() {
     const t = appData.teachers.find(x => x.id === appData.session.teacherId);
@@ -3098,10 +2819,8 @@
         schoolName: t.schoolName, title, attachments, date: getTodayKey(), studentIds: kids.map(k => k.id)
       });
       saveData(appData);
-      document.getElementById("hwTitleInput").value = "";
-      document.getElementById("hwFileInput").value = "";
-      renderTeacherHomeworks();
-      renderDirectParentHomeworks();
+      document.getElementById("hwTitleInput").value = ""; document.getElementById("hwFileInput").value = "";
+      renderTeacherHomeworks(); renderDirectParentHomeworks();
       showToast(`✅ ${attachments.length} photos sent to Student IDs!`);
     });
   }
@@ -3168,6 +2887,7 @@
     if (!kids.length) { box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">Students list is empty.</p>`; return; }
     box.innerHTML = `<div style="margin-top:10px;">` + kids.map(k => {
       const done = isMarkedToday(k.id);
+      const leaveReason = getTodayLeaveReason(k.id);
       return `
         <div class="list-row">
           <div style="display:flex; align-items:center; gap:9px;">
@@ -3177,6 +2897,7 @@
               <strong style="margin-left:5px;">${k.name}</strong>
               ${done ? `<span class="badge badge-ok">${appData.lang === "kn" ? "ಇವತ್ತು ಹಾಜರಾತಿ ಆಗಿದೆ" : "Today Present"}</span>` : ""}
               <div style="font-size:0.74rem; color:var(--muted);">Father: ${k.fatherName || "-"} • ${k.village || "-"} • ${k.taluk || "-"}</div>
+              ${leaveReason ? `<div style="margin-top:3px;"><span class="badge badge-reason">📝 ${leaveReason}</span></div>` : ""}
             </div>
           </div>
           ${done ? "" : `<button type="button" class="btn btn-green" style="padding:6px 10px; font-size:0.74rem;" onclick="recordKidAttendance(appData.students.find(x=>x.id==='${k.id}'), 'Present')">✅ Present</button>`}
@@ -3204,32 +2925,13 @@
 
   async function startKidAttCam(facing = "environment") {
     const v = document.getElementById("kidAttVideo");
-    const c = document.getElementById("kidAttCanvas");
     const statusEl = document.getElementById("kidAttStatus");
-    const ringEl = document.getElementById("kidAttRing");
-    if (!v || !c) return;
+    if (!v) return;
     await openCamOnVideo(v, facing);
-
-    // Speak "Please tell your full name" when camera opens
-    speakTextAndThen(getDict().camSpeakPrompt);
-
-    autoScanLoopTimer = setInterval(() => {
-      if (document.getElementById("kidAttCamCard").classList.contains("hidden")) return;
-      if (!activeStream || !v.videoWidth || !window.aiFaceHelper?.isReady()) return;
-      if (pendingFaceConfirm) return;
-      window.aiFaceHelper.drawNormalizedVideoToCanvas(v, c);
-      const aiRes = window.aiFaceHelper.analyzeFrameWithAi(c);
-      if (!aiRes?.hasFace) { ringEl.classList.remove("ok-ring"); return; }
-      ringEl.classList.add("ok-ring");
-      const kids = appData.students.filter(s => s.teacherId === appData.session.teacherId);
-      const matched = findBestAiFaceMatchInPool(kids, aiRes, 0.88);
-      if (matched) {
-        if (isMarkedToday(matched.id)) { speakAlreadyMarkedOnce(matched, statusEl); return; }
-        if (canAutoTriggerPerson(matched.id)) { openFaceConfirmModal(matched, "STUDENT", statusEl); }
-      }
-    }, 450);
+    startAutoVoiceAttendanceListener("STUDENT", statusEl, "kidVoiceBadge");
   }
 
+  // Do NOT pre-populate ID before form submission
   function updateKidAutoSchoolField() {
     const t = appData.teachers.find(x => x.id === appData.session.teacherId);
     if (!t) return;
@@ -3237,7 +2939,7 @@
     const v = t.village || school?.village || "";
     const tal = t.taluk || school?.taluk || "";
     const dist = t.district || school?.district || "";
-    document.getElementById("kAutoPinField").value = genUnique4Digit();
+    document.getElementById("kAutoPinField").value = "";
     document.getElementById("kAutoSchoolInfo").value = `${t.className} • ${v} / ${tal} / ${dist} • ${school?.schoolName || t.schoolName}`;
   }
 
@@ -3253,17 +2955,11 @@
     const t = appData.teachers.find(x => x.id === appData.session.teacherId);
     if (!t) return;
     const school = appData.schools.find(s => s.id === t.schoolId);
-    document.getElementById("tsLoginCard").classList.add("hidden");
-    document.getElementById("tsDashCard").classList.remove("hidden");
-    document.getElementById("tsTPhoto").src = t.photo || "";
-    document.getElementById("tsTId").textContent = t.id;
+    document.getElementById("tsLoginCard").classList.add("hidden"); document.getElementById("tsDashCard").classList.remove("hidden");
+    document.getElementById("tsTPhoto").src = t.photo || ""; document.getElementById("tsTId").textContent = t.id;
     document.getElementById("tsTName").textContent = `${t.name} (${t.className})`;
     document.getElementById("tsTSchoolMeta").textContent = `${t.village || school?.village || ""} • ${t.taluk || school?.taluk || ""} • ${t.district || school?.district || ""}`;
-    updateKidAutoSchoolField();
-    refreshTeacherKidsCounts(t.id);
-    renderTeacherHomeworks();
-    renderKidsList();
-    renderTeacherAttendanceKidsList();
+    updateKidAutoSchoolField(); refreshTeacherKidsCounts(t.id); renderTeacherHomeworks(); renderKidsList(); renderTeacherAttendanceKidsList();
   }
 
   function addKidForm(e) {
@@ -3272,33 +2968,18 @@
     const t = appData.teachers.find(x => x.id === appData.session.teacherId);
     if (!t) return;
     const school = appData.schools.find(s => s.id === t.schoolId);
-    const pinVal = document.getElementById("kAutoPinField").value.trim() || genUnique4Digit();
+    const pinVal = genUnique4Digit();
     const kid = {
-      id: pinVal,
-      schoolId: t.schoolId,
-      schoolName: school?.schoolName || t.schoolName,
-      village: t.village || school?.village || "",
-      taluk: t.taluk || school?.taluk || "",
-      district: t.district || school?.district || "",
-      teacherName: t.name,
-      teacherId: t.id,
-      className: t.className,
-      name: document.getElementById("kName").value.trim(),
-      fatherName: document.getElementById("kFather").value.trim(),
-      motherName: document.getElementById("kMother").value.trim(),
-      mobile: document.getElementById("kMobile").value.trim(),
-      photo: kidRegSnapPhoto,
-      faceSig: kidRegFaceSig
+      id: pinVal, schoolId: t.schoolId, schoolName: school?.schoolName || t.schoolName,
+      village: t.village || school?.village || "", taluk: t.taluk || school?.taluk || "", district: t.district || school?.district || "",
+      teacherName: t.name, teacherId: t.id, className: t.className,
+      name: document.getElementById("kName").value.trim(), fatherName: document.getElementById("kFather").value.trim(),
+      motherName: document.getElementById("kMother").value.trim(), mobile: document.getElementById("kMobile").value.trim(),
+      photo: kidRegSnapPhoto, faceSig: kidRegFaceSig
     };
-    appData.students.push(kid);
-    saveData(appData);
-    stopActiveCam(); e.target.reset();
-    kidRegSnapPhoto = ""; kidRegFaceSig = null;
-    document.getElementById("kidSnapWrap").classList.add("hidden");
-    updateKidAutoSchoolField();
-    refreshTeacherKidsCounts(t.id);
-    renderKidsList();
-    renderTeacherAttendanceKidsList();
+    appData.students.push(kid); saveData(appData); stopActiveCam(); e.target.reset();
+    kidRegSnapPhoto = ""; kidRegFaceSig = null; document.getElementById("kidSnapWrap").classList.add("hidden");
+    updateKidAutoSchoolField(); refreshTeacherKidsCounts(t.id); renderKidsList(); renderTeacherAttendanceKidsList();
     showFourId(pinVal, `${kid.name} — ID ${pinVal}`, kid.photo);
   }
 
@@ -3311,16 +2992,12 @@
     appData.attendanceLogs = appData.attendanceLogs.filter(a => !(a.personId === kid.id && a.date === dateStr));
     appData.attendanceLogs.push({ personId: kid.id, schoolId: kid.schoolId, role: "STUDENT", date: dateStr, dayName, time: timeStr, status });
     saveData(appData);
-    refreshTeacherKidsCounts(kid.teacherId);
-    renderKidsList();
-    renderTeacherAttendanceKidsList();
+    refreshTeacherKidsCounts(kid.teacherId); renderKidsList(); renderTeacherAttendanceKidsList();
 
     if (status === "Present") {
       const voiceMsg = appData.lang === "kn"
         ? `${kid.name}, ತಂದೆ ${kid.fatherName || ""}, ಐಡಿ ${kid.id}, ಇವತ್ತು ಹಾಜರಾತಿ ಆಗಿದೆ.`
-        : (appData.lang === "hi"
-            ? `${kid.name}, पिता ${kid.fatherName || ""}, ID ${kid.id}, आज की हाजिरी हो गई है।`
-            : `${kid.name}, father ${kid.fatherName || ""}, ID ${kid.id}, attendance marked successfully.`);
+        : `${kid.name}, father ${kid.fatherName || ""}, ID ${kid.id}, attendance marked successfully.`;
       if (statusEl) statusEl.textContent = `✅ ${voiceMsg}`;
       showToast(`✅ ${voiceMsg}`);
       const waMsg = `${getDict().brandTitle}\nStudent: *${kid.name}* (ID: ${kid.id})\nFather: *${kid.fatherName || "-"}*\nAttendance Successful (${dateStr} • ${timeStr})\n${getAppClickPromptText()}`;
@@ -3342,12 +3019,13 @@
     if (kid) recordKidAttendance(kid, "Absent");
   }
 
+  // Teacher sees Student ID, photo, leave reason — NO PDF/Delete buttons on Teacher's kids list
   function renderKidsList() {
     const kids = appData.students.filter(s => s.teacherId === appData.session.teacherId);
     const box = document.getElementById("kidsListBox");
     if (!box) return;
     if (!kids.length) { box.innerHTML = `<p style="font-size:0.8rem; color:var(--muted);">Students list is empty.</p>`; return; }
-    box.innerHTML = kids.map(k => renderPersonRowHtml(k, "Student", "student")).join("");
+    box.innerHTML = kids.map(k => renderPersonRowHtml(k, "Student", "student", { showAdminActions: false })).join("");
   }
 
   function activateDriverGpsOk() {
@@ -3359,10 +3037,8 @@
     if (gpsWatcher !== null) navigator.geolocation.clearWatch(gpsWatcher);
 
     gpsWatcher = navigator.geolocation.watchPosition((pos) => {
-      const lat = pos.coords.latitude.toFixed(6);
-      const lng = pos.coords.longitude.toFixed(6);
-      const drv = appData.drivers.find(d => d.id === did);
-      const now = new Date();
+      const lat = pos.coords.latitude.toFixed(6); const lng = pos.coords.longitude.toFixed(6);
+      const drv = appData.drivers.find(d => d.id === did); const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       appData.driverGps[did] = { active: true, driverId: did, driverName: drv?.name || `Driver (${did})`, vehicleNo: vehNo, lat, lng, updatedAt: timeStr };
       if (drv && !isMarkedToday(drv.id)) {
@@ -3370,42 +3046,36 @@
       }
       saveData(appData);
       document.getElementById("driverGpsStatusMsg").textContent = `✅ GPS ON — ID: ${did} | ${vehNo} (${lat}, ${lng})`;
-      const frame = document.getElementById("driverLiveMapFrame");
-      frame.classList.remove("hidden");
+      const frame = document.getElementById("driverLiveMapFrame"); frame.classList.remove("hidden");
       frame.src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
     }, () => showToast("⚠️ Please allow GPS permission."), { enableHighAccuracy: true });
   }
 
   function openPrincipalVehicleGpsModal() {
-    document.getElementById("pSearchVehicleNo").value = "";
-    document.getElementById("pVehicleGpsInfo").textContent = "";
-    document.getElementById("pVehicleMapFrame").classList.add("hidden");
-    document.getElementById("vehicleGpsModal").classList.remove("hidden");
+    document.getElementById("pSearchVehicleNo").value = ""; document.getElementById("pVehicleGpsInfo").textContent = "";
+    document.getElementById("pVehicleMapFrame").classList.add("hidden"); document.getElementById("vehicleGpsModal").classList.remove("hidden");
   }
   function closeVehicleGpsModal() { document.getElementById("vehicleGpsModal").classList.add("hidden"); }
 
   function openPrincipalVehicleGps() {
     const q = document.getElementById("pSearchVehicleNo").value.trim().toUpperCase();
     const entry = Object.values(appData.driverGps).find(g => (g.vehicleNo || "").toUpperCase() === q);
-    const frame = document.getElementById("pVehicleMapFrame");
-    const info = document.getElementById("pVehicleGpsInfo");
+    const frame = document.getElementById("pVehicleMapFrame"); const info = document.getElementById("pVehicleGpsInfo");
     if (!entry) { info.textContent = "❌ Location not available."; frame.classList.add("hidden"); return; }
     info.textContent = `📍 ${entry.driverName} • ${entry.vehicleNo} (${entry.lat}, ${entry.lng})`;
-    frame.classList.remove("hidden");
-    frame.src = `https://maps.google.com/maps?q=${entry.lat},${entry.lng}&z=15&output=embed`;
+    frame.classList.remove("hidden"); frame.src = `https://maps.google.com/maps?q=${entry.lat},${entry.lng}&z=15&output=embed`;
   }
 
   function trackVehicleFromKidSide() {
     const q = document.getElementById("kidTrackVehicleInput").value.trim().toUpperCase();
     const entry = Object.values(appData.driverGps).find(g => (g.vehicleNo || "").toUpperCase() === q);
-    const frame = document.getElementById("kidTrackMapFrame");
-    const res = document.getElementById("kidTrackVehicleResult");
+    const frame = document.getElementById("kidTrackMapFrame"); const res = document.getElementById("kidTrackVehicleResult");
     if (!entry) { res.textContent = "❌ Location not available."; frame.classList.add("hidden"); return; }
     res.textContent = `🚌 ${entry.vehicleNo} — ${entry.driverName} (${entry.lat}, ${entry.lng})`;
-    frame.classList.remove("hidden");
-    frame.src = `https://maps.google.com/maps?q=${entry.lat},${entry.lng}&z=15&output=embed`;
+    frame.classList.remove("hidden"); frame.src = `https://maps.google.com/maps?q=${entry.lat},${entry.lng}&z=15&output=embed`;
   }
 
+  // Save leave reason inside Student ID (no WhatsApp redirect)
   function sendParentReason(e) {
     e.preventDefault();
     const kidId = document.getElementById("parKidId").value.trim();
@@ -3414,13 +3084,13 @@
     if (!kid) { showToast("❌ Student ID not found!"); return; }
     const now = new Date();
     const dateStr = getTodayKey();
+    appData.leaveReasons = (appData.leaveReasons || []).filter(r => !(r.kidId === kid.id && r.date === dateStr));
+    appData.leaveReasons.push({ kidId: kid.id, teacherId: kid.teacherId, date: dateStr, time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), reason });
     appData.attendanceLogs = appData.attendanceLogs.filter(a => !(a.personId === kid.id && a.date === dateStr));
     appData.attendanceLogs.push({ personId: kid.id, schoolId: kid.schoolId, role: "STUDENT", date: dateStr, dayName: now.toLocaleDateString(getLangMeta(appData.lang).speech, { weekday: "long" }), time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), status: "Absent", reason });
     saveData(appData);
     e.target.reset();
-    const teacher = appData.teachers.find(t => t.id === kid.teacherId);
-    openCleanWhatsAppMessage(teacher?.mobile || kid.mobile, `${getDict().brandTitle}\nStudent: *${kid.name}* (ID: ${kid.id})\nReason: *${reason}*\n${getAppClickPromptText()}`);
-    showToast("✅ Leave reason sent!");
+    showToast(appData.lang === "kn" ? "✅ ರಜೆ ಕಾರಣ ಮಗುವಿನ ID ಯಲ್ಲಿ ಸೇರ್ಪಡೆಯಾಗಿದೆ!" : "✅ Leave reason saved in Student ID!");
   }
 
   (function boot() {
