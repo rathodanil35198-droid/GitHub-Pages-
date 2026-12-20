@@ -427,6 +427,15 @@
       font-weight: 900;
     }
 
+    .voice-live-pill.listening {
+      animation: pulseMic 1.2s infinite;
+    }
+
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75); }
+      50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    }
+
     video, canvas {
       width: 100%;
       max-width: 280px;
@@ -1689,7 +1698,7 @@
 
   function defaultData() {
     return {
-      lang: "en",
+      lang: "kn",
       lastDayKey: getTodayKey(),
       lastHwCleanupDay: "",
       session: { screen: "home", principalId: null, principalUnlocked: false, principalTab: "drivers", teacherId: null },
@@ -1715,7 +1724,7 @@
         return d;
       }
       const parsed = { ...defaultData(), ...JSON.parse(raw) };
-      if (!parsed.lang) parsed.lang = "en";
+      if (!parsed.lang) parsed.lang = "kn";
       if (!Array.isArray(parsed.leaveReasons)) parsed.leaveReasons = [];
       return parsed;
     } catch {
@@ -1740,6 +1749,9 @@
   let voiceAttendanceRole = null;
   let voiceAttendanceStatusEl = null;
   let voiceAttendanceBadgeId = null;
+  let voiceRestartTimer = null;
+  let voiceSpeakingLock = false;
+  let permissionsRequestedOnBoot = false;
 
   let attendanceCooldownMap = {};
   let spokenAlreadyMap = {};
@@ -1753,6 +1765,46 @@
 
   let pendingFaceConfirm = null;
   let pendingDeleteTarget = null;
+
+  // ==================== APP OPEN PERMISSIONS REQUEST ====================
+  async function requestStartupPermissions() {
+    if (permissionsRequestedOnBoot) return;
+    permissionsRequestedOnBoot = true;
+
+    // 1. Microphone + Audio permission
+    try {
+      if (navigator.mediaDevices?.getUserMedia) {
+        const micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        micStream.getTracks().forEach(t => t.stop());
+      }
+    } catch {}
+
+    // 2. Geolocation (GPS) permission
+    try {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(() => {}, () => {}, { timeout: 6000 });
+      }
+    } catch {}
+
+    // 3. Notification permission
+    try {
+      if ("Notification" in window && Notification.permission === "default") {
+        await Notification.requestPermission();
+      }
+    } catch {}
+
+    // 4. Persistent storage (Gallery/Cache stability)
+    try {
+      if (navigator.storage?.persist) {
+        await navigator.storage.persist();
+      }
+    } catch {}
+  }
+
+  // Trigger permissions immediately on load + first tap if blocked by browser
+  document.addEventListener("pointerdown", () => {
+    requestStartupPermissions();
+  }, { once: true });
 
   window.addEventListener("storage", (e) => {
     if (e.key === DB_KEY) {
@@ -1782,6 +1834,7 @@
   window.addEventListener("load", () => {
     applyLanguageUi();
     populatePdfLanguageSelect();
+    requestStartupPermissions();
     setTimeout(() => {
       const sp = document.getElementById("splashScreen");
       if (!sp) return;
@@ -1815,7 +1868,6 @@
   function closeOfficePlanModal() { document.getElementById("officePlanModal").classList.add("hidden"); }
   function selectOfficeOption(lbl) { closeOfficePlanModal(); showToast(`📞 ${lbl}`); window.location.href = `tel:${SUPPORT_PHONE}`; }
 
-  // Auto-delete homework after 8:00 AM daily + midnight reset
   function checkScheduledResets() {
     const now = new Date();
     const today = getTodayKey();
@@ -1863,23 +1915,27 @@
       return;
     }
     try {
+      voiceSpeakingLock = true;
+      try { voiceAttendanceRec?.abort?.(); } catch {}
       window.speechSynthesis.cancel();
       const meta = getLangMeta(appData.lang);
       const u = new SpeechSynthesisUtterance(msg);
-      u.lang = meta.speech || "en-IN";
+      u.lang = meta.speech || "kn-IN";
       u.rate = 0.95;
       u.volume = 1.0;
       let doneCalled = false;
       const finish = () => {
         if (doneCalled) return;
         doneCalled = true;
+        voiceSpeakingLock = false;
         if (onDone) onDone();
       };
       u.onend = finish;
       u.onerror = finish;
       window.speechSynthesis.speak(u);
-      setTimeout(finish, Math.max(3000, Math.min(10000, msg.length * 110 + 1000)));
+      setTimeout(finish, Math.max(2500, Math.min(9000, msg.length * 105 + 900)));
     } catch {
+      voiceSpeakingLock = false;
       if (onDone) onDone();
     }
   }
@@ -1981,7 +2037,7 @@
     const sel = document.getElementById("pdfDownloadLangSelect");
     if (!sel) return;
     sel.innerHTML = INDIAN_LANGUAGES.map(l => `<option value="${l.code}">${l.native} (${l.name}) PDF</option>`).join("");
-    sel.value = appData.lang || "en";
+    sel.value = appData.lang || "kn";
   }
 
   function selectLanguage(code) {
@@ -1999,7 +2055,7 @@
   }
 
   function applyLanguageUi() {
-    const lang = appData.lang || "en";
+    const lang = appData.lang || "kn";
     window.appData = appData;
     document.documentElement.lang = lang;
     const dict = getDict(lang);
@@ -2029,12 +2085,12 @@
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) return;
     const rec = new SR();
-    rec.lang = getLangMeta(appData.lang).speech || "en-IN";
+    rec.lang = getLangMeta(appData.lang).speech || "kn-IN";
     rec.onresult = (ev) => { document.getElementById(inputId).value = ev.results[0][0].transcript; };
     rec.start();
   }
 
-  // ==================== AUTO VOICE ATTENDANCE (NO BUTTON CLICK) ====================
+  // ==================== AUTO VOICE ATTENDANCE (AUTO SPEECH + AUTO FILL BY ID) ====================
   function normalizeSpokenName(str) {
     return (str || "")
       .toLowerCase()
@@ -2047,13 +2103,20 @@
     const spokenNorm = normalizeSpokenName(spokenText);
     if (!spokenNorm || spokenNorm.length < 2) return null;
 
-    // 1. Exact or full match first
+    // 0. Direct 4-digit ID spoken
+    const digitsMatch = spokenNorm.match(/\b(\d{4})\b/);
+    if (digitsMatch) {
+      const byId = candidates.find(p => p.id === digitsMatch[1]);
+      if (byId) return byId;
+    }
+
+    // 1. Exact or substring match
     for (const p of candidates) {
       const pNorm = normalizeSpokenName(p.name);
       if (pNorm && (spokenNorm === pNorm || spokenNorm.includes(pNorm))) return p;
     }
 
-    // 2. Token match (every word of person's name present in spoken text)
+    // 2. Token match
     const spokenTokens = spokenNorm.split(" ");
     let best = null;
     let bestScore = 0;
@@ -2070,8 +2133,56 @@
     return best;
   }
 
+  function processSpokenAttendanceTranscript(transcript) {
+    if (!voiceAttendanceActive || !transcript) return false;
+    const statusEl = voiceAttendanceStatusEl;
+    if (statusEl) statusEl.textContent = `🎙️ "${transcript}"`;
+
+    let candidates = [];
+    if (voiceAttendanceRole === "STUDENT") {
+      candidates = appData.session.teacherId
+        ? appData.students.filter(s => s.teacherId === appData.session.teacherId)
+        : appData.students;
+    } else if (voiceAttendanceRole === "TEACHER") {
+      candidates = appData.teachers.filter(t => t.schoolId === appData.session.principalId);
+    } else if (voiceAttendanceRole === "DRIVER") {
+      candidates = appData.drivers.filter(d => d.schoolId === appData.session.principalId);
+    } else if (voiceAttendanceRole === "WORKER") {
+      candidates = appData.workers.filter(w => w.schoolId === appData.session.principalId);
+    }
+
+    const matched = findPersonBySpokenName(candidates, transcript);
+    if (!matched) return false;
+
+    // Auto-fill the ID input field for clarity
+    const fallbackMap = {
+      TEACHER: "teacherManualIdFallback",
+      DRIVER: "driverManualIdFallback",
+      WORKER: "workerManualIdFallback",
+      STUDENT: "kidManualIdFallback"
+    };
+    const fbInput = document.getElementById(fallbackMap[voiceAttendanceRole]);
+    if (fbInput) fbInput.value = matched.id;
+
+    if (isMarkedToday(matched.id)) {
+      speakAlreadyMarkedOnce(matched, statusEl);
+      return true;
+    }
+
+    if (canAutoTriggerPerson(matched.id)) {
+      stopVoiceAttendanceListener();
+      stopActiveCam();
+      if (voiceAttendanceRole === "STUDENT") recordKidAttendance(matched, "Present", statusEl);
+      else recordStaffAttendance(matched, voiceAttendanceRole, statusEl);
+      return true;
+    }
+    return false;
+  }
+
   function startAutoVoiceAttendanceListener(role, statusEl, badgeId) {
     stopVoiceAttendanceListener();
+    requestStartupPermissions();
+
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     voiceAttendanceRole = role;
     voiceAttendanceStatusEl = statusEl;
@@ -2081,85 +2192,95 @@
     const badge = document.getElementById(badgeId);
     if (badge) {
       badge.classList.remove("hidden");
+      badge.classList.add("listening");
       badge.textContent = appData.lang === "kn" ? "🎙️ ನಿಮ್ಮ ಹೆಸರು ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದೆ..." : "🎙️ Listening for your name...";
     }
 
     const promptText = getDict().camSpeakPrompt;
     if (statusEl) statusEl.textContent = `🔊 ${promptText}`;
 
-    speakTextAndThen(promptText, () => {
-      if (!voiceAttendanceActive || !SR) return;
+    const beginMicCapture = () => {
+      if (!voiceAttendanceActive) return;
+      if (!SR) {
+        if (statusEl) statusEl.textContent = "⚠️ Use 4-Digit PIN / ID below.";
+        return;
+      }
+
       const listenLoop = () => {
-        if (!voiceAttendanceActive) return;
+        if (!voiceAttendanceActive || voiceSpeakingLock) return;
+        clearTimeout(voiceRestartTimer);
+        try { voiceAttendanceRec?.abort?.(); } catch {}
+
         try {
           const rec = new SR();
           voiceAttendanceRec = rec;
           rec.lang = getLangMeta(appData.lang).speech || "kn-IN";
-          rec.interimResults = false;
-          rec.maxAlternatives = 3;
+          rec.interimResults = true;
+          rec.maxAlternatives = 5;
+          rec.continuous = false;
+
+          let handledFinal = false;
 
           rec.onresult = (ev) => {
-            if (!voiceAttendanceActive) return;
-            const transcript = Array.from(ev.results[0]).map(r => r.transcript).join(" ");
+            if (!voiceAttendanceActive || voiceSpeakingLock) return;
+            const lastIdx = ev.results.length - 1;
+            const resObj = ev.results[lastIdx];
+            const transcript = Array.from(resObj).map(r => r.transcript).join(" ");
             if (statusEl) statusEl.textContent = `🎙️ "${transcript}"`;
 
-            let candidates = [];
-            if (role === "STUDENT") {
-              candidates = appData.session.teacherId
-                ? appData.students.filter(s => s.teacherId === appData.session.teacherId)
-                : appData.students;
-            } else if (role === "TEACHER") {
-              candidates = appData.teachers.filter(t => t.schoolId === appData.session.principalId);
-            } else if (role === "DRIVER") {
-              candidates = appData.drivers.filter(d => d.schoolId === appData.session.principalId);
-            } else if (role === "WORKER") {
-              candidates = appData.workers.filter(w => w.schoolId === appData.session.principalId);
+            const matchedNow = processSpokenAttendanceTranscript(transcript);
+            if (matchedNow) {
+              handledFinal = true;
+              return;
             }
 
-            const matched = findPersonBySpokenName(candidates, transcript);
-            if (!matched) {
+            if (resObj.isFinal && !handledFinal) {
               const errMsg = appData.lang === "kn"
                 ? "ಹೆಸರು ಹೊಂದಾಣಿಕೆಯಾಗಿಲ್ಲ, ಮತ್ತೆ ಸ್ಪಷ್ಟವಾಗಿ ಹೆಸರು ಹೇಳಿ."
                 : "Name did not match, please say your name clearly.";
               if (statusEl) statusEl.textContent = `❌ ${errMsg}`;
-              speakTextAndThen(errMsg);
-              return;
-            }
-
-            if (isMarkedToday(matched.id)) {
-              speakAlreadyMarkedOnce(matched, statusEl);
-              return;
-            }
-
-            if (canAutoTriggerPerson(matched.id)) {
-              stopVoiceAttendanceListener();
-              stopActiveCam();
-              if (role === "STUDENT") recordKidAttendance(matched, "Present", statusEl);
-              else recordStaffAttendance(matched, role, statusEl);
+              speakTextAndThen(errMsg, () => {
+                if (voiceAttendanceActive) voiceRestartTimer = setTimeout(listenLoop, 350);
+              });
             }
           };
 
-          rec.onerror = () => {
-            if (voiceAttendanceActive) setTimeout(listenLoop, 800);
+          rec.onerror = (ev) => {
+            if (!voiceAttendanceActive) return;
+            if (ev?.error === "not-allowed" || ev?.error === "service-not-allowed") {
+              if (statusEl) statusEl.textContent = "⚠️ Mic permission blocked. Enter 4-Digit ID below.";
+              return;
+            }
+            voiceRestartTimer = setTimeout(listenLoop, 600);
           };
+
           rec.onend = () => {
-            if (voiceAttendanceActive) setTimeout(listenLoop, 350);
+            if (!voiceAttendanceActive || voiceSpeakingLock || handledFinal) return;
+            voiceRestartTimer = setTimeout(listenLoop, 250);
           };
+
           rec.start();
         } catch {
-          if (voiceAttendanceActive) setTimeout(listenLoop, 1200);
+          if (voiceAttendanceActive) voiceRestartTimer = setTimeout(listenLoop, 900);
         }
       };
+
       listenLoop();
-    });
+    };
+
+    speakTextAndThen(promptText, beginMicCapture);
   }
 
   function stopVoiceAttendanceListener() {
     voiceAttendanceActive = false;
-    try { voiceAttendanceRec?.stop?.(); } catch {}
+    clearTimeout(voiceRestartTimer);
+    voiceRestartTimer = null;
+    try { voiceAttendanceRec?.abort?.(); } catch {}
     voiceAttendanceRec = null;
     if (voiceAttendanceBadgeId) {
-      document.getElementById(voiceAttendanceBadgeId)?.classList.add("hidden");
+      const b = document.getElementById(voiceAttendanceBadgeId);
+      b?.classList.add("hidden");
+      b?.classList.remove("listening");
     }
   }
 
@@ -2384,7 +2505,7 @@
 
   function closeYearPdfModal() { document.getElementById("yearPdfModal").classList.add("hidden"); pendingYearPdfHandler = null; }
   function choosePdfYear(yr) {
-    const chosenLang = document.getElementById("pdfDownloadLangSelect")?.value || appData.lang || "en";
+    const chosenLang = document.getElementById("pdfDownloadLangSelect")?.value || appData.lang || "kn";
     const cb = pendingYearPdfHandler;
     closeYearPdfModal();
     if (cb) cb(yr, chosenLang);
@@ -2663,7 +2784,6 @@
     const cfg = cfgMap[role];
     if (!cfg) return;
     const v = document.getElementById(cfg.vid);
-    const c = document.getElementById(cfg.can);
     const statusEl = document.getElementById(cfg.status);
     await openCamOnVideo(v, facing);
     startAutoVoiceAttendanceListener(role, statusEl, cfg.badge);
@@ -2732,7 +2852,7 @@
   function cancelDeleteRecord() { pendingDeleteTarget = null; document.getElementById("deleteConfirmModal").classList.add("hidden"); }
 
   function renderPersonRowHtml(p, roleLabel, deleteType, options = {}) {
-    const showAdminActions = options.showAdminActions !== false; // Principal sees PDF & Delete; Teacher does NOT see them on kids
+    const showAdminActions = options.showAdminActions !== false;
     const marked = isMarkedToday(p.id);
     const leaveReason = deleteType === "student" ? getTodayLeaveReason(p.id) : "";
     const statusBadge = marked
@@ -2931,7 +3051,6 @@
     startAutoVoiceAttendanceListener("STUDENT", statusEl, "kidVoiceBadge");
   }
 
-  // Do NOT pre-populate ID before form submission
   function updateKidAutoSchoolField() {
     const t = appData.teachers.find(x => x.id === appData.session.teacherId);
     if (!t) return;
@@ -3019,7 +3138,6 @@
     if (kid) recordKidAttendance(kid, "Absent");
   }
 
-  // Teacher sees Student ID, photo, leave reason — NO PDF/Delete buttons on Teacher's kids list
   function renderKidsList() {
     const kids = appData.students.filter(s => s.teacherId === appData.session.teacherId);
     const box = document.getElementById("kidsListBox");
@@ -3075,7 +3193,6 @@
     frame.classList.remove("hidden"); frame.src = `https://maps.google.com/maps?q=${entry.lat},${entry.lng}&z=15&output=embed`;
   }
 
-  // Save leave reason inside Student ID (no WhatsApp redirect)
   function sendParentReason(e) {
     e.preventDefault();
     const kidId = document.getElementById("parKidId").value.trim();
